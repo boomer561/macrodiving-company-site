@@ -1,0 +1,9 @@
+Macro Diving habitat-spotting exercise — photograph and adaptation record
+
+Photo: Rickard Zerpe, *Coleman shrimp (Periclimenes colemani)*, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coleman_shrimp_(Periclimenes_colemani)_(14224446580).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The existing site rendition was resized to 1200 × 900, converted to JPEG and stripped of source metadata; its full framing is retained. Macro Diving made two genuine detail crops and a separate answer-marker layer. The photograph, detail crops and annotated presentation are shared under CC BY-SA 2.0. The crops show smaller regions of the same photograph, not extra evidence. Within the retained photograph and crops, pixels were not retouched and hidden detail was not reconstructed. The source’s species identification is retained with attribution; Macro Diving has not independently confirmed it.
+
+Source image: 1200 × 900, SHA-256 4b17508f0091848cb70a77b5a2928466b66e2cc66455a2b3dab8173f11b24070
+Detail A: exact rectangle x=390, y=140, width=340, height=590.
+Detail B: exact rectangle x=625, y=260, width=285, height=420.
+Location pointers are separate vector shapes in location-hints.svg over an embedded unchanged JPEG: A=(580,350); B=(753,489); C=(270,240,160,180); D=(930,20,240,250). They mark teaching regions, not inferred animal boundaries.
+Original pixels and the genuine cropped pixels are unchanged.

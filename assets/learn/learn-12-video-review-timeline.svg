@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" width="360" height="340" role="img" aria-labelledby="video-review-svg-title video-review-svg-desc">
+  <title id="video-review-svg-title">Review a candidate interval inside a hypothetical clip</title>
+  <desc id="video-review-svg-desc">A horizontal line represents one complete file. Marks 1 to 5 mean Start, Camera settles, Candidate interval, Focus becomes uncertain, and End. An In boundary and an Out boundary surround the candidate portion, after the opening settles and before detail becomes uncertain. No time, duration, quality score or result from real footage is shown.</desc>
+  <rect x="1" y="1" width="358" height="338" rx="12" fill="#f4f7f6" stroke="#bccbc8"/>
+  <g fill="#163a3a" font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="180" y="31" font-size="22" font-weight="700">Review one clip</text>
+    <text x="180" y="59" font-size="18">Hypothetical · no time scale</text>
+    <g font-size="18">
+      <text x="59" y="94">Unsettled</text><text x="59" y="118">opening</text>
+      <text x="180" y="94">Candidate</text><text x="180" y="118">interval</text>
+      <text x="301" y="94">Detail</text><text x="301" y="118">uncertain</text>
+    </g>
+  </g>
+  <path d="M30 203H330" fill="none" stroke="#496361" stroke-width="4"/>
+  <rect x="120" y="176" width="120" height="54" rx="4" fill="#d5ebe6" stroke="#165f55" stroke-width="3"/>
+  <path d="M120 158V247M240 158V247" fill="none" stroke="#165f55" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#163a3a" font-family="system-ui, sans-serif" text-anchor="middle" font-size="20" font-weight="700">
+    <text x="120" y="153">In</text><text x="240" y="153">Out</text>
+  </g>
+  <g fill="#ffffff" stroke="#496361" stroke-width="2">
+    <circle cx="30" cy="203" r="17"/><circle cx="90" cy="203" r="17"/><circle cx="270" cy="203" r="17"/><circle cx="330" cy="203" r="17"/>
+  </g>
+  <g fill="#163a3a" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+    <text x="30" y="210">1</text><text x="90" y="210">2</text><text x="180" y="210">3</text><text x="270" y="210">4</text><text x="330" y="210">5</text>
+  </g>
+  <g fill="#163a3a" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+    <text x="180" y="277">Check focus, movement</text><text x="180" y="301">and context before keeping it.</text>
+  </g>
+</svg>

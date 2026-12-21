@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="2690" viewBox="0 0 720 2690" role="img" aria-labelledby="title desc">
+<title id="title">Four lighting source states with the same paper target and camera</title>
+<desc id="desc">Original concept illustration, not captured photographs. Four vertically stacked panels keep the camera, nonliving paper target, room light and flash in identical positions. Panel one has the room light on and flash off; panel two has room light off and flash on; panel three has both on; panel four has both off as a control. Arrows show intended light paths, not brightness or measured beam boundaries. All targets have the same drawn appearance. Residual room light may remain even when the intended room light is off. Real contribution proportions and output require actual capture.</desc>
+<defs>
+<marker id="ambient-arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#147b7b"/></marker>
+<marker id="flash-arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#a35420"/></marker>
+</defs>
+<rect width="720" height="2690" fill="#f4f0e7"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="58" font-size="42" fill="#183b47" font-weight="700" text-anchor="start">Four source states</text>
+<text x="32" y="104" font-size="28" fill="#183b47" font-weight="700" text-anchor="start">Concept illustration</text>
+<text x="32" y="141" font-size="28" fill="#183b47" font-weight="400" text-anchor="start">Not captured photographs</text>
+<text x="32" y="190" font-size="26" fill="#183b47" font-weight="400" text-anchor="start">Same camera, target and light positions.</text>
+<text x="32" y="226" font-size="26" fill="#183b47" font-weight="400" text-anchor="start">Arrows show intended light paths only.</text>
+<g id="panel-1" transform="translate(24 255)">
+<rect x="0" y="0" width="672" height="501" rx="18" fill="#ffffff"/>
+<text x="24" y="53" font-size="32" fill="#183b47" font-weight="700" text-anchor="start">1  Ambient only</text>
+<rect x="24" y="78" width="294" height="53" rx="10" fill="#147b7b"/>
+<text x="39" y="113" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">ROOM LIGHT</text>
+<text x="302" y="113" font-size="25" fill="#ffffff" font-weight="700" text-anchor="end">ON</text>
+<rect x="354" y="78" width="294" height="53" rx="10" fill="#e7e9e6"/>
+<text x="369" y="113" font-size="23" fill="#566168" font-weight="700" text-anchor="start">FLASH</text>
+<text x="632" y="113" font-size="25" fill="#566168" font-weight="700" text-anchor="end">OFF</text>
+<circle cx="477" cy="192" r="22" fill="#147b7b"/>
+<rect x="466" y="214" width="22" height="12" rx="3" fill="#147b7b"/>
+<path d="M477 157 L477 147" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M443 181 L434 177" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M511 181 L520 177" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M451 166 L444 158" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M503 166 L510 158" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<text x="300" y="174" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Room light</text>
+<rect x="149" y="213" width="83" height="48" rx="7" fill="#9ba4a5"/>
+<path d="M184 218 L173 238 L187 238 L179 255 L206 230 L191 230 L199 218 Z" fill="#ffffff"/>
+<text x="147" y="294" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Flash</text>
+<rect x="53" y="319" width="106" height="68" rx="9" fill="#183b47"/>
+<rect x="71" y="307" width="33" height="16" rx="3" fill="#183b47"/>
+<path d="M159 337 L182 337 L182 371 L159 371 Z" fill="#183b47"/>
+<circle cx="107" cy="353" r="20" fill="#ffffff"/><circle cx="107" cy="353" r="12" fill="#789197"/>
+<path d="M108 388 L108 413 M108 402 L86 420 M108 402 L130 420" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="68" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Camera</text>
+<rect x="435" y="306" width="84" height="102" rx="3" fill="#edf0ed" stroke="#183b47" stroke-width="2"/>
+<circle cx="477" cy="357" r="21" fill="none" stroke="#526e74" stroke-width="3"/><path d="M477 325 L477 389 M445 357 L509 357" stroke="#526e74" stroke-width="3"/>
+<path d="M477 409 L477 429 M451 429 L503 429" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="402" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Paper target</text>
+<path d="M184 353 L421 353" fill="none" stroke="#99a6a8" stroke-width="2" stroke-dasharray="7 7"/>
+<text x="213" y="390" font-size="22" fill="#566168" font-weight="400" text-anchor="start">Camera view</text>
+<path d="M477 235 L477 291" fill="none" stroke="#147b7b" stroke-width="5" marker-end="url(#ambient-arrow)"/>
+</g>
+<g id="panel-2" transform="translate(24 780)">
+<rect x="0" y="0" width="672" height="501" rx="18" fill="#ffffff"/>
+<text x="24" y="53" font-size="32" fill="#183b47" font-weight="700" text-anchor="start">2  Flash · room light off</text>
+<rect x="24" y="78" width="294" height="53" rx="10" fill="#e7e9e6"/>
+<text x="39" y="113" font-size="23" fill="#566168" font-weight="700" text-anchor="start">ROOM LIGHT</text>
+<text x="302" y="113" font-size="25" fill="#566168" font-weight="700" text-anchor="end">OFF</text>
+<rect x="354" y="78" width="294" height="53" rx="10" fill="#a35420"/>
+<text x="369" y="113" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">FLASH</text>
+<text x="632" y="113" font-size="25" fill="#ffffff" font-weight="700" text-anchor="end">ON</text>
+<circle cx="477" cy="192" r="22" fill="#9ba4a5"/>
+<rect x="466" y="214" width="22" height="12" rx="3" fill="#9ba4a5"/>
+<text x="300" y="174" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Room light</text>
+<rect x="149" y="213" width="83" height="48" rx="7" fill="#a35420"/>
+<path d="M184 218 L173 238 L187 238 L179 255 L206 230 L191 230 L199 218 Z" fill="#ffffff"/>
+<text x="147" y="294" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Flash</text>
+<rect x="53" y="319" width="106" height="68" rx="9" fill="#183b47"/>
+<rect x="71" y="307" width="33" height="16" rx="3" fill="#183b47"/>
+<path d="M159 337 L182 337 L182 371 L159 371 Z" fill="#183b47"/>
+<circle cx="107" cy="353" r="20" fill="#ffffff"/><circle cx="107" cy="353" r="12" fill="#789197"/>
+<path d="M108 388 L108 413 M108 402 L86 420 M108 402 L130 420" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="68" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Camera</text>
+<rect x="435" y="306" width="84" height="102" rx="3" fill="#edf0ed" stroke="#183b47" stroke-width="2"/>
+<circle cx="477" cy="357" r="21" fill="none" stroke="#526e74" stroke-width="3"/><path d="M477 325 L477 389 M445 357 L509 357" stroke="#526e74" stroke-width="3"/>
+<path d="M477 409 L477 429 M451 429 L503 429" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="402" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Paper target</text>
+<path d="M184 353 L421 353" fill="none" stroke="#99a6a8" stroke-width="2" stroke-dasharray="7 7"/>
+<text x="213" y="390" font-size="22" fill="#566168" font-weight="400" text-anchor="start">Camera view</text>
+<path d="M242 240 L423 323" fill="none" stroke="#a35420" stroke-width="5" marker-end="url(#flash-arrow)"/>
+</g>
+<g id="panel-3" transform="translate(24 1305)">
+<rect x="0" y="0" width="672" height="501" rx="18" fill="#ffffff"/>
+<text x="24" y="53" font-size="32" fill="#183b47" font-weight="700" text-anchor="start">3  Combined</text>
+<rect x="24" y="78" width="294" height="53" rx="10" fill="#147b7b"/>
+<text x="39" y="113" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">ROOM LIGHT</text>
+<text x="302" y="113" font-size="25" fill="#ffffff" font-weight="700" text-anchor="end">ON</text>
+<rect x="354" y="78" width="294" height="53" rx="10" fill="#a35420"/>
+<text x="369" y="113" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">FLASH</text>
+<text x="632" y="113" font-size="25" fill="#ffffff" font-weight="700" text-anchor="end">ON</text>
+<circle cx="477" cy="192" r="22" fill="#147b7b"/>
+<rect x="466" y="214" width="22" height="12" rx="3" fill="#147b7b"/>
+<path d="M477 157 L477 147" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M443 181 L434 177" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M511 181 L520 177" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M451 166 L444 158" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<path d="M503 166 L510 158" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round"/>
+<text x="300" y="174" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Room light</text>
+<rect x="149" y="213" width="83" height="48" rx="7" fill="#a35420"/>
+<path d="M184 218 L173 238 L187 238 L179 255 L206 230 L191 230 L199 218 Z" fill="#ffffff"/>
+<text x="147" y="294" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Flash</text>
+<rect x="53" y="319" width="106" height="68" rx="9" fill="#183b47"/>
+<rect x="71" y="307" width="33" height="16" rx="3" fill="#183b47"/>
+<path d="M159 337 L182 337 L182 371 L159 371 Z" fill="#183b47"/>
+<circle cx="107" cy="353" r="20" fill="#ffffff"/><circle cx="107" cy="353" r="12" fill="#789197"/>
+<path d="M108 388 L108 413 M108 402 L86 420 M108 402 L130 420" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="68" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Camera</text>
+<rect x="435" y="306" width="84" height="102" rx="3" fill="#edf0ed" stroke="#183b47" stroke-width="2"/>
+<circle cx="477" cy="357" r="21" fill="none" stroke="#526e74" stroke-width="3"/><path d="M477 325 L477 389 M445 357 L509 357" stroke="#526e74" stroke-width="3"/>
+<path d="M477 409 L477 429 M451 429 L503 429" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="402" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Paper target</text>
+<path d="M184 353 L421 353" fill="none" stroke="#99a6a8" stroke-width="2" stroke-dasharray="7 7"/>
+<text x="213" y="390" font-size="22" fill="#566168" font-weight="400" text-anchor="start">Camera view</text>
+<path d="M477 235 L477 291" fill="none" stroke="#147b7b" stroke-width="5" marker-end="url(#ambient-arrow)"/>
+<path d="M242 240 L423 323" fill="none" stroke="#a35420" stroke-width="5" marker-end="url(#flash-arrow)"/>
+</g>
+<g id="panel-4" transform="translate(24 1830)">
+<rect x="0" y="0" width="672" height="501" rx="18" fill="#ffffff"/>
+<text x="24" y="53" font-size="32" fill="#183b47" font-weight="700" text-anchor="start">4  Lights-off control</text>
+<rect x="24" y="78" width="294" height="53" rx="10" fill="#e7e9e6"/>
+<text x="39" y="113" font-size="23" fill="#566168" font-weight="700" text-anchor="start">ROOM LIGHT</text>
+<text x="302" y="113" font-size="25" fill="#566168" font-weight="700" text-anchor="end">OFF</text>
+<rect x="354" y="78" width="294" height="53" rx="10" fill="#e7e9e6"/>
+<text x="369" y="113" font-size="23" fill="#566168" font-weight="700" text-anchor="start">FLASH</text>
+<text x="632" y="113" font-size="25" fill="#566168" font-weight="700" text-anchor="end">OFF</text>
+<circle cx="477" cy="192" r="22" fill="#9ba4a5"/>
+<rect x="466" y="214" width="22" height="12" rx="3" fill="#9ba4a5"/>
+<text x="300" y="174" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Room light</text>
+<rect x="149" y="213" width="83" height="48" rx="7" fill="#9ba4a5"/>
+<path d="M184 218 L173 238 L187 238 L179 255 L206 230 L191 230 L199 218 Z" fill="#ffffff"/>
+<text x="147" y="294" font-size="25" fill="#183b47" font-weight="400" text-anchor="start">Flash</text>
+<rect x="53" y="319" width="106" height="68" rx="9" fill="#183b47"/>
+<rect x="71" y="307" width="33" height="16" rx="3" fill="#183b47"/>
+<path d="M159 337 L182 337 L182 371 L159 371 Z" fill="#183b47"/>
+<circle cx="107" cy="353" r="20" fill="#ffffff"/><circle cx="107" cy="353" r="12" fill="#789197"/>
+<path d="M108 388 L108 413 M108 402 L86 420 M108 402 L130 420" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="68" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Camera</text>
+<rect x="435" y="306" width="84" height="102" rx="3" fill="#edf0ed" stroke="#183b47" stroke-width="2"/>
+<circle cx="477" cy="357" r="21" fill="none" stroke="#526e74" stroke-width="3"/><path d="M477 325 L477 389 M445 357 L509 357" stroke="#526e74" stroke-width="3"/>
+<path d="M477 409 L477 429 M451 429 L503 429" fill="none" stroke="#183b47" stroke-width="4"/>
+<text x="402" y="463" font-size="27" fill="#183b47" font-weight="700" text-anchor="start">Paper target</text>
+<path d="M184 353 L421 353" fill="none" stroke="#99a6a8" stroke-width="2" stroke-dasharray="7 7"/>
+<text x="213" y="390" font-size="22" fill="#566168" font-weight="400" text-anchor="start">Camera view</text>
+</g>
+<text x="32" y="2391" font-size="28" fill="#183b47" font-weight="700" text-anchor="start">The target drawing stays identical.</text>
+<text x="32" y="2431" font-size="26" fill="#183b47" font-weight="400" text-anchor="start">These panels do not predict brightness.</text>
+<text x="32" y="2481" font-size="28" fill="#183b47" font-weight="700" text-anchor="start">Residual room light may remain.</text>
+<text x="32" y="2521" font-size="26" fill="#183b47" font-weight="400" text-anchor="start">Real proportions and output need</text>
+<text x="32" y="2557" font-size="26" fill="#183b47" font-weight="400" text-anchor="start">actual capture and documented settings.</text>
+<text x="32" y="2626" font-size="24" fill="#183b47" font-weight="400" text-anchor="start">Original Macro Diving teaching diagram</text>
+<text x="32" y="2662" font-size="23" fill="#566168" font-weight="400" text-anchor="start">6 November 2026</text>
+</g></svg>

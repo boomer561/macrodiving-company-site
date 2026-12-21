@@ -1,0 +1,86 @@
+.lgGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.routes .lgTile{isolation:isolate;position:relative;overflow:hidden;display:flex;color:#fff;align-items:flex-end;justify-content:space-between;border-radius:var(--lr);background:#0a3741;padding:18px 21px;min-height:clamp(130px,11.5vw,166px);gap:12px}
+.lgTile img,.lgTile .lgShade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+.lgTile .lgShade{background:linear-gradient(0deg,rgba(0,19,25,.94),rgba(0,21,31,.68) 36%,rgba(0,21,31,.05) 96%);z-index:-1}
+.lgTile:hover img,.lgTile:focus-visible img{transform:scale(1.045)}
+.lgTile[data-tile="gallery-view"] img{object-position:50% 45%}
+.lgTile[data-tile="when-to-dive"] img{object-position:center 65%}
+.lgTile[data-tile="trip-planner"] img{object-position:53% 54%}
+.lgTileText strong,.lgTileText small{display:flex;gap:10px;align-items:center}
+.lgTileText strong{font:600 clamp(1.12rem,1.72vw,1.38rem)/1.2 var(--type);letter-spacing:-.035em}
+.lgTileText small{font-size:.9rem;line-height:1.3;font-weight:520;margin-top:7px;color:#fbfffd}
+.lgTileText .lgIcon{width:23px;height:23px}
+.lgCorner{display:grid;place-items:center;align-self:flex-end;background:#03232967;border:1px solid #ffffff9c;border-radius:50%;width:34px;height:34px;flex:none}
+.lgTile:hover .lgCorner{background:white;color:var(--navy)}
+@media(prefers-reduced-motion:reduce){.lgTile img{transition:none}}
+@media (max-width:1030px){.lgTileText strong{gap:6px;font-size:1.05rem}}
+@media (max-width:1030px){.routes .lgTile{padding:14px;gap:5px}}
+@media (max-width:1030px){.lgCorner{width:28px;height:28px}}
+@media (max-width:1030px){.lgTileText small{font-size:.8rem}}
+@media (max-width:1030px){.lgGrid{gap:10px}}
+@media(max-width:780px){.lgGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){.routes .lgTile{min-height:119px}}
+@media(max-width:700px){.routes .lgTile{min-height:clamp(110px,28vw,132px);padding:12px;gap:0}}
+@media(max-width:700px){.lgTileText strong{gap:5px;font-size:1.01rem;line-height:1.24}}
+@media(max-width:700px){.lgTileText strong .lgIcon{width:18px;height:18px}}
+@media(max-width:700px){.lgTileText small{font-size:.79rem;font-weight:570;line-height:1.3;margin-top:4px}}
+@media(max-width:700px){.lgCorner{display:none}}
+@media(max-width:700px){.lgTile .lgShade{background:linear-gradient(0deg,rgba(1,23,30,.97),rgba(1,24,31,.76) 37%,rgba(1,20,30,.03) 80%)}}
+@media(max-width:380px){.routes .lgTile{padding:10px 8px}}
+@media(max-width:380px){.lgTileText small{font-size:.73rem}}
+@media(max-width:380px){.lgTileText strong{font-size:.91rem;gap:5px}}
+@media(max-width:380px){.lgTileText strong .lgIcon{width:16px}}
+@media(max-width:380px){.lgGrid{gap:8px}}
+/* Use the widths and type from the untouched Lembeh home. All six destinations
+   are links, never separate title/credit boxes that can change a row's height. */
+.wrap.routes{width:89%;max-width:1180px;padding-block:34px 42px;--lr:12px;--type:Sora,system-ui,sans-serif;--navy:#072540}
+.routes>.row{margin:0 0 20px;flex-wrap:wrap;gap:16px}
+.routes h2{font:640 clamp(1.8rem,3vw,2.5rem)/1.15 var(--type);letter-spacing:-.04em}
+.routes>.row a{font:620 .93rem var(--type);display:inline-flex;align-items:center;min-height:40px}
+.routes .lgGrid{grid-auto-rows:1fr;grid-template-columns:repeat(3,minmax(0,1fr))}
+.routes .lgTile{min-width:0;text-decoration:none}
+.routes .lgTileText{min-width:0;display:block;overflow-wrap:normal}
+.routes .lgIcon{flex:none;color:inherit;vertical-align:middle}
+.routes .lgTileText small{font-family:Manrope,system-ui,sans-serif}
+.routes .lgTile:focus-visible{outline:3px solid #047567;outline-offset:3px}
+.routes .lgTile:focus-visible strong,.routes .lgTile:hover strong{text-decoration:underline;text-underline-offset:4px}
+.routes .lgTileText{text-shadow:0 1px 3px #00191ebd}
+.routes .lgTile .lgShade{background:linear-gradient(0deg,rgba(0,19,25,.96),rgba(0,21,31,.75) 37%,rgba(0,21,31,.05) 96%)}
+.routes .lgTile .lgShade,.routes .lgTile img{pointer-events:none}
+.routes .lgTile .soundings{position:absolute;inset:0;z-index:-2;width:100%;height:100%;color:#95dacc;background:#09554f}
+.routes .lgTile:nth-child(even) .soundings{background:#14445b;color:#84cad5}
+.routes .lgTile:not([class*="photo-"]) img{object-position:center 47%}
+.routes .lgTile.foreground img{object-position:center 62%}
+.routes .lgTile.skyline img{object-position:center 36%}
+.routes .lgTile.nearshore img{object-position:center 72%}
+.routes .lgTileText strong{color:white}
+.routes .lgGrid .lgTileText small{margin-bottom:0}
+.routes .lgTile strong,.routes .lgTile small{max-width:100%}
+.routes .lgTile strong{overflow-wrap:normal}
+@media(max-width:1030px){.wrap.routes{width:92%}}
+@media(max-width:780px){.routes .lgGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap.routes{padding-block:22px}}
+@media(max-width:700px){
+ .wrap.routes{padding:20px 0 23px}
+ .routes>.row{margin:0 0 14px;gap:6px 14px}
+ .routes h2{font-size:1.55rem}
+ .routes>.row a{font-size:.82rem;min-height:36px}
+ .routes .lgTile .lgShade{background:linear-gradient(0deg,rgba(1,23,30,.97),rgba(1,24,31,.80) 37%,rgba(1,20,30,.03) 80%)}
+}
+@media(max-width:380px){.routes h2{font-size:1.36rem}}
+@media(max-width:310px){.routes .lgGrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.routes .lgTile:is(:hover,:focus-visible) img{transform:none}}
+@media(forced-colors:active){.routes .lgTile{border:1px solid LinkText}.routes .lgTileText{background:Canvas;color:CanvasText;text-shadow:none}}
+@font-face{font-family:GuideSora;src:url(assets/heading.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:GuideManrope;src:url(assets/body.woff2) format("woff2");font-weight:200 800;font-display:swap}
+.wrap.routes{--type:GuideSora,Sora,system-ui,sans-serif}
+.routes .lgTileText small{font-family:GuideManrope,Manrope,sans-serif}
+.routes .lgTileText{overflow-wrap:anywhere}
+.routes .lgTileText strong{overflow-wrap:anywhere}
+@media(max-width:420px){.routes>.row{gap:6px}.routes>.row a{font-size:.78rem}.routes h2{font-size:clamp(1.08rem,5.25vw,1.36rem)}}
+.routes .lgTile:focus{outline:3px solid #05645c;outline-offset:3px}
+.routes .lgTile.eye img{object-position:center 21%}
+.routes .lgTile.low img{object-position:center 97%}
+.routes .lgTileText small{letter-spacing:0}
+.routes .cardNote{font:520 .9rem/1.5 GuideManrope,Manrope,sans-serif;max-width:90ch;color:#3f5c65;margin:15px 0 0}
+.routes .lgTile .lgShade{background:linear-gradient(0deg,rgba(0,19,25,.96),rgba(0,21,31,.74) 36%,rgba(0,21,31,.02) 92%)}
+@media(max-width:700px){.routes .lgTile .lgShade{background:linear-gradient(0deg,rgba(1,23,30,.97),rgba(1,24,31,.77) 38%,rgba(1,20,30,.02) 85%)}}

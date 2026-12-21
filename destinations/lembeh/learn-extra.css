@@ -1,0 +1,58 @@
+
+.learnBar,.learnHome,.learnExit{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.learnBar{min-height:74px}
+.learnHome{gap:16px;text-decoration:none;color:var(--green);font:660 1.08rem var(--type)}
+.learnHome span{border-left:1px solid var(--line);padding-left:16px}
+.learnBar nav{gap:clamp(12px,2.6vw,32px)}
+.learnIntro{padding:clamp(28px,3.35vw,46px) 0}
+.learnIntro>.wrap{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:3%}
+.learnIntro h1{font-size:clamp(2.35rem,4.1vw,3.65rem);max-width:17ch;line-height:1.07;margin-top:10px;letter-spacing:-.052em}
+.learnIntro p:not(.kicker){font-size:clamp(1rem,1.3vw,1.18rem);max-width:44ch}
+.learnIntro small{margin-top:12px;font-size:.92rem}
+#practice{padding:clamp(26px,3.1vw,48px) 0}
+#practice h2{font-size:clamp(1.55rem,2.5vw,2.3rem);margin:0 0 20px}
+#practiceSwitch{gap:9px}
+#practiceSwitch button{min-height:46px;overflow-wrap:anywhere}
+#practice .exercise{margin-top:26px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(26px,4.2vw,60px);scroll-margin-top:clamp(200px,38vh,390px)}
+#practice .exercise>div{min-width:0}
+#practice .exercise .sources{margin-top:8px}
+#practice .exercise .textlink{display:flex;padding-block:8px;margin-top:6px}
+#practice .opt[aria-expanded=true]{background:var(--green);color:white}
+.learnID{margin-top:4px;border-left:3px solid var(--green);padding:6px 0 2px 16px}
+.learnID h3{font-size:1.13rem;margin-bottom:0}
+.learnID p,.learnID details{font-size:.93rem;margin-top:9px}
+.learnID details summary,#quickExercises details summary{font-size:1rem;min-height:46px;padding:10px 0}
+#quickExercises .filmwrap{margin-top:16px;aspect-ratio:16/9}
+#quickExercises .filmwrap video{width:100%;height:100%;object-fit:contain}
+#quickExercises .sub{margin:11px 0}
+#quickExercises .readons>div,#pairFrames .pair>div{min-width:0}
+#pairFrames .pair svg[role=img]{width:100%;display:block}
+#sources .creditRows{margin-top:20px;overflow-wrap:anywhere}
+.learnExit{margin-top:20px;padding-top:30px;border-top:1px solid var(--line);flex-wrap:wrap}
+.learnExit h3{margin-bottom:6px}
+.learnExit a{display:inline-flex;justify-content:center;align-items:center}
+@media(max-width:760px){
+ .learnBar{min-height:60px;gap:10px}
+ .learnHome img{width:61px;height:42px}
+ .learnHome span{display:none}
+ .learnIntro>.wrap{grid-template-columns:minmax(0,1fr);gap:14px}
+ .learnIntro p:not(.kicker){max-width:60ch}
+ .learnIntro .kicker{font-size:.69rem}
+ .learnIntro h1{font-size:clamp(2rem,8vw,2.8rem)}
+ .learnIntro small{font-size:.875rem;margin-top:6px}
+ #practice .exercise{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:20px}
+ #practiceSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #practiceSwitch button{padding:9px 6px;min-height:57px;height:100%;line-height:1.35;text-wrap:balance;min-width:0}
+ #practice h2{margin-bottom:14px}
+}
+@media(max-width:430px){
+ .learnBar nav,.learnBar nav .cta{font-size:.79rem}
+ .learnBar nav{gap:13px}
+ .learnBar .cta{padding-inline:10px}
+ .learnIntro{padding:22px 0}
+ .learnIntro h1{font-size:clamp(1.78rem,8.5vw,2.35rem)}
+}
+@media(max-width:355px){
+ .learnBar nav a:first-child{display:none}
+ #practiceSwitch button{font-size:.77rem;padding-inline:4px}
+}

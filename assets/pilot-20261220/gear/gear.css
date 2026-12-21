@@ -1,0 +1,65 @@
+/* Four equipment lessons only. The main header, article, page title and next links inherit the public design. */
+.gear-reader .gear-intro{max-width:920px;margin:clamp(24px,4vw,40px) auto 0}
+.gear-reader .gear-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);align-items:start}
+.gear-reader .gear-pair>*{min-width:0}
+.gear-reader .gear-kicker{color:var(--sea);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin:0 0 .5rem}
+.gear-reader .gear-question{max-width:740px;margin-inline:auto;font:600 clamp(18px,2vw,24px)/1.45 var(--head)}
+.gear-reader .gear-summary{align-self:center;font-size:1.075rem;line-height:1.65}
+.gear-reader .gear-summary h2{font-size:clamp(24px,2.6vw,34px);line-height:1.24}
+.gear-reader .gear-pair figure img{width:100%;height:auto}
+.gear-reader figcaption{font-size:1rem;line-height:1.55;margin-top:.75rem}
+.gear-reader figcaption small,.gear-reader .gear-note{display:block;font-size:.9rem;color:#405a67;line-height:1.65;margin:.55rem 0 0}
+.gear-reader figcaption small a{color:var(--sea)}
+.gear-reader .gear-small{font-size:.875rem}
+.gear-reader .gear-fold{border-block-start:1px solid var(--stroke);margin:1.25rem auto}
+.gear-reader .gear-fold>summary{font-size:1.04rem;color:var(--sea);font-weight:800;padding:.9rem 0;line-height:1.5;cursor:pointer}
+.gear-reader .gear-fold>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.gear-reader .gear-diagram{max-width:420px;margin:1rem auto}
+.gear-reader .gear-crops .gear-diagram{max-width:600px}
+.gear-reader .gear-table{border-collapse:collapse;width:100%;margin:1.2rem auto;font-size:1rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.gear-reader .gear-table caption{font-size:1rem;text-align:left;padding:.8rem 0;font-weight:800}
+.gear-reader .gear-table :is(th,td){padding:.78rem .65rem;border-block-end:1px solid var(--stroke);text-align:left;vertical-align:top}
+.gear-reader .gear-table thead th{background:var(--deep);color:white}
+.gear-reader .gear-table tbody tr:nth-child(even){background:var(--surf)}
+.gear-reader .gear-table tbody th{font-weight:800}
+.gear-reader .gear-prices :is(th,td):not(:first-child){white-space:nowrap;text-align:right}
+.gear-reader .gear-plan th:first-child{width:31%}
+.gear-reader .gear-table td small{display:block;font-size:.9rem;margin-top:.3rem}
+.gear-reader .gear-try{background:var(--surf);padding:clamp(15px,3vw,32px);border-top:4px solid var(--sea)}
+.gear-reader .gear-live :is(label,fieldset){display:block;font:700 1rem/1.5 var(--sans);margin:0 0 1rem;min-width:0}
+.gear-reader .gear-live fieldset{padding:0;border:0}
+.gear-reader .gear-live select{display:block;max-width:100%;width:100%;min-width:0;min-height:48px;color:var(--deep);background:white;border:1px solid var(--sea);border-radius:4px;font:500 1rem/1.4 var(--sans);padding:9px;margin-top:6px}
+.gear-reader .gear-live .gear-check{display:flex;align-items:center;min-height:46px;gap:12px;cursor:pointer;margin:0}
+.gear-reader .gear-live .gear-check input{accent-color:var(--sea);margin:0 0 0 3px;flex:none;width:22px;height:22px}
+.gear-reader .gear-live button{background:var(--deep);border:0;color:white;font-size:1rem;font-weight:800;border-radius:4px;min-height:46px;padding:.7rem 1.2rem;cursor:pointer}
+.gear-reader .gear-live button:hover{background:var(--sea)}
+.gear-reader .gear-feedback{padding:1.15rem;margin:1rem 0;background:white;border-left:4px solid var(--burn)}
+.gear-reader .gear-feedback strong{display:block;font:600 clamp(19px,2.3vw,25px)/1.35 var(--head);margin:0 0 .5rem}
+.gear-reader .gear-feedback p{font-size:1.03rem;line-height:1.62}
+.gear-reader .gear-live meter{display:block;width:100%;height:24px;margin:.25rem 0 1.35rem}
+.gear-reader .gear-rolls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;font-size:1rem;line-height:1.45;text-align:center;margin:1rem auto}
+.gear-reader .gear-rolls>div{border:1px solid var(--stroke);background:white;padding:.55rem .2rem}
+.gear-reader .gear-rolls span{display:block;padding:.35rem 0;font-weight:800}
+.gear-reader .gear-rolls strong{display:block;font:600 1.35rem var(--head)}
+.gear-reader .gear-rolls meter{width:95%;height:20px;display:block;margin:.35rem auto}
+.gear-reader .gear-rolls small{display:block}
+.gear-reader .gear-rolls .gear-miss{border:2px dashed var(--sea);background:transparent}
+.gear-reader .gear-ledger{padding:0;margin:0;list-style:none;font-size:1rem;line-height:1.55}
+.gear-reader .gear-ledger li{padding:.75rem 0;border-top:1px solid var(--stroke);display:grid;grid-template-columns:1fr auto;gap:.5rem}
+.gear-reader .gear-ledger li>div{min-width:0}
+.gear-reader .gear-ledger li>strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gear-reader .gear-ledger small{display:block;margin-top:.35rem;font-size:.9rem;color:#405a67}
+.gear-reader .gear-path{padding:.95rem 1.2rem;border-left:4px solid var(--sea);margin:1.2rem 0;background:white;font-variant-numeric:tabular-nums}
+.gear-reader .gear-path h3{font-size:1.15rem;line-height:1.4}
+@media(max-width:700px){
+ .gear-reader .gear-pair{grid-template-columns:1fr;gap:1.4rem}
+ .gear-reader .gear-rolls{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gear-reader .gear-table{font-size:.95rem}
+ .gear-reader .gear-table :is(th,td){padding:.65rem .3rem}
+ .gear-reader .gear-table td small{font-size:.86rem}
+}
+@media(max-width:400px){
+ .gear-reader .gear-ledger li{grid-template-columns:1fr;gap:.2rem}
+ .gear-reader .gear-prices :is(th,td){font-size:.88rem;padding:.62rem .2rem}
+}
+@media print{.gear-reader .gear-live{display:none}.gear-reader .gear-table tr,.gear-reader figure{break-inside:avoid}}

@@ -1,0 +1,7 @@
+.notebook-copy-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin:18px 0 10px}
+#notebook-copy{font:inherit;font-weight:700;font-size:.95rem;min-height:44px;padding:10px 18px;border:1px solid #8cddd1;border-radius:8px;background:#8cddd1;color:#071b27;cursor:pointer}
+#notebook-copy[hidden]{display:none}
+#notebook-copy:disabled{opacity:.7;cursor:wait}
+#notebook-copy:focus-visible,.copy-template pre:focus-visible{outline:3px solid #f5c78e;outline-offset:5px}
+#notebook-copy-status{margin:0;font-size:.88rem;flex:1 1 220px;min-height:1.65em}
+@media print{.notebook-copy-actions{display:none}}

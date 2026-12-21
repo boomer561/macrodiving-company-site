@@ -131,3 +131,19 @@ body.field{background:var(--salt);color:var(--deep);overflow-wrap:anywhere}
 .exercise p:last-child{margin-bottom:0}
 @media(min-width:661px){.tile-row.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:660px){.filterline label:only-of-type{grid-column:1/-1}.filterline label:only-of-type+button{justify-self:start}}
+
+/* Private field guide pilot, search and return controls */
+#find #hits{top:100%;margin-top:4px;overscroll-behavior:contain;border-radius:5px;box-shadow:0 12px 28px #031f3355}
+.splash .start-here{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:10px}
+.start-here a{display:inline-flex;align-items:center;min-height:42px;font-size:14px;line-height:1.4;color:var(--foam);text-underline-offset:4px;font-weight:650}
+.results-return{display:inline-flex;align-items:center;min-height:42px;text-underline-offset:4px;font-weight:750}
+.results-way{padding-top:18px}
+.catalogue .guide-card>a:focus{outline:3px solid var(--sea);outline-offset:5px;border-radius:2px}
+@media(max-width:540px){
+ .splash .start-here{justify-content:space-between;gap:0 9px}
+ .start-here a{font-size:13px;min-height:44px}
+ #find #hits{max-height:min(47vh,370px)}
+}
+
+.checklist-export textarea {display:block;width:100%;padding:12px;margin:12px 0;background:white;color:#06263c;border:1px solid #729293;font:16px/1.55 var(--sans);resize:vertical}
+.checklist-export a {display:inline-flex;align-items:center;min-height:44px;font-weight:750;text-underline-offset:4px}

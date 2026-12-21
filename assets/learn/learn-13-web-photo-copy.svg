@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="736" viewBox="0 0 360 736" role="img" aria-labelledby="copy-title copy-desc">
+  <title id="copy-title">Keep the edited source; make a separate web copy</title>
+  <desc id="copy-desc">Illustrative example: a 2400 by 1600 pixel edited source has a 3 to 2 frame and 3.84 million pixels. A separate 1200 by 800 pixel web copy keeps that frame shape and has 0.96 million pixels. Each dimension is halved and the pixel count is quartered. File byte size is not predicted. Keep the source and inspect the exported copy.</desc>
+  <rect width="360" height="736" rx="18" fill="#f5faf9"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#123b45" text-anchor="middle">
+    <text x="180" y="34" font-size="23" font-weight="700">1. Example edited source</text>
+    <text x="180" y="64" font-size="21">2400 × 1600 px</text>
+    <rect x="36" y="85" width="288" height="192" rx="0" fill="#dcefeb" stroke="#20666b" stroke-width="3"/>
+    <text x="180" y="174" font-size="23" font-weight="700">3:2 frame</text>
+    <text x="180" y="204" font-size="19">3.84 million pixels</text>
+    <text x="180" y="310" font-size="20" font-weight="700">Keep this file</text>
+    <path d="M180 330V362M171 353L180 362L189 353" fill="none" stroke="#20666b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="180" y="396" font-size="23" font-weight="700">2. Separate web copy</text>
+    <text x="180" y="426" font-size="21">1200 × 800 px</text>
+    <rect x="108" y="448" width="144" height="96" rx="0" fill="#dcefeb" stroke="#20666b" stroke-width="3"/>
+    <text x="180" y="504" font-size="23" font-weight="700">3:2 frame</text>
+    <text x="180" y="575" font-size="19">0.96 million pixels</text>
+    <text x="180" y="605" font-size="20" font-weight="700">Inspect this copy</text>
+    <path d="M24 625H336" stroke="#a1bdbb" stroke-width="1"/>
+    <text x="180" y="653" font-size="18">Half the width and height</text>
+    <text x="180" y="679" font-size="18">One-quarter the pixel count</text>
+    <text x="180" y="711" font-size="18" font-weight="700">File byte size is not predicted</text>
+  </g>
+</svg>

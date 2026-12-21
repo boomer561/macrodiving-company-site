@@ -1,0 +1,20 @@
+/* Private reviewed real-photo exercises. Scoped to the lesson section. */
+.photo-practice{border-top:2px solid var(--accent,#5e948b);margin-block:36px;padding-top:24px;min-width:0}
+.photo-practice *{box-sizing:border-box}
+.photo-practice figure{margin:24px 0;min-width:0}
+.photo-practice img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+.photo-practice figure>img,.photo-practice .photo-marked{border-radius:8px;overflow:hidden}
+.photo-practice .portrait-photo{width:min(100%,540px);margin-inline:auto}
+.photo-practice figcaption{font-size:.85em;line-height:1.6;margin-top:12px;color:inherit}
+.photo-practice figcaption p{margin-block:10px}
+.photo-practice details{border:1px solid var(--rule,#6f8c91);border-radius:8px;padding:16px;margin-block:22px;min-width:0}
+.photo-practice summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding-block:10px;overflow-wrap:anywhere}
+.photo-practice details[open]>summary{margin-bottom:16px}
+.photo-practice a,.photo-practice code{overflow-wrap:anywhere;white-space:normal}
+.photo-practice :is(a,summary):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.photo-practice .notice{border-left:3px solid var(--accent,#5e948b);padding:12px 16px}
+.photo-practice .worked-note dt{font-weight:700;margin-top:22px}
+.photo-practice .worked-note dd{margin:6px 0 20px}
+#free-photo-notebook-example #observation-to-next-step{width:min(100%,360px);margin-inline:auto}
+@media(max-width:650px){.photo-practice{margin-block:28px;padding-top:20px}.photo-practice details{padding:12px}.photo-practice .notice{padding:10px 12px}}
+@media print{#free-photo-notebook-example{display:none}}

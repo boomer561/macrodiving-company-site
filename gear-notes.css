@@ -1,0 +1,23 @@
+/* Three private Learn examples */
+.prose .example14{font-variant-numeric:tabular-nums}
+.prose .example14 h4{font:650 1.12rem/1.4 Sora,system-ui,sans-serif;letter-spacing:-.02em;color:var(--sea);margin:1.5rem 0 .7rem}
+.prose .sumtable{max-width:100%;margin:1.5rem 0;overflow:auto}
+.prose .sumtable caption{text-align:left;font-weight:800;margin:0 0 .5rem}
+.prose .sumtable table{min-width:0;table-layout:fixed}
+.prose .sumtable :is(th,td){border-bottom:1px solid var(--line);padding:.78rem .5rem;font-size:1rem}
+.prose .sumtable tr :first-child{width:43%}
+.prose .sumtable tr :not(:first-child){text-align:right}
+.prose .sumtable tbody tr:is(:nth-child(6),:last-child){background:var(--mist);font-weight:800}
+.prose .example14 details,.prose .modelnote{border-block:1px solid var(--line);padding:.3rem 0 .65rem;margin:1rem 0}
+.prose .example14 summary,.prose .modelnote summary{cursor:pointer;font-weight:800;color:var(--green);padding:.65rem 0}
+.prose .example14 .items{list-style:none;margin:0;padding:0}
+.prose .items li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.7rem;font-size:.99rem;padding:.8rem 0;margin:0;border-top:1px solid var(--line)}
+.prose .items small,.prose .fit-detail small{display:block;font-size:.89rem;line-height:1.55;margin-top:.24rem;color:var(--soft)}
+.prose .optical{margin-top:1.65rem;border-left:3px solid var(--green);padding-left:clamp(.8rem,2.4vw,1.5rem)}
+.prose .fit-detail{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:1.35rem}
+.prose .fit-detail img{width:100%;border-radius:.55rem;height:auto}
+.prose .fit-detail figcaption{margin-top:0;color:var(--ink);font-size:1.03rem}
+.prose .fit-detail small{margin-top:1rem}
+.prose .fit-detail>a,.prose .learn-schematic>a{display:block;cursor:zoom-in}
+@media(max-width:650px){.prose .fit-detail{grid-template-columns:1fr;gap:.85rem}.prose .sumtable :is(th,td){padding:.65rem .24rem;font-size:clamp(.78rem,3.4vw,.94rem)}.prose .sumtable tr :first-child{width:36%}.prose .items li{grid-template-columns:1fr;gap:.2rem}}
+@media(max-width:370px){.prose .sumtable table{min-width:285px}}

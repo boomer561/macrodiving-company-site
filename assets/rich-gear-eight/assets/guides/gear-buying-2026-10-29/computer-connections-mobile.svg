@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1350" viewBox="0 0 360 1350" role="img" aria-labelledby="title desc">
+<title id="title">Match the computer to its transmitter</title>
+<desc id="desc">Two separate manufacturer-documented contexts, not cross-brand pairings. Swift GPS supports Peregrine TX and Tern TX; GPS coordinates are obtained at surface entry and exit, not underwater. Garmin Descent T2 supports pressure and send and receive predefined messages with Mk3i and X50i. Mk2i receives messages. Current compatible firmware and the actual regulator installation still need review.</desc>
+<rect width="360" height="1350" fill="#f5f2e9"/>
+<g font-family="Arial,sans-serif" fill="#153f40">
+<text x="20" y="35" font-size="23" font-weight="bold">Match the computer</text><text x="20" y="65" font-size="23" font-weight="bold">to its transmitter.</text>
+<text x="20" y="97" font-size="16">Two contexts · no cross-brand pairing</text>
+<rect x="12" y="120" width="336" height="475" rx="12" fill="white"/>
+<text x="28" y="155" font-size="21" font-weight="bold">1 · Shearwater example</text>
+<rect x="40" y="182" width="280" height="64" rx="8" fill="#e4efeb"/>
+<text x="180" y="220" font-size="20" text-anchor="middle" font-weight="bold">Swift GPS transmitter</text>
+<path d="M180 255V291m-7-7 7 8 7-8" fill="none" stroke="#276568" stroke-width="2.5"/>
+<rect x="40" y="305" width="280" height="89" rx="8" fill="#e4efeb"/>
+<text x="180" y="342" font-size="20" text-anchor="middle" font-weight="bold">Peregrine TX</text><text x="180" y="371" font-size="20" text-anchor="middle" font-weight="bold">Tern TX</text>
+<text x="28" y="428" font-size="17">Two examples named by the maker.</text>
+<path d="M28 451H330" stroke="#4e8b9b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="28" y="480" font-size="18" font-weight="bold">GPS: surface entry and exit</text>
+<text x="28" y="511" font-size="17">GPS does not work underwater.</text>
+<text x="28" y="541" font-size="17">Tank pressure is a separate function.</text>
+<text x="28" y="571" font-size="16">Current compatible firmware required.</text>
+<rect x="12" y="615" width="336" height="465" rx="12" fill="white"/>
+<text x="28" y="650" font-size="21" font-weight="bold">2 · Garmin example</text>
+<rect x="40" y="677" width="280" height="64" rx="8" fill="#e4efeb"/>
+<text x="180" y="715" font-size="20" text-anchor="middle" font-weight="bold">Descent T2 transceiver</text>
+<path d="M180 750V786m-7-7 7 8 7-8" fill="none" stroke="#276568" stroke-width="2.5"/>
+<rect x="40" y="800" width="280" height="89" rx="8" fill="#e4efeb"/>
+<text x="180" y="837" font-size="20" text-anchor="middle" font-weight="bold">Descent Mk3i</text><text x="180" y="866" font-size="20" text-anchor="middle" font-weight="bold">Descent X50i</text>
+<text x="28" y="922" font-size="18" font-weight="bold">Pressure + send/receive</text><text x="28" y="950" font-size="18" font-weight="bold">predefined in-dive messages</text>
+<text x="28" y="983" font-size="17">Mk2i + T2: receives messages.</text>
+<text x="28" y="1013" font-size="17">Do not copy every Mk3i function.</text>
+<text x="28" y="1047" font-size="16">Current compatible firmware required.</text>
+<text x="20" y="1119" font-size="18" font-weight="bold">Still separate: actual installation</text>
+<text x="20" y="1150" font-size="17">Regulator connection, unit condition</text><text x="20" y="1178" font-size="17">and complete cost remain to check.</text>
+<text x="20" y="1216" font-size="16">No underwater satellite position,</text><text x="20" y="1243" font-size="16">rescue guarantee or fitting procedure.</text>
+<text x="20" y="1293" font-size="15">Original Macro Diving editorial diagram</text><text x="20" y="1320" font-size="15">5 November 2026 · reference contexts</text>
+</g></svg>

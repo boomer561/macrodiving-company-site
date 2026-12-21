@@ -1,0 +1,75 @@
+/* The help link remains full width at the end of the travel index. */
+#top #main #travelMenu .tgLinks a:last-child{grid-column:1 / -1;flex-direction:row;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+#top #main #travelMenu .tgLinks a:last-child>span:last-child{display:block}
+#top #main #travelMenu .tgLinks a:last-child>span:first-of-type{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+#top #main #travelMenu .tgLinks a:last-child small{margin:0}
+#top #main #travelMenu .tgLinks a{padding-block:17px}
+#top #main #travelMenu .tgLinks a>span:first-of-type{min-width:0}
+#top #main #connected h2{letter-spacing:-.039em;text-wrap:balance}
+.cnIntro{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(28px,4vw,56px)}
+#connected .cnDeck{margin:12px 0 22px;max-width:51ch;color:#244e59;font-weight:570;line-height:1.54;font-size:clamp(1.06rem,1.44vw,1.2rem)}
+.cnIntro figure img{border-radius:10px;display:block;width:100%;height:auto}
+.cnIntro figcaption{color:#355461}
+#connected dl,#connected dd{margin:0}
+#connected dt{font:640 1rem/1.43 var(--type);letter-spacing:-.018em;color:var(--navy)}
+#connected dd{font-size:1rem;line-height:1.56}
+.cnOptions>div,.cnApps>div{display:grid;grid-template-columns:7.1rem minmax(0,1fr);gap:12px;padding-block:14px;border-top:1px solid var(--line)}
+.cnOptions>div:last-child{padding-bottom:0}
+.cnLine{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;background:#e4f2ec;border-radius:10px;padding:24px 28px;margin-block:36px 32px}
+#top #main #connected h3{font:660 clamp(1.22rem,1.78vw,1.5rem)/1.32 var(--type);letter-spacing:-.029em;color:var(--navy);margin:32px 0 14px}
+#top #main #connected .cnLine h3{margin:0 0 6px}
+.cnLine p{max-width:79ch}
+#top #main .cnLine a{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:48px;background:#065c56;color:white;font:700 .96rem/1.4 Manrope,sans-serif;white-space:nowrap;padding:12px 18px;text-decoration:none;border-radius:8px}
+#top #main .cnLine a:hover{background:#083d3d}
+.cnMore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:30px clamp(26px,6vw,86px)}
+#connected .cnMore>nav{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px 16px;margin:0;white-space:normal;overflow:visible}
+#connected .cnMore>nav a,#connectionChecks a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem}
+#connected .cnArticle details{border-bottom:1px solid var(--line)}
+#connected .cnArticle summary{font-size:1.08rem}
+#connected .cnArticle p{max-width:72ch}
+.cnApps>div{grid-template-columns:14rem minmax(0,1fr);gap:21px;padding-block:17px}
+.cnApps dt{display:flex;align-items:flex-start;gap:12px}
+.cnApps svg{color:var(--green);flex-shrink:0}
+.cnApps small{display:block;margin-top:3px;color:#335a60;font:630 .86rem/1.35 Manrope,sans-serif;letter-spacing:0}
+.cnArticle .tgSources{margin-top:26px}
+#connected .tgBack{border-top:0}
+#connectionChecks{scroll-margin-top:18px}
+#top #main .tgMeter{font-variant-numeric:tabular-nums}
+#top #main #checklist .tgTasks{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
+@media(max-width:1130px){
+ #top #main #checklist .tgTasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cnIntro{grid-template-columns:1.28fr 1fr}
+ .cnApps>div{grid-template-columns:11.5rem minmax(0,1fr)}
+ .cnOptions>div{grid-template-columns:6.2rem minmax(0,1fr)}
+}
+@media(max-width:900px){
+ .cnIntro,.cnMore{grid-template-columns:1fr;gap:16px}
+ .cnIntro figure{width:100%;max-width:520px;margin-inline:auto}
+ #connected .cnMore>nav{flex-direction:row;flex-wrap:wrap;gap:0 16px}
+ .cnLine{padding:20px;margin-block:23px 10px;flex-wrap:wrap;gap:14px}
+ .cnLine p{max-width:66ch}
+ #top #main #travelMenu .tgLinks a{padding-block:13px}
+}
+@media(max-width:640px){
+ #top #main #travelMenu .tgLinks a{padding:10px 0;gap:5px}
+ #top #main #travelMenu .tgLinks a:last-child{padding-block:11px}
+ #top #main #travelMenu .tgLinks a:last-child>span:first-of-type{display:block}
+ #top #main #travelMenu strong{font-size:.94rem}
+ #top #main #checklist .tgTasks{grid-template-columns:1fr}
+ .cnOptions>div,.cnApps>div{grid-template-columns:1fr;gap:5px}
+ .cnOptions>div{padding-block:12px}
+ .cnApps dt{gap:8px}
+ .cnApps dt span{flex:1}
+ .cnApps small{display:inline-block;margin:0 0 0 8px;font-size:.8rem}
+ .cnApps dd{padding-left:33px}
+ #top #main .cnLine a{width:100%}
+ #top #main #connected .cnArticle summary{font-size:.99rem}
+ #top #main #connected .cnArticle .tgSources summary{font-size:.9rem}
+ #connected .cnMore>nav a{font-size:.9rem}
+ #connected .cnDeck{margin-bottom:16px}
+}
+@media(max-width:370px){
+ #top #main #travelMenu strong{font-size:.89rem}
+ .cnApps small{display:block;margin:2px 0}
+ .cnLine{padding:17px}
+}

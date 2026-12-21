@@ -1,0 +1,51 @@
+/* Travel preparation in the existing Trip essentials, Staying Connected and notebook views. */
+#top #main #notes .acBank{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(270px,1fr);gap:clamp(24px,4.4vw,67px);margin:32px 0 38px;align-items:start}
+#top #main .acBank h3,#top #main #travelReady h3{font:660 clamp(1.22rem,2vw,1.55rem)/1.28 var(--type);letter-spacing:-.03em;margin:0 0 10px;color:var(--navy)}
+.acBank>div>p,#connected #online>p{max-width:68ch;margin:0 0 20px}
+.acBank aside{margin-top:0;background:#e4f2ec;padding:clamp(19px,2.2vw,31px);border-radius:10px}
+#top #main .acBank aside h3{display:flex;align-items:center;gap:12px;font-size:1.22rem}
+.acBank aside ul{padding:0 0 0 20px;margin:14px 0 18px}
+.acBank aside li{margin:8px 0;padding-left:3px}
+.acBank li::marker,.acBank svg,#online svg{color:var(--green)}
+.acBank svg,#online svg{flex-shrink:0}
+#top #main .acBank aside a,#top #main .acNext a,#top #main #checklist .acSkip a{display:inline-flex;align-items:center;min-height:44px;line-height:1.4;font-size:.95rem}
+#top #main .acBank aside a{display:flex;justify-content:center;text-align:center}
+#top #main .acBank aside .acOpen{font-weight:760;gap:10px;padding:12px 15px;background:#065c56;color:white;border-radius:8px;text-decoration:none;margin-bottom:7px}
+#top #main .acBank aside .acOpen:hover{background:#083d3d}
+#top #main .acBank .acQuestion summary,#top #main #connected #online .acQuestion summary{font:630 1.05rem/1.4 var(--type);letter-spacing:-.018em;gap:16px;padding:17px 0;text-wrap:pretty}
+#top #main .acQuestion summary span{display:flex;align-items:center;gap:12px}
+#top #main .acQuestion summary:hover span{color:#065c56}
+#top #main .acQuestion[open] summary{color:#055951}
+#top #main .acQuestion>div>a{display:inline-flex;min-height:42px;align-items:center;font-size:.95rem;margin-top:3px}
+#top #main .acQuestion>div p{max-width:67ch}
+#top #main #connected #online .acQuestion>div{padding-left:37px}
+#top #main #connected #online .acQuestion{border-bottom:0}
+#top #main #online .acNext{border-top:1px solid var(--line);padding:7px 0}
+#top #main .acNext{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
+#top #main .acBank .acSources,#top #main #connected #online .acSources{margin:0}
+#top #main #online .acSources+.acSources{border-top:0}
+#top #main .acBank .acSources summary,#top #main #connected #online .acSources summary{font:670 .95rem/1.45 Manrope,sans-serif;min-height:44px;padding:13px 0;letter-spacing:0}
+#top #main .acBank .acSources{border-bottom:1px solid var(--line)}
+#top #main #checklist .acSkip{margin-top:3px}
+#top #main #checklist .tgTasks{margin-top:12px}
+#top #main #travelReady{padding:22px 0 14px;margin:20px 0 15px;border-block:1px solid var(--line)}
+#top #main #travelReady h3{font-size:1.28rem}
+#top #main #travelReady .acChecks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:16px}
+#top #main #travelReady .acChecks label.check{line-height:1.55;background:transparent}
+#banking,#online,#travelReady,.acQuestion{scroll-margin-top:15px}
+@media(max-width:850px){
+ #top #main #notes .acBank{grid-template-columns:1fr;gap:19px}
+ #top #main #travelReady .acChecks{grid-template-columns:1fr;gap:0}
+ #top #main .acBank aside{padding:21px}
+ #top #main #connected #online .acQuestion>div{padding-left:0}
+ #top #main #connected .cnMore>nav{gap:0 16px}
+}
+@media(max-width:520px){
+ #top #main #notes .acBank{margin:24px 0}
+ #top #main .acBank .acQuestion summary,#top #main #connected #online .acQuestion summary{font-size:1rem;padding-block:15px;gap:10px}
+ #top #main .acBank .acSources summary,#top #main #connected #online .acSources summary{font-size:.89rem;gap:8px}
+ #top #main .acQuestion summary span{gap:8px}
+ #top #main .acNext a{font-size:.88rem}
+ #top #main .acNext{column-gap:15px}
+ #top #main #notes .acBank aside h3{font-size:1.12rem}
+}

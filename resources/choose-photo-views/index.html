@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="canonical" href="https://macrodiving.com/resources/choose-photo-views/index.html"><title>Which view answers your question? — Macro Diving Learn</title>
+<style>
+:root{color-scheme:light;--ink:#123f46;--muted:#4a6261;--paper:#f6f3eb;--card:#fffdf7;--line:#bdcdc6;--accent:#ac4937;--wash:#e8efea}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1280px;margin:auto;padding:32px 26px 58px}a{color:inherit;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}p{margin:0 0 16px}h1,h2,h3{line-height:1.14;letter-spacing:-.025em}h1{font-size:clamp(34px,4.6vw,58px);max-width:850px;margin:14px 0 20px}h2{font-size:28px;margin:0 0 14px}h3{font-size:22px;margin:0}.brand{font-size:14px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.status{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:5px;padding:5px 10px;margin:16px 0 0}.intro{font-size:20px;max-width:850px}.context{max-width:900px;color:var(--muted);font-size:15px}.task{margin:28px 0 22px;background:var(--wash);border-left:4px solid var(--ink);padding:22px 24px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}.task p:last-child{margin-bottom:0}.task h2{font-size:25px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start;margin:0 0 28px}.photo{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);min-width:0}.photo-heading{padding:16px 18px;border-bottom:1px solid var(--line)}.photo-stage{aspect-ratio:1/1;display:grid;place-items:center;background:#dce4dd}.photo-stage img{display:block;width:100%;height:100%;object-fit:contain}.photo figcaption{padding:16px 18px}.open-photo{display:inline-block;font-weight:700;padding:5px 0;margin-bottom:9px;min-height:38px}.credit{font-size:13px;line-height:1.5;color:var(--muted);margin:0}.credit a{overflow-wrap:anywhere}.small{font-size:14px;color:var(--muted)}.caption-note{margin:16px 0 0;font-size:14px;color:var(--muted)}.answer{border:1px solid var(--line);border-radius:10px;background:var(--card);max-width:980px}.answer>summary{padding:20px 24px;font-size:22px;font-weight:700;cursor:pointer;line-height:1.35}.answer[open]>summary{border-bottom:1px solid var(--line)}.answer-body{padding:24px;max-width:900px}.answer-body p:last-child{margin-bottom:0}.practice{margin:36px 0 0;max-width:980px;padding:28px 0;border-top:1px solid var(--line)}blockquote{border-left:3px solid var(--line);margin:20px 0;padding:2px 0 2px 20px;font-size:19px;line-height:1.55}.button{display:inline-block;padding:12px 17px;background:var(--ink);color:white;font-weight:700;text-decoration:none;border-radius:6px;margin:2px 0 12px}.source{border-top:1px solid var(--line);max-width:980px;margin-top:8px}.source>summary{font-size:17px;font-weight:700;cursor:pointer;padding:18px 0}.source-body{padding:0 0 20px;font-size:15px;color:var(--muted);max-width:900px}.source-body p:last-child{margin-bottom:0}footer{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;color:var(--muted);font-size:13px}.skip{position:absolute;left:12px;top:-100px;padding:10px;background:var(--card)}.skip:focus{top:12px;z-index:2}@media(max-width:860px){.gallery{grid-template-columns:1fr;max-width:650px}.photo-stage{aspect-ratio:auto}.photo-stage img{height:auto}.photo-heading{padding:14px 18px}}@media(max-width:520px){main{padding:24px 18px 42px}.intro{font-size:18px}.task{padding:19px 18px;margin-top:23px}.task h2{font-size:23px}.gallery{gap:22px}.answer>summary{font-size:20px;padding:18px}.answer-body{padding:18px}.practice{margin-top:28px}blockquote{font-size:18px;padding-left:15px}.context{font-size:14px}h2{font-size:25px}}@media print{body{background:white;color:black}main{padding:0}.status,.skip{display:none}.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.photo-stage{aspect-ratio:1/1}.photo-stage img{height:100%;object-fit:contain}a{color:inherit}.photo{break-inside:avoid}.button{background:none;color:black;padding:0}}
+
+/* Optional hints are independent overlays; original image files are unchanged. */
+.hint-switch{width:22px;height:22px;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--ink)}
+.hint-label{font-weight:750;cursor:pointer;display:inline-block;padding:10px 4px;min-height:44px}
+.hint-switch:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.hint-help{max-width:850px;margin:0 0 20px;font-size:14px;color:var(--muted)}
+.photo-frame{position:relative;width:100%;line-height:0}
+.photo-frame img{display:block;width:100%;height:auto;object-fit:contain}
+.hint-marker{display:none;position:absolute;left:var(--mark-x);top:var(--mark-y);transform:translate(-50%,-50%);width:30px;height:30px;place-items:center;border:2px solid white;border-radius:50%;background:#123f46;color:#fff;font:750 15px/1 system-ui;box-shadow:0 0 0 2px #123f46;pointer-events:none}
+.view-hint{display:none;background:var(--wash);padding:12px;margin:14px 0 0;border-radius:6px;font-size:15px;line-height:1.55}
+.view-hint strong{display:block;margin-bottom:6px}
+#look-hints:checked~.gallery .hint-marker{display:grid}
+#look-hints:checked~.gallery .view-hint{display:block}
+.second-task{max-width:980px;margin-top:30px}
+.second-task .answer{margin-top:18px}
+.back-photos{display:inline-block;margin:4px 0 14px;font-weight:700}
+@media(max-width:520px){.hint-marker{width:27px;height:27px;font-size:14px}}
+@media print{.hint-switch,.hint-label,.hint-help,.hint-marker,.view-hint{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to the question</a>
+<main>
+<header>
+<nav class="brand" aria-label="Learn navigation"><a href="../../learn.html">← Back to Learn</a> · <a href="focus.html">Open the focus comparison →</a></nav>
+<p class="status">Photo-selection practice · No camera needed</p>
+<h1>Which view answers your question?</h1>
+<p class="intro">You do not need a camera or your own photographs to try this exercise. Compare three real photographs and choose the views that answer a specific question.</p>
+<p class="context">Photographs by <strong>Pauline Walsh Jacobson</strong>, published in <a href="https://www.inaturalist.org/observations/189015112" target="_blank" rel="noopener noreferrer">one iNaturalist observation</a> dated 24 April 2016. A, B and C are viewing labels, not a capture timeline. These are three of six published photographs; we do not have the photographer’s full camera files or rejected frames.</p>
+</header>
+
+<section class="task" aria-labelledby="choose" id="question">
+<p class="eyebrow">Look before choosing</p>
+<h2 id="choose" tabindex="-1">Choose two views for a reader</h2>
+<p>Show both the front of this fish’s head and more of its body shape from a higher viewpoint. Which two photographs would you start with? For each, name one thing you can see in it that the other shows less clearly. What does the remaining photograph add?</p>
+<p class="small">Look at each full frame. Open a photograph if you want a larger view, then compare your reasoning below.</p>
+</section>
+
+<input class="hint-switch" type="checkbox" id="look-hints" aria-describedby="hint-help">
+<label class="hint-label" for="look-hints">Show me where to look</label>
+<p class="hint-help" id="hint-help">Try your own comparison first. The numbered dots are starting points for looking, not anatomical labels. Uncheck the box to hide them and their explanations.</p>
+
+<div class="gallery" id="compare-photos" tabindex="-1" aria-label="Three photographs to compare">
+<figure class="photo" id="view-a">
+<div class="photo-heading"><h3>A · Close frontal view</h3></div>
+<div class="photo-stage"><div class="photo-frame"><img src="images/pauline-front-330993160.jpg" width="960" height="720" alt="A: A close view of an orange-brown fringed fish’s head, with an open mouth near the lower center and many thin strands overlapping the face. The creator’s signature is visible at lower right." decoding="async"><span class="hint-marker" aria-hidden="true" style="--mark-x:50%;--mark-y:64%">1</span></div></div>
+<figcaption><a class="open-photo" href="images/pauline-front-330993160.jpg" target="_blank" rel="noopener">Open full photograph A ↗</a><p class="credit">Photo: © Pauline Walsh Jacobson · <a href="https://www.inaturalist.org/photos/330993160" target="_blank" rel="noopener noreferrer">Source photo 330993160</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p><p class="caption-note">Unchanged published 960 × 720 image, displayed smaller here. Creator’s signature retained.</p><p class="view-hint"><strong>1 · Find the mouth area.</strong>Look around dot 1. What can you see of the front of the head that the wider views show less prominently?</p></figcaption>
+</figure>
+<figure class="photo" id="view-b">
+<div class="photo-heading"><h3>B · Higher, wider view</h3></div>
+<div class="photo-stage"><div class="photo-frame"><img src="images/pauline-higher-330993156.jpg" width="960" height="720" alt="B: An elevated oblique view of an orange-brown fringed fish, with the head toward lower left and more of the body and fins extending toward upper right above dark seabed. The creator’s signature remains at upper left." decoding="async"><span class="hint-marker" aria-hidden="true" style="--mark-x:61%;--mark-y:44%">2</span></div></div>
+<figcaption><a class="open-photo" href="images/pauline-higher-330993156.jpg" target="_blank" rel="noopener">Open full photograph B ↗</a><p class="credit">Photo: © Pauline Walsh Jacobson · <a href="https://www.inaturalist.org/photos/330993156" target="_blank" rel="noopener noreferrer">Source photo 330993156</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p><p class="caption-note">Unchanged published 960 × 720 image, displayed smaller here. Creator’s signature retained.</p><p class="view-hint"><strong>2 · Follow the body from a higher view.</strong>Look around dot 2, then follow the head toward the upper-right body. Which areas were outside the close framing of A?</p></figcaption>
+</figure>
+<figure class="photo" id="view-c">
+<div class="photo-heading"><h3>C · Angled portrait</h3></div>
+<div class="photo-stage"><div class="photo-frame"><img src="images/pauline-angled-330993155.jpg" width="960" height="720" alt="C: An orange-brown fringed fish seen at an angle, with the visible eye and side of the head near the center and the mouth toward lower left. Its rear body extends beyond the right side; the creator’s signature is visible at upper left." decoding="async"><span class="hint-marker" aria-hidden="true" style="--mark-x:50%;--mark-y:61%">3</span></div></div>
+<figcaption><a class="open-photo" href="images/pauline-angled-330993155.jpg" target="_blank" rel="noopener">Open full photograph C ↗</a><p class="credit">Photo: © Pauline Walsh Jacobson · <a href="https://www.inaturalist.org/photos/330993155" target="_blank" rel="noopener noreferrer">Source photo 330993155</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p><p class="caption-note">Unchanged published 960 × 720 image, displayed smaller here. Creator’s signature retained.</p><p class="view-hint"><strong>3 · Relate the front to the side.</strong>Look around dot 3 at the head near the visible eye. How does this view relate the front to the side? Leave unclear edges unresolved.</p></figcaption>
+</figure>
+</div>
+
+<details class="answer" id="answer">
+<summary>Compare your reasoning</summary>
+<div class="answer-body">
+<p>I would start with <strong>A and B</strong> for this purpose. A gives the close frontal view of the head and mouth area. B includes more of the upper body, fins and setting from a higher viewpoint. Each contributes information the other shows less prominently; neither supplies a complete, clean outline.</p>
+<p>The framing and mouth opening also differ. These photographs do not isolate the effect of camera angle, focus or lighting.</p>
+<p><strong>C is still useful.</strong> It adds an angled portrait of the head and visible side. Leaving it out of this first pair does not judge its quality. Try the next question to see how another purpose changes the selection.</p>
+<p>Thin strands and nearby surfaces overlap visually, and some edges remain soft or hidden. Describe the parts you can follow and leave the rest unresolved. These views do not by themselves confirm the species or reveal every anatomical feature.</p>
+</div>
+</details>
+
+<section class="second-task" aria-labelledby="second-question">
+<p class="eyebrow">Try another purpose</p>
+<h2 id="second-question">Change the question, change the pair</h2>
+<p>This time, help a reader compare the front of the head with an angled view of the head and side. Choose two photographs. For each choice, point to one thing you can see in the photograph itself that makes it useful for this purpose. What does the photograph you leave out still contribute?</p>
+<a class="back-photos" href="#compare-photos">Look at the three photographs again ↑</a>
+<p class="small">Say your answer aloud or jot it down before opening the example. More than one selection can be useful when you explain what it shows.</p>
+<details class="answer" id="second-answer">
+<summary>Compare a second possible answer</summary>
+<div class="answer-body">
+<p>I would choose <strong>A and C</strong>. A presents the close front of the head. C adds an angled view around the visible eye and side of the head, with the mouth toward the lower left. Each contributes a different view of the area we want to compare.</p>
+<p><strong>B remains useful:</strong> it includes more upper body, fins and surrounding seabed from a higher viewpoint. That wider coverage suited the first question better. Leaving it out of this pair does not judge its quality.</p>
+<p>The purpose changed, so the useful pair changed. Support your choice with what you can see, and leave unclear edges unresolved.</p>
+</div>
+</details>
+</section>
+
+<section class="practice" aria-labelledby="note-title">
+<p class="eyebrow">Take one question forward</p>
+<h2 id="note-title">Write one useful note</h2>
+<blockquote><p><strong>Practice: credited reference photographs A–C</strong></p><p>Source: Pauline Walsh Jacobson, iNaturalist observation 189015112. A: photo 330993160; B: photo 330993156; C: photo 330993155.</p><p>I chose A to show the front of the head and B to add more body from a higher viewpoint. C supplies an angled portrait. Framing and mouth opening also differ. I cannot establish capture order or what happened between these photographs. This is practice with reference photographs, not my own sighting record.</p></blockquote>
+<p>Try a different purpose and explain your choices with one visible difference. If you copy this into My Next Dive, label it “Practice: credited reference photographs A–C” and record the source instead of your own filename. It is not your own sighting record.</p>
+<a class="button" href="../my-next-dive/index.html" target="_blank" rel="noopener">Open My Next Dive ↗</a>
+<p class="small">Opens My Next Dive in another tab, so your place in this exercise stays here.</p>
+</section>
+
+<details class="source" id="source-notes">
+<summary>What the source tells us</summary>
+<div class="source-body">
+<p>These images are useful for comparing views. They are not a controlled experiment isolating focus, exposure or lighting, or a standard for judging sharpness or color accuracy.</p>
+<p>The source identifies this observation as Antennarius striatus. We retain that source label without independently confirming the species; this lesson describes the visible fish. The pictures are grouped in one source observation; their exact capture order, processing history and encounter circumstances are not established by the retrieved record. No claim about animal behavior, handling or photographer intent follows from these views.</p>
+<p>These are published JPEGs, not untouched camera originals. Macro Diving has made no crop, retouching, color correction, generated addition or other pixel change. The published renditions are 960 × 720 pixels; enlargement cannot recover missing detail. Creator signatures remain visible. B is a higher oblique view rather than a straight-down photograph, and the mouth opening and framing differ between views.</p>
+<p>Optional numbered markers and hints are Macro Diving teaching overlays; they are separate from the unchanged photographs and do not identify exact anatomical boundaries. Credit, license and source links remain with every photograph. The photographer does not endorse Macro Diving by making these images available. <a href="https://www.inaturalist.org/observations/189015112" target="_blank" rel="noopener noreferrer">View the source observation ↗</a>.</p>
+</div>
+</details>
+<footer>Macro Diving Learn · Photo-selection practice · No account, upload or camera needed</footer>
+</main>
+</body>
+</html>

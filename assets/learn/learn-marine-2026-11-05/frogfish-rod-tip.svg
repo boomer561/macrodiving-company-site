@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" role="img" aria-labelledby="rod-title rod-desc">
+<title id="rod-title">Supporting rod and terminal lure</title><desc id="rod-desc">A conceptual two-part diagram, not a fish outline. A curved green line labeled one ends at an orange shape labeled two. One is the illicium, the supporting modified dorsal spine. Two is the esca, the fleshy lure at its tip. The base and fish's head are not drawn. Curvature and lure shape are invented.</desc>
+<rect width="360" height="480" fill="#f5f2e9"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#153f40">
+<text x="20" y="33" font-size="23" font-weight="bold">Read the rod, then its tip</text>
+<text x="20" y="60" font-size="16">Conceptual parts · not to scale</text>
+<rect x="12" y="80" width="336" height="197" rx="10" fill="white"/>
+<path d="M76 248C65 208 110 198 137 177C166 155 174 113 219 130L248 145" fill="none" stroke="#17635f" stroke-width="6"/>
+<ellipse cx="260" cy="149" rx="17" ry="12" fill="#d99c55" stroke="#875424" stroke-width="2"/>
+<circle cx="71" cy="150" r="15" fill="#17635f"/><text x="71" y="156" fill="white" font-size="19" text-anchor="middle">1</text><path d="M87 153L124 180" fill="none" stroke="#17635f" stroke-width="2"/>
+<circle cx="302" cy="108" r="15" fill="#875424"/><text x="302" y="114" fill="white" font-size="19" text-anchor="middle">2</text><path d="M293 121L272 140" fill="none" stroke="#875424" stroke-width="2"/>
+<text x="92" y="253" font-size="15">Head and base are not drawn.</text>
+<text x="20" y="310" font-size="19" font-weight="bold">1 · Illicium: supporting rod</text>
+<text x="20" y="338" font-size="17">A modified dorsal-fin spine.</text>
+<text x="20" y="377" font-size="19" font-weight="bold">2 · Esca: fleshy terminal lure</text>
+<text x="20" y="405" font-size="17">Connected at the end of the rod.</text>
+<text x="20" y="444" font-size="16">Shapes vary; no real fish is modeled.</text>
+<text x="20" y="468" font-size="14">Original Macro Diving teaching schematic</text>
+</g></svg>

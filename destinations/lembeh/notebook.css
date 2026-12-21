@@ -1,0 +1,59 @@
+/* The local notebook is one spread, with its live trip estimate in the margin. */
+#journal .deck {max-width:66ch;font-size:clamp(1rem,1.18vw,1.09rem)}
+#journal .tools {margin-top:20px;gap:8px 12px}
+#journal .tools a,#journal .tools button {min-height:44px}
+#journal #wipe {margin-left:auto;font-weight:660;color:var(--green)}
+#journal #bookStatus:not(:empty) {max-width:68ch;color:var(--ink)}
+#journal #bookStatus:empty {display:none}
+#journal .nbIndex {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);
+  align-items:stretch;gap:clamp(20px,3vw,40px);
+  margin:26px 0 32px;padding-block:22px;
+  border-block:1px solid var(--line);overflow-wrap:anywhere
+}
+#journal .nbTrip {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+#journal .nbTitle {margin:0 0 4px;font-size:1.15rem}
+#journal .nbDates,#journal .nbGroup {font-size:.92rem;font-weight:570;color:#405d63;line-height:1.5}
+#journal .nbPrice {font:680 clamp(1.06rem,1.5vw,1.26rem)/1.36 var(--type);letter-spacing:-.025em;color:var(--navy);margin:12px 0 3px}
+#journal .nbItems {
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,3.45fr);
+  column-gap:18px;margin:0;border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)
+}
+#journal .nbName {font:620 .94rem/1.4 var(--type);letter-spacing:-.025em;color:var(--navy)}
+#journal .nbValue {display:flex;justify-content:space-between;align-items:center;gap:8px 18px;margin:0;padding:2px 0}
+#journal .nbDetail {font-size:.94rem;line-height:1.5;font-weight:530;margin:0;color:#36535b}
+#journal a.nbLink {font-size:.89rem;display:inline-flex;flex-shrink:0;max-width:100%;min-height:44px;align-items:center;color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+#journal .nbLink:hover {text-decoration-thickness:2px}
+#journal .journal {gap:clamp(26px,5vw,68px)}
+#journal .journal label.check {min-height:42px;margin-top:6px}
+#journal .journal .check input {margin-top:.22em}
+#journal #seenList:empty {display:none}
+#journal .noteBlurb {margin-bottom:15px}
+#journal .choices button {min-height:44px}
+@media(max-width:970px) {
+  #journal .nbIndex {grid-template-columns:minmax(0,1fr);row-gap:12px}
+  #journal .nbItems {padding:10px 0 0;border:0;border-top:1px solid var(--line)}
+  #journal .nbTrip {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+  #journal .nbTrip > :not(.nbLink) {grid-column:1}
+  #journal .nbTrip .nbLink {grid-column:2;grid-row:1/3;align-self:center}
+}
+@media(max-width:720px) {
+  #journal .tools {display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:0}
+  #journal .tools a,#journal .tools button {padding:10px 6px;text-align:center;font-size:.87rem;min-width:0;height:100%}
+  #journal #wipe {grid-column:1/-1;justify-self:start;margin:0;padding-inline:0}
+  #journal .nbIndex {margin:8px 0 24px;padding-block:14px;row-gap:16px}
+  #journal .nbTrip {display:grid;align-items:center;gap:3px 8px}
+  #journal .nbTrip .nbLink {grid-row:1}
+  #journal .nbTrip .nbTitle {margin:0;align-self:center}
+  #journal .nbTrip > :is(.nbPrice,.nbGroup,.nbDates) {grid-column:1/-1}
+  #journal .nbPrice {margin:5px 0 0}
+  #journal .nbItems {display:block;padding-top:14px}
+  #journal .nbValue {margin-bottom:12px;padding:0;column-gap:12px}
+  #journal .nbValue:last-child {margin-bottom:0}
+  #journal .nbLink {font-size:.86rem}
+  #journal .nbValue .nbLink {max-width:40%;justify-content:end;text-align:right;line-height:1.45}
+  #journal .nbDetail {font-size:.9rem}
+}
+@media(max-width:395px) {
+  #journal .tools a,#journal .tools button {font-size:.8rem}
+}

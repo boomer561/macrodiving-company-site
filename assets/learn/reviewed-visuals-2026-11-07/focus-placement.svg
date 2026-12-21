@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1370" viewBox="0 0 720 1370" role="img" aria-labelledby="title desc">
+<title id="title">Choose the detail to focus on</title>
+<desc id="desc">Concept drawing in two parts. Top: a drawing of what the camera frames. A simplified fish is angled so its head and eye are nearer the camera and its tail is farther away. A rock sits nearest, in the lower left corner, and does not cover the eye. A focus-point bracket sits on the eye. All outlines are drawn equally crisp because the drawing does not show sharpness. Bottom: the same three things placed on a near-to-far line from the camera: rock nearest, eye in the middle, tail farthest, with a dashed marker at the eye labelled aim focus here. Steps: choose the detail, put focus there, check it in playback. A sharp eye does not mean all of the fish is sharp.</desc>
+<defs>
+<marker id="m-navy" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L14 8 L0 15 Z" fill="#183b47"/></marker>
+<marker id="m-teal" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L14 8 L0 15 Z" fill="#147b7b"/></marker>
+<marker id="m-rust" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L14 8 L0 15 Z" fill="#a35420"/></marker>
+<marker id="m-grey" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L14 8 L0 15 Z" fill="#5b6e74"/></marker>
+</defs>
+<rect width="720" height="1370" fill="#f4f0e7"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32.0" y="66.0" font-size="46" fill="#183b47" font-weight="700" text-anchor="start">Choose the detail</text>
+<text x="32.0" y="120.0" font-size="46" fill="#183b47" font-weight="700" text-anchor="start">to focus on</text>
+<text x="32.0" y="176.0" font-size="31" fill="#183b47" font-weight="400" text-anchor="start">The nearest thing isn’t always the subject.</text>
+<rect x="20.0" y="200.0" width="680.0" height="520.0" rx="18" fill="white"/>
+<text x="48.0" y="254.0" font-size="32" fill="#183b47" font-weight="700" text-anchor="start">What you frame</text>
+<rect x="48.0" y="285.0" width="624.0" height="370.0" rx="14" fill="#e2eeec" stroke="#183b47" stroke-width="5"/>
+<path d="M352 380 L392 346 L428 368" fill="#f6faf8" stroke="#183b47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 498 C196 450 236 410 296 392 C356 375 430 368 520 346 L574 300 C572 322 566 338 560 348 C572 360 580 374 584 392 L530 384 C468 412 386 460 316 506 C262 538 204 538 188 498 Z" fill="#f6faf8" stroke="#183b47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292 396 C276 430 276 480 296 520" fill="none" stroke="#183b47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 474 L362 520 L310 508" fill="#f6faf8" stroke="#183b47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 498 L208 494" fill="none" stroke="#183b47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="240.0" cy="456.0" r="15.0" fill="#183b47"/>
+<circle cx="235.0" cy="451.0" r="4.0" fill="white"/>
+<path d="M48 655 L52 590 L92 560 L150 566 L196 600 L214 655 Z" fill="#cfd8d3" stroke="#5b6e74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 600 L118 612 M140 590 L160 622" fill="none" stroke="#5b6e74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 432 L200 416 L216 416" fill="none" stroke="#147b7b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 432 L280 416 L264 416" fill="none" stroke="#147b7b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 480 L280 496 L264 496" fill="none" stroke="#147b7b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 480 L200 496 L216 496" fill="none" stroke="#147b7b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70.0" y="334.0" font-size="31" fill="#147b7b" font-weight="700" text-anchor="start">Focus point</text>
+<text x="70.0" y="370.0" font-size="31" fill="#147b7b" font-weight="700" text-anchor="start">on the eye</text>
+<path d="M120 382 L204 420" fill="none" stroke="#147b7b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="606.0" y="440.0" font-size="30" fill="#183b47" font-weight="400" text-anchor="middle">Tail:</text>
+<text x="606.0" y="474.0" font-size="30" fill="#183b47" font-weight="400" text-anchor="middle">farther</text>
+<text x="236.0" y="638.0" font-size="30" fill="#183b47" font-weight="400" text-anchor="start">Rock: nearest</text>
+<text x="360.0" y="702.0" font-size="27" fill="#5b6e74" font-weight="400" font-style="italic" text-anchor="middle">Drawing of the view · no blur shown</text>
+<rect x="20.0" y="744.0" width="680.0" height="290.0" rx="18" fill="white"/>
+<text x="48.0" y="798.0" font-size="32" fill="#183b47" font-weight="700" text-anchor="start">Distance from the camera</text>
+<g transform="translate(96.00 946.00) rotate(90.0000) scale(0.6)">
+<rect x="-22.0" y="0.0" width="44.0" height="22.0" rx="4" fill="#183b47"/>
+<rect x="-50.0" y="22.0" width="100.0" height="56.0" rx="10" fill="#183b47"/>
+<rect x="-33.0" y="31.0" width="46.0" height="30.0" rx="4" fill="#9fb3b6"/>
+<circle cx="32.0" cy="38.0" r="5.0" fill="white"/>
+</g>
+<path d="M140 950 L660 950" fill="none" stroke="#183b47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-navy)"/>
+<path d="M206 942 L212 910 L242 898 L266 920 L262 942 Z" fill="#cfd8d3" stroke="#5b6e74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400.0" cy="920.0" r="18.0" fill="white" stroke="#147b7b" stroke-width="5"/>
+<circle cx="400.0" cy="920.0" r="7.0" fill="#183b47"/>
+<path d="M544 915 L568 915 L588 892 L580 920 L588 946 L568 925 L544 925 Z" fill="#f6faf8" stroke="#183b47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 860 L400 966" fill="none" stroke="#147b7b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+<text x="400.0" y="846.0" font-size="30" fill="#147b7b" font-weight="700" text-anchor="middle">Aim focus here</text>
+<text x="236.0" y="1002.0" font-size="30" fill="#183b47" font-weight="400" text-anchor="middle">Rock</text>
+<text x="400.0" y="1002.0" font-size="30" fill="#183b47" font-weight="700" text-anchor="middle">Eye</text>
+<text x="568.0" y="1002.0" font-size="30" fill="#183b47" font-weight="400" text-anchor="middle">Tail</text>
+<text x="654.0" y="798.0" font-size="27" fill="#5b6e74" font-weight="400" text-anchor="end">not to scale</text>
+<circle cx="52.0" cy="1082.0" r="19.0" fill="#183b47"/>
+<text x="52.0" y="1091.4" font-size="26" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="84.0" y="1092.0" font-size="31" fill="#183b47" font-weight="700" text-anchor="start">Choose the detail that matters</text>
+<circle cx="52.0" cy="1134.0" r="19.0" fill="#183b47"/>
+<text x="52.0" y="1143.4" font-size="26" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="84.0" y="1144.0" font-size="31" fill="#183b47" font-weight="700" text-anchor="start">Put the focus point there</text>
+<circle cx="52.0" cy="1186.0" r="19.0" fill="#183b47"/>
+<text x="52.0" y="1195.4" font-size="26" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="84.0" y="1196.0" font-size="31" fill="#183b47" font-weight="700" text-anchor="start">Check that detail in playback</text>
+<text x="32.0" y="1256.0" font-size="30" fill="#183b47" font-weight="400" text-anchor="start">A sharp eye doesn’t mean all of it is sharp.</text>
+<text x="32.0" y="1312.0" font-size="27" fill="#5b6e74" font-weight="400" text-anchor="start">Concept drawing · not a photograph or test</text>
+<text x="32.0" y="1348.0" font-size="27" fill="#5b6e74" font-weight="400" text-anchor="start">Macro Diving · Photography guides</text>
+</g></svg>

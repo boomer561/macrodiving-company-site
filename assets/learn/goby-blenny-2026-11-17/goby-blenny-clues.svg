@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1040" viewBox="0 0 900 1040" role="img" aria-labelledby="title desc">
+<title id="title">Goby and combtooth blenny: compare the fin clues</title>
+<desc id="desc">Two simplified side-view concept drawings. A goby has two separate dorsal fins; a combtooth blenny has one long dorsal fin, shown with a notch. Separate schematic underside insets compare a joined pelvic disc with separate slender pelvic fins. These are common patterns with exceptions, not a species identification key.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#1d6b70" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#21363a}.heading{font-size:31px;font-weight:700}.label{font-size:23px;font-weight:700}.small{font-size:20px}.line{fill:none;stroke:#1d6b70;stroke-width:3;marker-end:url(#arrow)}.body{fill:#d8c19a;stroke:#344e50;stroke-width:3}.fin{fill:#99c9c4;stroke:#1d6b70;stroke-width:3}</style>
+<rect width="900" height="1040" rx="24" fill="#f8f6f0"/>
+<text x="40" y="52" class="heading">Read the fins before guessing the name</text>
+<text x="40" y="85" class="small">Original concept illustration · common patterns, not a universal key</text>
+<rect x="28" y="113" width="844" height="386" rx="18" fill="#edf2eb"/>
+<text x="52" y="154" class="heading">Goby pattern</text>
+<text x="52" y="189" class="small">Usually two separate dorsal fins</text>
+<path class="body" d="M173 312Q125 299 127 271Q120 242 176 241Q234 240 266 255Q390 250 540 280L618 250L607 291L620 326L541 307Q368 341 254 328Q209 341 173 312Z"/>
+<path class="fin" d="M277 256L295 219L321 210L345 250Z"/>
+<path class="fin" d="M371 255L402 218L446 226L487 268Z"/>
+<path class="fin" d="M243 282Q296 283 307 326Q269 335 244 302Z"/>
+<path class="fin" d="M363 326L398 346L470 319Z"/>
+<circle cx="178" cy="263" r="18" fill="#fff6de" stroke="#344e50" stroke-width="3"/><circle cx="178" cy="263" r="10" fill="#243a3d"/>
+<path d="M129 288L158 291M215 264Q231 289 221 315" fill="none" stroke="#344e50" stroke-width="3"/>
+<path class="line" d="M322 194L319 217"/><path class="line" d="M430 194L426 221"/>
+<text x="52" y="385" class="label">Pelvic fins: often joined into a disc</text>
+<text x="52" y="416" class="small">Schematic underside view →</text>
+<ellipse cx="449" cy="443" rx="42" ry="22" class="fin"/><ellipse cx="449" cy="443" rx="24" ry="12" fill="#edf2eb" stroke="#1d6b70" stroke-width="2"/>
+<text x="520" y="438" class="small">Some reef gobies have</text><text x="520" y="465" class="small">separate pelvic fins.</text>
+<rect x="28" y="517" width="844" height="411" rx="18" fill="#f1e8de"/>
+<text x="52" y="558" class="heading">Combtooth blenny pattern</text>
+<text x="52" y="593" class="small">One long dorsal fin; it may have a deep notch</text>
+<path class="body" d="M168 742Q123 739 124 702Q121 670 173 666Q220 656 253 677Q387 676 553 704L627 676L613 716L628 747L553 735Q380 769 243 751Q196 772 168 742Z"/>
+<path class="fin" d="M248 676L265 633L291 629L319 647L344 674L367 649L413 645L459 655L507 681L551 703L484 690L389 684Z"/>
+<path class="fin" d="M244 706Q287 700 302 748Q274 767 248 739Z"/>
+<path class="fin" d="M334 760L367 780L492 748Z"/>
+<circle cx="175" cy="688" r="19" fill="#fff6de" stroke="#344e50" stroke-width="3"/><circle cx="175" cy="688" r="10" fill="#243a3d"/>
+<path d="M125 719L154 722M212 685Q231 711 216 745" fill="none" stroke="#344e50" stroke-width="3"/>
+<path d="M174 668L171 643M171 651L161 641M171 648L180 638" fill="none" stroke="#9e674c" stroke-width="5" stroke-linecap="round"/>
+<path class="line" d="M399 607L399 643"/>
+<text x="659" y="669" class="small">Head cirri</text><text x="659" y="697" class="small">in many</text><text x="659" y="725" class="small">blennies</text>
+<path class="line" d="M648 661Q610 618 183 643"/>
+<text x="52" y="819" class="label">Pelvic fins: separate and slender</text>
+<text x="52" y="850" class="small">Schematic underside view →</text>
+<path d="M427 861Q412 883 421 905L439 872ZM461 861Q477 883 468 905L450 872Z" class="fin"/>
+<text x="520" y="872" class="small">These are pelvic fins,</text><text x="520" y="899" class="small">not the larger side fins.</text>
+<text x="40" y="971" class="label">Folded, hidden or blurred? Record “not visible.”</text>
+<text x="40" y="1008" class="small">Do not handle or reposition a fish to reveal a feature. Not to scale.</text>
+</svg>

@@ -1,0 +1,64 @@
+{
+  "title": "My Next Dive",
+  "subtitle": "One observation. One question. One next step.",
+  "intro": "Use after a dive or while reviewing photographs. Write what you can see, keep the uncertain parts open, and choose one small thing to practise.",
+  "fields": [
+    {
+      "id": "observation",
+      "number": "01",
+      "label": "What can I see?",
+      "hint": "Describe one visible feature or change. Keep the description separate from a name or explanation.",
+      "lines": 3
+    },
+    {
+      "id": "evidence",
+      "number": "02",
+      "label": "Which file supports my note?",
+      "hint": "Record the filename or clip and time. Write 'no image' if this is a memory-based note.",
+      "lines": 1
+    },
+    {
+      "id": "uncertainty",
+      "number": "03",
+      "label": "What remains uncertain?",
+      "hint": "Name a hidden, blurred or unresolved detail. Leave it unresolved if the evidence does not show it.",
+      "lines": 2
+    },
+    {
+      "id": "question",
+      "number": "04",
+      "label": "My one next question",
+      "hint": "What could I check in my photographs or a reliable reference?",
+      "lines": 2
+    },
+    {
+      "id": "practice",
+      "number": "05",
+      "label": "My one small practice step",
+      "hint": "Choose one achievable action for reviewing images or observing without disturbance.",
+      "lines": 2
+    }
+  ],
+  "privacy": "Location choice (optional)",
+  "privacy_options": [
+    "Keep private",
+    "General area only"
+  ],
+  "care": "Leave animals and their surroundings in place. Never touch or reposition them to complete a note; hidden features can stay unresolved.",
+  "footer": "Observation notes, not a dive log.",
+  "guide_title": "Read seahorse and pipefish photographs: snout, rings and tail",
+  "guide_url": "../../guide-read-seahorse-pipefish-features.html",
+  "example": {
+    "label": "Fictional worked example",
+    "notice": "Fictional example - invented observation and filenames. This is not a sighting record; no photographs are supplied.",
+    "date": "Example only",
+    "place": "Not specified",
+    "observation": "In EXAMPLE_01.jpg, a small fish faces left. Its snout projects forward from the head. Part of the tail blends into the background.",
+    "evidence": "EXAMPLE_01.jpg and EXAMPLE_02.jpg (invented filenames).",
+    "uncertainty": "I cannot confidently trace the tail to its endpoint. These notes do not confirm the species or show what happened before the photograph.",
+    "question": "Can I trace the tail endpoint more clearly in the second frame?",
+    "practice": "Compare the two full frames. Leave the endpoint unresolved if neither shows it.",
+    "privacy": "Keep private",
+    "why": "The note separates a visible feature from uncertainty. The next step checks the evidence already available; it does not require changing the animal's position."
+  }
+}

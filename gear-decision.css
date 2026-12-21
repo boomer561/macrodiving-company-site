@@ -1,0 +1,5 @@
+.work18 .try18 .pick18{display:flex;align-items:center;gap:.7rem;border:1px solid #77a09c;padding:.72rem .83rem;border-radius:9px;background:#103f45;min-height:48px;cursor:pointer;margin:0 0 .5rem;line-height:1.35}
+.work18 .try18 .pick18 input{width:1.2rem;min-width:1.2rem;height:1.2rem;min-height:1.2rem;padding:0;margin:0;accent-color:#ffa466;cursor:pointer}
+.work18 .try18 .pick18:has(:checked){border-color:#ffe1ac;background:#155453}
+.work18 .try18 .pick18:focus-within{outline:3px solid #ffbd88;outline-offset:2px}
+.work18 .try18 .pick18:hover{border-color:white}

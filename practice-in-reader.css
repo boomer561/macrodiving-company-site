@@ -1,0 +1,15 @@
+ .retained-activity{--deep:#09233c;--sea:#056059;--burn:#963c20;--stroke:#b8cec9;--surf:#e7f2ec;--sans:Manrope,Arial,sans-serif;--head:Sora,Arial,sans-serif;color:var(--deep);font-family:var(--sans);margin:2rem auto;width:min(100%,64rem);min-width:0;scroll-margin-top:1rem}
+.retained-activity :is(img,svg,video){max-width:100%;height:auto}
+.retained-activity figure{margin-inline:0}
+.retained-activity summary{cursor:pointer;font:700 1rem/1.6 Sora,sans-serif;color:#056059}
+.retained-activity .more-practice{margin:1.25rem 0;border-bottom:1px solid var(--stroke);padding:1rem 0}
+.retained-activity .narrative{max-width:47rem;margin-inline:auto;line-height:1.7}
+.retained-activity .narrative a{color:#056059;text-decoration:underline}
+.retained-activity .narrative section{margin-block:1.6rem}
+.retained-activity button{cursor:pointer}
+.retained-activity :is(button,label,fieldset,input,select){min-width:0;max-width:100%}
+
+.retained-activity :is(figcaption,figcaption details){display:block;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.retained-activity figure{width:100%;min-width:0}
+.retained-activity figure figcaption a{min-height:0;white-space:normal}
+.retained-activity .gear-pair figcaption{display:block;line-height:1.55}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1470" viewBox="0 0 360 1470" role="img" aria-labelledby="title desc">
+<title id="title">A matching connector is one part of a wet-optic decision</title>
+<desc id="desc">Original conceptual diagram with two vertical panels. Panel one traces a port through a threaded joint to a converter, then through a bayonet joint to a wet optic. Repeated line marks symbolize threads; paired tabs symbolize a bayonet. They are symbols, not real connector profiles. Panel two reads a complete manufacturer-supported optical configuration from exact camera and lens to exact port, required converter, spacer or gear, then exact optic. Record the chart revision, all required parts and conditions. A converter's two connector interfaces do not establish suitability of every optical configuration. No real models, dimensions, clearances or tested hardware fit are shown.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#276568" stroke-width="1.5"/></marker></defs>
+<rect width="360" height="1470" fill="#f5f2e9"/>
+<g font-family="Arial,sans-serif" fill="#153f40">
+<text x="20" y="34" font-size="23" font-weight="bold">Match the connection.</text>
+<text x="20" y="63" font-size="23" font-weight="bold">Check the whole row.</text>
+<text x="20" y="92" font-size="16">Concept only · no tested assembly</text>
+<rect x="12" y="112" width="336" height="590" rx="12" fill="white"/>
+<text x="28" y="145" font-size="21" font-weight="bold">1 · Mechanical interfaces</text>
+<text x="28" y="174" font-size="17">Trace both sides of the converter.</text>
+<!-- Connector shapes are deliberately symbolic, not technical sections. -->
+<g stroke="#276568" stroke-width="2.5" fill="#d7e8e2">
+<rect x="121" y="204" width="118" height="61" rx="7"/>
+<path d="M153 265v21h54v-21"/>
+<path d="M153 271h54m-54 7h54" fill="none"/>
+<rect x="121" y="358" width="118" height="68" rx="7"/>
+<path d="M153 358v-21h54v21m-54-14h54m-54 7h54" fill="none"/>
+<path d="M153 426v22h12v-9h30v9h12v-22"/>
+<path d="M153 522v-22h12v9h30v-9h12v22"/>
+<rect x="110" y="522" width="140" height="68" rx="14"/>
+<path d="M121 578h118" fill="none"/>
+</g>
+<g text-anchor="middle" font-size="19" font-weight="bold"><text x="180" y="243">Port</text><text x="180" y="398">Converter</text><text x="180" y="562">Wet optic</text></g>
+<g font-size="17"><text x="28" y="314">Threaded joint</text><text x="28" y="479">Bayonet joint</text></g>
+<g stroke="#276568" stroke-width="2" fill="none"><path d="M180 291v34" marker-end="url(#arrow)"/><path d="M180 454v34" marker-end="url(#arrow)"/></g>
+<text x="28" y="622" font-size="16">Lines = thread symbol. Tabs = bayonet.</text>
+<text x="28" y="648" font-size="16">Not connector profiles or dimensions.</text>
+<text x="28" y="674" font-size="16">No fit or optical performance is implied.</text>
+<rect x="12" y="718" width="336" height="615" rx="12" fill="#e1ece7"/>
+<text x="28" y="752" font-size="21" font-weight="bold">2 · The whole optical row</text>
+<text x="28" y="781" font-size="17">Find one documented configuration.</text>
+<g fill="white" stroke="#276568" stroke-width="2"><rect x="44" y="803" width="272" height="61" rx="7"/><rect x="44" y="896" width="272" height="61" rx="7"/><rect x="44" y="989" width="272" height="78" rx="7"/><rect x="44" y="1099" width="272" height="61" rx="7"/></g>
+<g text-anchor="middle" font-size="19" font-weight="bold"><text x="180" y="840">Exact camera and lens</text><text x="180" y="933">Exact port</text><text x="180" y="1021">Required converter,</text><text x="180" y="1048">spacer or gear</text><text x="180" y="1136">Exact optic</text></g>
+<g stroke="#276568" stroke-width="2" fill="none"><path d="M180 871v16" marker-end="url(#arrow)"/><path d="M180 964v16" marker-end="url(#arrow)"/><path d="M180 1074v16" marker-end="url(#arrow)"/></g>
+<text x="28" y="1192" font-size="17">Record the maker’s chart and revision,</text><text x="28" y="1218" font-size="17">every required part and its conditions.</text>
+<text x="28" y="1256" font-size="18" font-weight="bold">Matching joints alone do not</text><text x="28" y="1283" font-size="18" font-weight="bold">establish optical suitability.</text>
+<text x="20" y="1363" font-size="15">Original Macro Diving editorial diagram</text><text x="20" y="1388" font-size="15">4 November 2026 · conceptual diagram</text><text x="20" y="1413" font-size="15">Not an assembly instruction.</text>
+<text x="20" y="1445" font-size="15">No real models, dimensions or fit promise.</text>
+</g></svg>

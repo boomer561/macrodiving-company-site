@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="840" viewBox="0 0 360 840" role="img" aria-labelledby="positions-title positions-desc">
+<title id="positions-title">Different positions, identical value counts</title>
+<desc id="positions-desc">Two hypothetical 4 by 4 grids each contain eight samples with value 64 and eight with value 192. Grid A has two dark columns and two light columns. Grid B alternates the values in a checkerboard. Their shared frequency distribution has eight samples at 64, eight at 192 and zero at every other value from 0 to 255. The distribution does not preserve sample positions. These abstract grids are not photographs or sensor measurements.</desc>
+<rect width="360" height="840" rx="18" fill="#f5faf9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#123b45">
+<text x="180" y="34" font-size="23" font-weight="700" text-anchor="middle" >Different positions</text>
+<text x="180" y="64" font-size="23" font-weight="700" text-anchor="middle" >Identical value counts</text>
+<text x="180" y="95" font-size="18" font-weight="400" text-anchor="middle" >Hypothetical 8-bit samples</text>
+<text x="96" y="130" font-size="21" font-weight="700" text-anchor="middle" >Grid A</text>
+<text x="264" y="130" font-size="21" font-weight="700" text-anchor="middle" >Grid B</text>
+<rect x="24" y="146" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="42" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="60" y="146" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="78" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="96" y="146" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="114" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="132" y="146" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="150" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="24" y="182" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="42" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="60" y="182" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="78" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="96" y="182" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="114" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="132" y="182" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="150" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="24" y="218" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="42" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="60" y="218" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="78" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="96" y="218" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="114" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="132" y="218" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="150" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="24" y="254" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="42" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="60" y="254" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="78" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="96" y="254" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="114" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="132" y="254" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="150" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="192" y="146" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="210" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="228" y="146" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="246" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="264" y="146" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="282" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="300" y="146" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="318" y="170" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="192" y="182" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="210" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="228" y="182" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="246" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="264" y="182" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="282" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="300" y="182" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="318" y="206" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="192" y="218" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="210" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="228" y="218" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="246" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="264" y="218" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="282" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="300" y="218" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="318" y="242" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="192" y="254" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="210" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="228" y="254" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="246" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<rect x="264" y="254" width="36" height="36" fill="#c0c0c0" stroke="#f5faf9" stroke-width="1"/>
+<text x="282" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#111111">192</text>
+<rect x="300" y="254" width="36" height="36" fill="#404040" stroke="#f5faf9" stroke-width="1"/>
+<text x="318" y="278" font-size="19" font-weight="400" text-anchor="middle" fill="#ffffff">64</text>
+<text x="180" y="323" font-size="20" font-weight="700" text-anchor="middle" >Both: 8 × 64 + 8 × 192</text>
+<path d="M180 341V367M171 358L180 367L189 358" fill="none" stroke="#20666b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="404" font-size="23" font-weight="700" text-anchor="middle" >Same value counts</text>
+<text x="48" y="437" font-size="19" font-weight="400" text-anchor="start" >Number of samples</text>
+<path d="M48 635H320" stroke="#bbcfcf" stroke-width="1"/>
+<text x="34" y="641" font-size="18" font-weight="400" text-anchor="middle" >0</text>
+<path d="M48 555H320" stroke="#bbcfcf" stroke-width="1"/>
+<text x="34" y="561" font-size="18" font-weight="400" text-anchor="middle" >4</text>
+<path d="M48 475H320" stroke="#bbcfcf" stroke-width="1"/>
+<text x="34" y="481" font-size="18" font-weight="400" text-anchor="middle" >8</text>
+<path d="M48 455V635H320" fill="none" stroke="#123b45" stroke-width="2"/>
+<rect x="107.267" y="475" width="18" height="160" fill="#20666b"/>
+<text x="116.267" y="466" font-size="20" font-weight="700" text-anchor="middle" >8</text>
+<rect x="243.800" y="475" width="18" height="160" fill="#20666b"/>
+<text x="252.8" y="466" font-size="20" font-weight="700" text-anchor="middle" >8</text>
+<path d="M48.000 635V642" stroke="#123b45" stroke-width="2"/>
+<text x="48.0" y="665" font-size="18" font-weight="400" text-anchor="middle" >0</text>
+<path d="M116.267 635V642" stroke="#123b45" stroke-width="2"/>
+<text x="116.267" y="665" font-size="18" font-weight="400" text-anchor="middle" >64</text>
+<path d="M184.533 635V642" stroke="#123b45" stroke-width="2"/>
+<text x="184.533" y="665" font-size="18" font-weight="400" text-anchor="middle" >128</text>
+<path d="M252.800 635V642" stroke="#123b45" stroke-width="2"/>
+<text x="252.8" y="665" font-size="18" font-weight="400" text-anchor="middle" >192</text>
+<path d="M320.000 635V642" stroke="#123b45" stroke-width="2"/>
+<text x="320.0" y="665" font-size="18" font-weight="400" text-anchor="middle" >255</text>
+<text x="184" y="695" font-size="20" font-weight="700" text-anchor="middle" >Value (0–255)</text>
+<text x="180" y="727" font-size="18" font-weight="400" text-anchor="middle" >One bin per exact value</text>
+<text x="180" y="754" font-size="18" font-weight="400" text-anchor="middle" >All other bins have count 0</text>
+<path d="M24 774H336" stroke="#a1bdbb" stroke-width="1"/>
+<text x="180" y="801" font-size="20" font-weight="700" text-anchor="middle" >Counts do not retain positions</text>
+<text x="180" y="826" font-size="18" font-weight="400" text-anchor="middle" >Abstract grids, not photographs</text>
+</g>
+</svg>
