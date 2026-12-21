@@ -1,0 +1,5 @@
+<svg viewBox="0 0 620 346" role="img" aria-label="Regional coast. The circle indicates the general guide area, north up. No dive site positions." xmlns="http://www.w3.org/2000/svg">
+<rect width="620" height="346" fill="#0c4154"/><path d="M632.4,-10.0 632.4,356.0 381.8,356.0 382.4,351.5 381.3,334.5 372.7,318.9 365.1,297.7 354.6,265.8 350.1,252.7 343.9,244.4 337.6,230.6 339.1,215.9 331.7,202.1 328.1,186.6 321.3,167.8 310.3,151.4 300.6,143.9 287.1,127.4 271.9,84.9 278.3,65.9 285.4,50.0 299.0,38.0 312.0,29.0 317.9,22.3 321.4,9.6 330.3,2.3 356.8,-7.5 358.2,-10.0Z" stroke="#bfe6bc" stroke-width="1.2" fill="#76b19d" fill-rule="evenodd"/>
+<circle cx="310" cy="173" r="27" fill="#ffb375" fill-opacity=".26" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/><circle cx="310" cy="173" r="7" fill="#ffbf8e" stroke="#003a44" stroke-width="2"/>
+<path d="M575 38l-9 27 9-6 9 6Z" fill="#fffce9" stroke="#103540" stroke-width="1"/>
+<text x="575" y="30" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold" stroke="#103442" stroke-width="4" paint-order="stroke" font-family="sans-serif">N</text></svg>
