@@ -1,0 +1,41 @@
+/* Shared animal, setting and style controls. */
+#underwater,.uw-place{display:grid;gap:.7rem 1rem;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;background:#edf6f2;color:#09233c;padding:1rem 1.2rem .8rem;border-block:1px solid #bfd6cf;margin:1rem 0}
+#underwater *,.uw-place *{box-sizing:border-box}
+#underwater label{font:740 .92rem/1.4 Manrope,system-ui,sans-serif;display:grid;gap:.34rem;min-width:0}
+#underwater select{border:1px solid #7a9d98;color:#09233c;background:#fff;font:560 1rem/1.4 Manrope,system-ui,sans-serif;min-width:0;min-height:46px;width:100%;border-radius:7px;padding:.62rem .68rem;text-overflow:ellipsis;cursor:pointer}
+#underwater .uw-selected select{border:2px solid #075b53;color:#063f39;font-weight:740;padding:.55rem .62rem}
+#underwater .uw-explainer{grid-column:1/-1;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.3rem}
+#underwater p{color:#314e54;line-height:1.45;font-size:.9rem;margin:0;overflow-wrap:anywhere}
+#underwater .uw-hint{font-weight:650}
+#underwater .uw-actions{display:flex;gap:0 1rem;align-items:center;flex-wrap:wrap;justify-content:end}
+#underwater .uw-read,#underwater button,.uw-place button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#075b53;background:none;cursor:pointer;border:0;font:735 .91rem/1.35 Manrope,system-ui,sans-serif;text-underline-offset:.24em;text-decoration:underline;padding:0;text-align:left}
+#underwater button[hidden],.uw-place[hidden]{display:none}
+#underwater button:disabled{cursor:default;text-decoration:none;color:#466465;opacity:1}
+#underwater :focus-visible,.uw-place :focus-visible{outline:3px solid #a03a04;outline-offset:4px}
+.uw-place{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:.25rem;font-weight:700}
+#directory .uw-note,#tm-items .uw-note{grid-column:1/-1;text-align:left;overflow-wrap:anywhere;border-left:3px solid #62ab96;padding:.14rem 0 .14rem .72rem;margin:.65rem 0 .3rem;color:#2d464d;font:520 .94rem/1.48 Manrope,system-ui,sans-serif}
+#directory .uw-note strong{display:block;text-transform:none;font:760 .89rem/1.4 Manrope,system-ui,sans-serif;color:#075b53;margin:0 0 .15rem;letter-spacing:0}
+#tm-explore .tm-controls{grid-template-columns:minmax(0,1.7fr) minmax(0,1.2fr) minmax(0,1fr) auto;margin-bottom:0}
+#tm-explore #tm-context{margin-top:0}
+@media(max-width:1080px){
+ #underwater .uw-explainer{grid-template-columns:1fr}
+ #underwater .uw-actions{justify-content:start}
+}
+@media(max-width:820px){
+ #tm-explore .tm-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tm-explore .tm-controls .tm-search{grid-column:1/-1}
+ #tm-explore #tm-reset{grid-column:1/-1;min-height:42px;height:auto}
+ #underwater{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .7rem;padding:.8rem 0 .35rem;background:none;margin:.75rem 0}
+ #underwater .uw-animal{grid-column:1/-1}
+ #underwater .uw-actions{justify-content:space-between;gap:0 .65rem}
+ #underwater label{font-size:.86rem}
+ #underwater select,#underwater .uw-selected select{padding-inline:.32rem}
+ #underwater p{font-size:.89rem;margin-top:.2rem}
+ .uw-place{padding-inline:.5rem}
+}
+@media(max-width:460px){
+ #underwater .uw-read{flex-basis:100%;justify-content:start}
+}
+@media(max-width:370px){
+ #underwater{grid-template-columns:minmax(0,1fr)}
+}

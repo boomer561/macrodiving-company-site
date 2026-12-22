@@ -1,0 +1,141 @@
+/* After dark and the four blackwater guides share Manrope and Sora. */
+#blackwater-photos {
+  margin-block: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(1.6rem, 3vw, 2.6rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+#page + #blackwater-photos { width: min(91%, 1140px); margin-inline: auto }
+#blackwater-photos[hidden] { display: none }
+#blackwater-photos h2 { margin-bottom: .6rem }
+.night-intro { max-width: 70ch; margin: 0 0 1.4rem }
+.night-frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.night-frame {
+  margin: 0;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+}
+.night-frame:only-child { grid-column: 1 / -1 }
+#blackwater-photos .night-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  border: none;
+  border-radius: 1rem 1rem 0 0;
+  padding: 0;
+  cursor: zoom-in;
+  color: #dafff6;
+  background: #01080d;
+  font-size: .89rem;
+  line-height: 1.4;
+}
+.night-open img {
+  display: block;
+  width: 100%;
+  height: clamp(15rem, 29vw, 23rem);
+  padding: .6rem;
+  object-fit: contain;
+  border-radius: 0;
+}
+.night-open span { display: block; padding: .7rem; background: #072c38 }
+.night-open:is(:hover, :focus-visible) span { color: #ffcf97; text-decoration: underline; text-underline-offset: 4px }
+.night-caption {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.05rem, 2vw, 1.65rem);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.night-location { color: #06645d; font-size: .84rem; line-height: 1.45; font-weight: 790 }
+.night-caption .night-subject { font: 650 1.09rem/1.42 Sora, Arial, sans-serif; letter-spacing: -.02em; margin: .5rem 0 }
+.night-caption .night-lesson { margin: .55rem 0 1rem; max-width: 67ch }
+.night-credit { border-top: 1px solid var(--line); padding-top: .85rem; color: #3b5660; font-size: .88rem }
+.night-credit div { margin-top: .32rem }
+.night-credit a { color: #005952; text-decoration: underline; text-underline-offset: 3px }
+.night-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem }
+.night-jump {
+  background: transparent;
+  color: #dafff6;
+  border: 1px solid #9ae7db;
+  border-radius: 1.8rem;
+  font-size: .92rem;
+}
+.n44night .night-jump { margin: .5rem 0 .5rem 1rem }
+.night-jump:is(:hover, :focus-visible) { background: #dafff6; color: #07363a }
+
+body:has(#night-viewer[open]) { overflow: hidden }
+#night-viewer {
+  width: min(96vw, 1140px);
+  max-width: 96vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border: 0;
+  border-radius: 1rem;
+  margin: auto;
+  padding: 0;
+  background: white;
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#night-viewer::backdrop { background: #00111bea }
+#night-viewer figure { margin: 0 }
+.night-toolbar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem .9rem;
+  color: white;
+  background: #072c38;
+  font-size: .9rem;
+}
+.night-toolbar strong { font-size: .9rem; margin-right: auto }
+.night-toolbar button { min-height: 44px; padding: .5rem .85rem; border: 0; border-radius: 2rem; background: #dafff6; color: #072c38; font-size: .9rem }
+.night-toolbar .night-close { background: #ffcf97 }
+.night-toolbar button:hover { background: white }
+.night-view { height: 66vh; height: 66dvh; overflow: auto; background: #01080d }
+#night-viewer .night-view img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 0;
+  margin: 0;
+}
+#night-viewer .night-magnified img { width: 200%; height: 200% }
+.night-view:focus-visible { outline: 3px solid #ffcf97; outline-offset: -4px }
+#blackwater-photos :focus-visible, #night-viewer :is(button, a):focus-visible { outline: 3px solid #ce6c23; outline-offset: 3px }
+
+@media (min-width: 761px) {
+  .night-frame:only-child { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center }
+  #blackwater-photos .night-frame:only-child .night-open {
+    height: 100%;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    border-radius: 1rem 0 0 1rem;
+    overflow: hidden;
+  }
+}
+@media (max-width: 760px) {
+  .night-frames { grid-template-columns: minmax(0, 1fr) }
+  .night-open img { height: clamp(14rem, 71vw, 22rem) }
+  .night-toolbar { padding: .5rem .6rem }
+  .night-toolbar button { padding-inline: .68rem }
+  .night-view { height: 49vh; height: 49dvh }
+  .n44night .night-jump { display: flex; margin: .75rem 0 0 }
+}

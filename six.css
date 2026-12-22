@@ -1,0 +1,185 @@
+/* Use the donor's local type and field guide colours on all three guide layouts. */
+.six-sr {
+  position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap;
+  clip-path:inset(50%); padding:0; border:0;
+}
+a.six-badge, .six-page, #ocean-pilot {
+  --six-ink:#09283c; --six-sea:#062e34; --six-link:#075b53; --six-soft:#3b595e;
+  --six-line:#b2cbc4; --six-light:#e5f2ed; --six-amber:#ffba84;
+  --six-heading:Sora, system-ui, sans-serif;
+  text-align:left; overflow-wrap:anywhere; min-width:0;
+}
+.six-page, #ocean-pilot { color:var(--six-ink); font:520 1rem/1.55 Manrope,system-ui,sans-serif }
+.six-page [hidden] { display:none !important }
+:is(.six-page,#ocean-pilot) * { box-sizing:border-box; min-width:0 }
+:is(.six-page,#ocean-pilot) :is(a,summary,select):focus-visible, a.six-badge:focus-visible {
+  outline:3px solid #087d9a; outline-offset:3px;
+}
+.six-page a, #ocean-pilot a { color:var(--six-link); text-decoration:underline; text-underline-offset:.2em }
+:is(.six-page,#ocean-pilot) a:hover { text-decoration-thickness:2px }
+a.six-badge, .oc-card a.six-badge {
+  display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:.35rem .65rem;
+  min-height:46px; padding:.65rem .8rem; max-width:100%; border-radius:7px;
+  text-decoration:none; color:var(--six-ink); background:var(--six-light);
+  font:750 .88rem/1.35 Manrope,system-ui,sans-serif;
+}
+a.six-badge:hover { background:#d4e9e0 }
+a.six-badge .six-key { font-size:.9rem; font-weight:800; overflow-wrap:normal }
+a.six-badge .six-strengths {
+  grid-column:1/-1; font-weight:550; color:#26484e; font-size:.9rem; line-height:1.45;
+}
+a.six-badge .six-go { margin-left:auto; color:var(--six-link); text-decoration:underline; text-underline-offset:.2em }
+.six-number,.six-missing {
+  display:block; color:var(--six-ink); font:660 1.85rem/1.19 var(--six-heading);
+  font-variant-numeric:tabular-nums; letter-spacing:-.04em; white-space:nowrap;
+}
+.six-number span { font-size:.6em; font-weight:560; letter-spacing:0; color:var(--six-soft) }
+.six-missing { white-space:normal; font-size:1.08rem; letter-spacing:-.02em }
+.six-badge .six-number { font-size:1.12rem }
+.six-badge .six-number span { font-size:.75em }
+.six-badge .six-missing { font-size:.88rem; max-width:6.5rem }
+.six-label { font:800 .82rem/1.36 Manrope,system-ui,sans-serif; color:var(--six-link); letter-spacing:.025em }
+.six-result { display:flex; gap:.45rem 1rem; align-items:center; justify-content:space-between; flex-wrap:wrap }
+.six-points,.six-certainty { display:grid; gap:.2rem }
+.six-certainty { color:var(--six-soft); font-size:.88rem; line-height:1.4; font-weight:620 }
+.six-certainty span:first-child { color:var(--six-ink); font-weight:780 }
+
+/* A compact resting state keeps each guide's normal chapters close to its hero. */
+#ocean-pilot { padding:0; margin:0; width:100%; max-width:none; background:#f0f7f3; border-block:1px solid var(--six-line) }
+#ocean-pilot:focus { outline-offset:-4px }
+.pilot-nav:not([hidden]) + #ocean-pilot { scroll-margin-block-start:4.5rem }
+.six-inset { margin:auto; width:min(1120px,92%); padding:1.12rem 0 .45rem }
+.six-overview { display:grid; grid-template-columns:minmax(0,1fr) minmax(17rem,.58fr); align-items:center; gap:1.7rem }
+#ocean-pilot .six-overview h2 { margin:0 0 .35rem; font:660 1.22rem/1.22 var(--six-heading); letter-spacing:-.025em }
+#ocean-pilot .six-overview p { margin:0; font-size:.97rem }
+.six-overview .six-result { padding-inline-start:1.6rem; border-inline-start:1px solid var(--six-line) }
+.six-controls { margin-top:.65rem; border-top:1px solid var(--six-line); display:flow-root }
+#ocean-pilot .six-controls>a {
+  float:right; display:inline-flex; align-items:center; min-height:48px;
+  margin-left:1.5rem; font:740 .94rem/1.4 Manrope,system-ui,sans-serif;
+}
+:is(.six-card,#ocean-pilot) details.six-more {
+  background:transparent; color:inherit; box-shadow:none; padding:0; margin:0; border:0; width:100%;
+}
+:is(.six-card,#ocean-pilot) .six-more>summary {
+  width:fit-content; max-width:100%; display:flex; gap:.6rem; align-items:center;
+  padding:.65rem 0; min-height:48px; color:var(--six-link); cursor:pointer; background:transparent;
+  font:760 .94rem/1.4 Manrope,system-ui,sans-serif; margin:0; list-style:none;
+}
+.six-more>summary::-webkit-details-marker { display:none }
+.six-more>summary:hover { text-decoration:underline; text-underline-offset:.2em }
+.six-more>summary::after { content:"+"; font:620 1.25rem/1 var(--six-heading); color:var(--six-link) }
+.six-more[open]>summary::after { content:"−" }
+#ocean-pilot .six-guide-detail { clear:both; padding:1rem 0 1.4rem; border-top:1px solid var(--six-line) }
+#ocean-pilot .six-guide-detail .six-scope { margin:0; max-width:84ch }
+#ocean-pilot .six-fit {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.7rem;
+  margin:1.25rem 0 .35rem; padding:1rem 0; border-block:1px solid var(--six-line);
+}
+#ocean-pilot .six-fit dt { font:640 1rem/1.4 var(--six-heading); color:var(--six-link) }
+#ocean-pilot .six-fit dd { margin:.35rem 0 0; font-size:.96rem }
+.six-page .six-scope,#ocean-pilot .six-scope { color:var(--six-soft); font-size:.93rem }
+.six-page .six-method-text p,#ocean-pilot .six-method-text p { margin:.75rem 0 0 }
+.six-card h3,#ocean-pilot .six-guide-detail h3 {
+  margin:1.2rem 0 .4rem; font:650 1.15rem/1.25 var(--six-heading); letter-spacing:-.025em;
+}
+.six-breakdown { font-size:.94rem }
+.six-breakdown p,#ocean-pilot .six-breakdown p { margin:0; max-width:70ch }
+.six-factors { margin:.8rem 0 1rem }
+.six-factor { padding:.75rem 0; border-top:1px solid var(--six-line); break-inside:avoid }
+.six-factor dt { display:flex; justify-content:space-between; align-items:baseline; gap:.4rem; font-weight:790 }
+.six-factor dt strong { white-space:nowrap; flex-shrink:0; font-variant-numeric:tabular-nums; color:var(--six-link) }
+.six-factor dd { margin:.28rem 0 0 }
+.six-weight { white-space:nowrap; font-weight:630; color:var(--six-soft) }
+.six-context { margin-block:1rem; padding-left:.9rem; border-inline-start:3px solid #70ad9d; break-inside:avoid }
+.six-context>strong { display:block; font-weight:800 }
+.six-context>strong::first-letter { text-transform:uppercase }
+.six-context>span { display:block; color:var(--six-soft); font-size:.87rem; font-weight:650; margin:.15rem 0 .4rem }
+.six-cites a { display:inline-block; padding-inline:.2rem; min-width:26px; margin-inline-start:.35rem; text-align:center; font-weight:750; font-size:.86rem; line-height:1.8 }
+.six-refs { padding:0 0 0 1.35rem; margin:0; font-size:.9rem }
+.six-refs li { padding:.35rem 0 }
+.six-refs li::marker { color:var(--six-link); font-weight:800 }
+.six-refs a { font-weight:670 }
+
+/* The factor comparison uses one 0–10 scale. The same six links stay in place. */
+.six-intro { background:var(--six-sea); color:#fcfbf7 }
+.six-lead { display:grid; grid-template-columns:1fr 1.16fr; gap:clamp(1.7rem,6vw,6rem); align-items:center; padding-block:clamp(2.2rem,3vw,3.4rem) }
+.six-lead .six-label { color:var(--six-amber); font-size:.94rem }
+.six-page .six-lead h1 { font-size:clamp(2.65rem,4.6vw,4.3rem); line-height:1.09; margin:.7rem 0; letter-spacing:-.055em }
+.six-lead h1+p { max-width:41ch; color:#d9ece7; font-size:clamp(1rem,1.28vw,1.18rem) }
+#six-origin { display:flex; align-items:center; width:fit-content; color:#fff; font-weight:710; min-height:44px; margin-bottom:.5rem }
+.six-order { display:grid; gap:.45rem; margin:1.25rem 0 .65rem; width:min(100%,23rem) }
+#six-status { font-size:.88rem; margin-top:.6rem; color:#d9ece7 }
+.six-page .six-lead:has(.six-chart[hidden]) { grid-template-columns:1fr }
+.six-page .six-lead:has(.six-chart[hidden]) h1+p { display:none }
+.six-actions { display:flex; align-items:center; gap:.35rem 1.45rem; flex-wrap:wrap; margin-top:1.4rem }
+.six-actions a { display:inline-flex; align-items:center; min-height:44px; font-weight:760 }
+.six-lead .six-actions a { color:#fff }
+.six-lead .six-actions :is(a:first-child, a:first-child[hidden]+a) { color:var(--six-ink); text-decoration:none; padding:.7rem 1.04rem; background:var(--six-amber); border-radius:7px }
+.six-lead .six-actions :is(a:first-child, a:first-child[hidden]+a):hover { background:#ffcea5 }
+.six-chart-head { display:flex; justify-content:space-between; align-items:center; gap:.4rem 1rem; flex-wrap:wrap; margin-bottom:.65rem }
+.six-chart-head label, .six-order label { font:620 1.02rem/1.35 var(--six-heading); letter-spacing:-.025em }
+.six-chart-head select, .six-order select {
+  font:680 1rem/1.4 Manrope,system-ui,sans-serif; background:#f1f9f7; color:var(--six-ink);
+  max-width:100%; min-height:44px; padding:.5rem .75rem; border:1px solid #9dc9bc; border-radius:6px;
+}
+.six-chart [data-six-chart] a {
+  display:grid; grid-template-columns:minmax(0,9.25rem) 1fr 3.6ch; align-items:center; column-gap:.8rem;
+  padding:.33rem 0; min-height:40px; font-weight:670; font-size:.94rem; color:#fff; text-decoration:none;
+  border-bottom:1px solid #315259;
+}
+.six-chart [data-six-chart] a:hover span:first-child { text-decoration:underline }
+.six-chart [data-six-chart] a span:last-child { text-align:right; font-variant-numeric:tabular-nums }
+.six-chart svg { width:100%; height:8px; border-radius:2px; background:#395f5c; fill:#77d5bd }
+.six-chart .six-gap { grid-column:2/-1; font-size:.88rem; color:#d9ece7 }
+.six-chart p { margin-top:.7rem; color:#c2dfd7; font-size:.86rem }
+
+/* Retain full frames. Local image credits remain visible, even with details closed. */
+.six-places { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem clamp(1.1rem,2.6vw,2.7rem); padding-block:clamp(1.8rem,4vw,4rem) }
+.six-card { display:flex; flex-direction:column; align-items:stretch; scroll-margin-top:1.6rem }
+.six-card:target { outline:2px solid var(--six-link); outline-offset:9px }
+.six-card img { display:block; width:100%; height:auto; aspect-ratio:1.5; object-fit:contain; background:#062a30; border-radius:8px }
+.six-card figcaption {
+  display:flex; flex-wrap:wrap; gap:0 .5rem; justify-content:space-between; padding:.3rem 0;
+  font-size:.81rem; line-height:1.35; min-height:44px; margin:0;
+}
+.six-card figcaption a { display:inline-flex; min-height:32px; color:var(--six-soft); font-weight:620; padding:0 }
+.six-card h2 { margin:.55rem 0 1rem; font-size:clamp(1.48rem,2.1vw,1.96rem); line-height:1.2 }
+.six-card .six-result { border-block:1px solid var(--six-line); padding:.7rem 0; margin-bottom:.94rem }
+.six-card .six-scope { margin:.75rem 0 1rem }
+.six-card .six-guide { width:100%; display:flex; gap:.45rem; align-items:center; margin-top:auto; min-height:48px; font-weight:760; border-top:1px solid var(--six-line) }
+#six-method { padding-block:clamp(2rem,4vw,4rem); background:var(--six-light) }
+#six-method .wrap { max-width:78ch }
+#six-method h2 { font-size:clamp(1.7rem,2.8vw,2.5rem) }
+
+@media (min-width:900px) {
+  #ocean-pilot .six-breakdown { display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); gap:0 3.8rem }
+}
+@media (max-width:1060px) {
+  .six-places { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .six-lead { gap:2rem; grid-template-columns:1fr 1.1fr }
+  .six-chart-head select { width:100% }
+}
+@media (max-width:800px) {
+  .six-lead, .six-overview { grid-template-columns:1fr }
+  .six-lead { padding-block:1.65rem; gap:1.6rem }
+  .six-order { margin-top:1rem; width:100% }
+  #ocean-pilot .six-fit { grid-template-columns:1fr; gap:1rem }
+  .six-page .six-lead h1 { font-size:clamp(2.3rem,8.25vw,3.1rem) }
+  .six-lead .six-actions { margin-top:1rem; gap:.5rem 1.15rem }
+  .six-lead .six-actions a { font-size:.94rem }
+  .six-chart [data-six-chart] a { min-height:44px; font-size:.89rem; column-gap:.48rem; grid-template-columns:minmax(0,8.25rem) 1fr 3.5ch }
+  .six-overview { gap:.8rem }
+  .six-overview .six-result { border:0; padding:0 }
+  .six-result .six-points { gap:.1rem }
+}
+@media (max-width:690px) {
+  .six-places { grid-template-columns:1fr; gap:2rem }
+  .six-inset { width:90% }
+  #ocean-pilot .six-controls>a { float:none; margin:0 }
+  #ocean-pilot .six-more>summary { border-top:1px solid var(--six-line); width:100%; justify-content:space-between }
+}
+@media (forced-colors:active) {
+  .six-chart svg { fill:CanvasText; border:1px solid CanvasText }
+  a.six-badge { outline:1px solid LinkText }
+}

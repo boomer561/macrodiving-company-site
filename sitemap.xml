@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://macrodiving.com/</loc></url>
 <url><loc>https://macrodiving.com/about.html</loc></url>
 <url><loc>https://macrodiving.com/approach.html</loc></url>
+<url><loc>https://macrodiving.com/blackwater-diving.html</loc></url>
 <url><loc>https://macrodiving.com/contact.html</loc></url>
 <url><loc>https://macrodiving.com/credits.html</loc></url>
 <url><loc>https://macrodiving.com/destinations.html</loc></url>
+<url><loc>https://macrodiving.com/destinations/cozumel/index.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/credits.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/akaroa.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/alor.html</loc></url>
@@ -28,7 +31,6 @@
 <url><loc>https://macrodiving.com/destinations/guides/cabilao.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/camiguin.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/catalina-island.html</loc></url>
-<url><loc>https://macrodiving.com/destinations/guides/cozumel-blackwater.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/curacao.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/dahab.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/dauin-sites.html</loc></url>
@@ -98,7 +100,6 @@
 <url><loc>https://macrodiving.com/destinations/guides/osezaki.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/padangbai.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/palau.html</loc></url>
-<url><loc>https://macrodiving.com/destinations/guides/palm-beach-blackwater.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/panglao.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/pemuteran.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/guides/perhentian.html</loc></url>
@@ -153,6 +154,7 @@
 <url><loc>https://macrodiving.com/destinations/lembeh/learn.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/nights.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/notes.html</loc></url>
+<url><loc>https://macrodiving.com/destinations/palm-beach/index.html</loc></url>
 <url><loc>https://macrodiving.com/destinations/photo-credits.html</loc></url>
 <url><loc>https://macrodiving.com/dive-travel.html</loc></url>
 <url><loc>https://macrodiving.com/garden-route/index.html</loc></url>
@@ -203,12 +205,13 @@
 <url><loc>https://macrodiving.com/guide-write-photo-captions-alt-text.html</loc></url>
 <url><loc>https://macrodiving.com/image-credits.html</loc></url>
 <url><loc>https://macrodiving.com/image-notes.html</loc></url>
-<url><loc>https://macrodiving.com/</loc></url>
 <url><loc>https://macrodiving.com/learn-exposure-wear-by-fit.html</loc></url>
 <url><loc>https://macrodiving.com/learn-mask-snorkel-fin-fit.html</loc></url>
 <url><loc>https://macrodiving.com/learn.html</loc></url>
 <url><loc>https://macrodiving.com/marine-life.html</loc></url>
+<url><loc>https://macrodiving.com/muck-diving.html</loc></url>
 <url><loc>https://macrodiving.com/my-topaz.html</loc></url>
+<url><loc>https://macrodiving.com/ocean-comparison.html</loc></url>
 <url><loc>https://macrodiving.com/pages/affinis-flabellina.html</loc></url>
 <url><loc>https://macrodiving.com/pages/anna-chromodoris.html</loc></url>
 <url><loc>https://macrodiving.com/pages/banded-coral-shrimp.html</loc></url>

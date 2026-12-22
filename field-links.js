@@ -2,7 +2,7 @@
  const guide = location.pathname.split('/').pop().replace(/\.html$/,'');
  const source = new URLSearchParams(location.search);
  const back = new URL('/destinations.html',location.href);
- for (const k of ['q','country','kind','animal'])if(source.get(k))back.searchParams.set(k,source.get(k));
+ for (const k of ['q','country','kind','animal','species','ocean','env','dive'])if(source.get(k))back.searchParams.set(k,source.get(k));
  back.hash='place-'+guide;
  function connect(anchor){
   const link=new URL(anchor.href,location.href);

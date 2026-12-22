@@ -1,0 +1,44 @@
+/* Both dive styles lead to readers. The select below narrows the places instead. */
+.ds-explore {
+  display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));align-items:stretch;
+  gap:12px;margin:0 0 1rem;color:#0d2937;
+}
+.ds-explore .ds-head {align-self:center;max-width:12rem;padding-right:1.2rem;font:650 1.12rem/1.35 Sora,system-ui,sans-serif;letter-spacing:-.02em}
+.ds-explore .ds-style {
+  display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:.85rem;
+  color:#10333b;text-decoration:none;border:1px solid #afc7c0;border-radius:12px;
+  padding:12px 16px;background:#f1f7f3;min-width:0;transition:background-color .15s
+}
+.ds-explore .ds-style:is(:hover,:focus-visible) {background:#e2f1ea;border-color:#195d5e}
+.ds-explore .ds-style strong {font:660 1rem/1.3 Sora,system-ui,sans-serif;display:block;letter-spacing:-.02em}
+.ds-explore .ds-style small {font:550 .86rem/1.36 Manrope,system-ui,sans-serif;display:block;margin-top:3px;color:#38575b}
+.ds-explore .ds-style svg {height:40px;width:40px}
+.ds-explore .ds-style::after {content:'→';color:#075b53}
+.ds-explore .ds-style:focus-visible,.ds-context a:focus-visible,.ds-related :is(a,summary):focus-visible {outline:3px solid #037691;outline-offset:3px}
+.ds-context,.ds-related {font:550 .9rem/1.4 Manrope,system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
+.ds-context {display:flex;align-items:center;justify-content:space-between;gap:0 .8rem;flex-wrap:wrap;margin:.5rem 0;color:#34495a}
+.ds-context strong {font:750 .9rem/1.4 Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.ds-related {margin:0 0 .7rem}
+.ds-context a,.ds-related a,.ds-related > summary {color:#075b53;font-weight:760;text-underline-offset:.22em;padding:.6rem 0;min-height:44px}
+.ds-context a,.ds-related a {display:inline-flex;align-items:center}
+.ds-related > summary {cursor:pointer}
+.ds-extra {padding:.3rem .8rem .5rem;border-left:3px solid #96c5b9;background:#f1f7f3}
+.ds-extra p {margin:.2rem 0}
+#underwater .uw-read[hidden] {display:none}
+@media(max-width:860px){
+  .ds-explore {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .ds-explore .ds-head {grid-column:1/-1;max-width:100%;font-size:1.02rem}
+  .ds-explore .ds-style {grid-template-columns:32px minmax(0,1fr);padding:11px;gap:.65rem}
+  .ds-explore .ds-style svg {width:32px;height:32px}
+  .ds-explore .ds-style::after {content:none}
+}
+@media(max-width:540px){
+  .ds-explore .ds-style {grid-template-columns:1fr;align-content:start;gap:7px}
+  .ds-explore .ds-style strong {font-size:.94rem}
+  .ds-explore .ds-style small {font-size:.83rem}
+}
+@media(max-width:370px){
+  .ds-explore {grid-template-columns:1fr}
+  .ds-explore .ds-style {grid-template-columns:32px minmax(0,1fr);padding:8px 11px}
+}
+

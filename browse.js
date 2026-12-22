@@ -11,7 +11,7 @@ function fits(data,criteria){
 }
 function queryFor(data){
  const sp=new URLSearchParams();
- for(const k of ['q','group','habitat','place','country','kind','animal'])if(data[k])sp.set(k,data[k]);
+ for(const k of ['q','group','habitat','place','country','kind','animal','species','ocean','env','dive'])if(data[k])sp.set(k,data[k]);
  return sp.size?'?'+sp.toString():'';
 }
 (()=>{
@@ -24,10 +24,28 @@ function queryFor(data){
  if(location.hash.startsWith('#filter:')){
    const previous=new URLSearchParams(location.hash.slice(8));for(const it of controls)state.set(it.name,previous.get(it.name)||'');
  }
+ const dd=box.querySelector('#underwater') ? diveDiscovery : null;
+ if(dd&&['Blackwater','Blackwater pilot'].includes(state.get('kind'))){
+   if(!state.has('dive'))state.set('dive','blackwater');
+   if(state.get('kind')==='Blackwater pilot'){
+     controls.find(el=>el.name==='kind').add(new Option('Original offshore pair','Blackwater pilot'));
+   }else state.delete('kind');
+ }
+ // Older directory URLs stored a linked species under animal.
+ const exactSpecies=controls.find(el=>el.name==='species');
+ if(exactSpecies && !state.has('species') && state.get('animal') &&
+    [...exactSpecies.options].some(o=>o.value===state.get('animal'))){
+   state.set('species',state.get('animal'));
+   state.delete('animal');
+ }
  for(const el of controls){
    const v=(state.get(el.name)||'').slice(0,120);
    if(el.tagName==='INPUT'||Array.from(el.options).some(o=>o.value===v))el.value=v;
  }
+ const water=box.querySelector('#underwater') ? waterFilters : null;
+ if(water)water.restore(state);
+ const sourceRows=new Map(rows.map(row=>[row.id.slice(6),row]));
+ const bodyScore=row=>row.querySelector(':scope > .oc-card');
  const region=box.querySelector('[role=status]');
  const list=box.querySelector('ul');
  function show(changed=false){
@@ -35,24 +53,72 @@ function queryFor(data){
    let n=0;
    const qs=queryFor(data);
    const order=new Map(guideSearch.ranked(allResults,data.q).map((x,i)=>[x.url,i]));
-   const score=row=>order.get(row.querySelector('a.read').getAttribute('href').split('?')[0]);
-   const visible=[];
+   const params=new URLSearchParams(qs);
+   const score=row=>{
+     const id=row.id.slice(6);
+     const base=row.querySelector('a.read').dataset.base;
+     if(!dd||!dd.canonical(id))return order.get(base);
+     return order.get(base)??order.get(base+'#blackwater')??order.get('destinations/guides/'+id+'.html');
+   };
+   const visible=[],candidates=[];
+   const criteria=water?{...data,animal:data.species}:data;
    for(const row of rows){
      const a=row.querySelector('a.read');
      if(!a.dataset.base)a.dataset.base=a.getAttribute('href').split('?')[0];
-     row.hidden=!(order.has(a.dataset.base)&&fits(row.dataset,data));
-     if(!row.hidden){n++;visible.push(row)}
-     a.href=a.dataset.base+qs;
+     if(dd)row.querySelectorAll(':scope > .ds-related,:scope > .ds-context').forEach(n=>n.remove());
+     const match=(score(row)!==undefined||(dd&&!guideSearch.normalize(data.q)))&&fits(row.dataset,criteria);
+     const guide=water ? row.id.slice(6) : '';
+     if(water&&match)candidates.push(guide);
+     row.hidden=!match || (water&&!water.accepts(guide));
+     if(!row.hidden){
+       n++;visible.push(row);
+       if(water){
+         let note=row.querySelector('.uw-note');
+         if(water.animal.value){
+           if(!note){
+             note=document.createElement('p');note.className='uw-note';
+             row.querySelector('.oc-card').before(note);
+           }
+           const name=document.createElement('strong');
+           name.textContent=water.label(water.animal.value)+' · Area records';
+           note.replaceChildren(name,water.animalContext(guide));
+         }else note?.remove();
+       }
+     }
+     a.href=dd&&dd.canonical(guide)?dd.page(guide,params):a.dataset.base+qs;
      if(!a.dataset.readerPage){
        a.removeAttribute('target');
        if(a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.getAttribute('aria-label').split(' · open')[0]);
      }
    }
-   if(guideSearch.normalize(data.q))visible.sort((a,b)=>score(a)-score(b));
+   if(dd){
+     const matched=new Set(visible.map(r=>r.id.slice(6)));
+     const picked=dd.select(matched,data.dive);
+     for(let i=visible.length-1;i>=0;i--){
+       const row=visible[i],id=row.id.slice(6);
+       if(!picked.has(id)){row.hidden=true;visible.splice(i,1);continue}
+       dd.decorate(id,bodyScore(row),params,matched,key=>bodyScore(sourceRows.get(key)).cloneNode(true));
+       const badge=bodyScore(row).querySelector('.pilot-ref a');
+       if(badge){
+         const href=new URL(badge.href);href.search=qs;
+         href.searchParams.set('from','directory');href.searchParams.set('guide',id);
+         badge.href=href.href;
+       }
+     }
+     dd.navigation(params);
+     dd.shortlist(visible.map(row=>row.id.slice(6)),params);
+   }
+   if(data.ocean==='macro'||data.ocean==='scenery'){
+     const stats=row=>bodyScore(row).dataset;
+     visible.sort((a,b)=>Number(stats(a)[data.ocean])-Number(stats(b)[data.ocean])||
+       stats(a).ocName.localeCompare(stats(b).ocName,'en'));
+   }else if(guideSearch.normalize(data.q))visible.sort((a,b)=>score(a)-score(b));
    for(const row of visible)row.parentElement.append(row);
+   if(water)water.refresh(candidates);
    reset.disabled=!qs;
    box.querySelector('[data-zero]').hidden=n!==0;
-   region.textContent=qs?n+' of '+rows.length+' guides':rows.length+' guides';
+   const guideCount=qs?n+' of '+rows.length+' guides':rows.length+' guides';
+   region.textContent=dd?visible.length+(visible.length===1?' place':' places')+' · '+guideCount:guideCount;
    if(changed){
     const newHash=location.pathname+qs+'#library';
     try{history.replaceState(null,'',newHash)}catch(ignore){}
@@ -67,17 +133,22 @@ function queryFor(data){
    dest.value=b.dataset.suggestion;show(true);dest.focus();
  });
  show();box.querySelector('[data-tools]').hidden=false;
- const comingBack=document.getElementById(location.hash.slice(1));
+ function origin(id){
+  const row=document.getElementById(id);
+  if(!dd||!row?.hidden||!row.hasAttribute('data-entry'))return row;
+  return dd.related(id.slice(6)).map(key=>sourceRows.get(key)).find(r=>!r.hidden);
+ }
+ const comingBack=origin(location.hash.slice(1));
  if(comingBack&&comingBack.hasAttribute('data-entry')&&!comingBack.hidden){
-  comingBack.querySelector('a').focus({preventScroll:true});comingBack.scrollIntoView({block:'center'});
+  (state.get('aim')==='score'&&comingBack.querySelector('.pilot-ref a')||comingBack.querySelector('a')).focus({preventScroll:true});comingBack.scrollIntoView({block:'center'});
  }
  box.addEventListener('click',e=>{
   const row=e.target.closest('[data-entry]');
-  if(row&&e.target.closest('a'))history.replaceState({card:row.id},'');
+  if(row&&e.target.closest('a'))history.replaceState({card:row.id,why:!!e.target.closest('.pilot-ref')},'');
  });
  const refocus=()=>{
-  const row=document.getElementById(history.state?.card||'');
-  if(row&&!row.hidden){row.querySelector('a').focus({preventScroll:true});row.scrollIntoView({block:'center'});history.replaceState(null,'')}
+  const row=origin(history.state?.card||'');
+  if(row&&!row.hidden){row.querySelector(history.state?.why?'.pilot-ref a':'a').focus({preventScroll:true});row.scrollIntoView({block:'center'});history.replaceState(null,'')}
  };
  addEventListener('pageshow',e=>{if(e.persisted)show();refocus()});
 })();
@@ -86,7 +157,7 @@ function queryFor(data){
  function resume(){
    const item = document.getElementById(location.hash.slice(1));
    if (!item || !item.matches('[data-entry], [data-record]') || item.hidden) return;
-   const link=item.querySelector('a');
+   if(document.activeElement?.closest('[data-entry]'))return; const link=new URLSearchParams(location.search).get('aim')==='score'&&item.querySelector('.pilot-ref a')||item.querySelector('a');
    if(link){link.focus({preventScroll:true});item.scrollIntoView({block:'center'});}
  }
  window.addEventListener('pageshow',()=>requestAnimationFrame(()=>requestAnimationFrame(resume)));
