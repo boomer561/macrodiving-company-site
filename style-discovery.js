@@ -25,6 +25,30 @@ const diveDiscovery = (() => {
     }
     return new Set(groups.values());
   }
+  // Scores belong to the six destination areas. Only order the already
+  // filtered, grouped result rows. A missing score is never a numeric mark.
+  const areaScores = new Map([["anilao", 8.9], ["lembeh", 8.8], ["komodo", 8.5], ["blue-heron-bridge", 8.2], ["cozumel", 7.9], ["palm-beach", 7.4]]);
+  function overall(rows, guideId, selected) {
+    const note = document.getElementById('overall-note');
+    if (!selected) {
+      note.hidden = true;
+      note.textContent = '';
+      return;
+    }
+    const score = row => areaScores.get(place(guideId(row)));
+    const rated = rows.filter(row => score(row) !== undefined).length;
+    rows.sort((a, b) => {
+      const left = score(a), right = score(b);
+      if (left === undefined) return right === undefined ? 0 : 1;
+      return right === undefined ? -1 : right - left;
+    });
+    const suffix = fromMap ? 'their usual map order' : 'Browse order';
+    note.textContent = !rows.length ? 'No matching places. Try removing a filter.'
+      : !rated ? 'No matching place has a Macro Diving Score yet. All matches stay in ' + suffix + '.'
+      : 'Macro Diving Score · ' + rated + ' of ' + rows.length + ' scored. Highest first.'
+        + (rated < rows.length ? ' Unscored places follow in ' + suffix + '.' : '');
+    note.hidden = false;
+  }
   const fromMap = document.body.classList.contains('trip-map');
   const search = () => new URLSearchParams(location.search);
   function addOrigin(path, params, id) {
@@ -156,6 +180,6 @@ const diveDiscovery = (() => {
       });
     });
   }
-  return {shortlist,record,place,count,canonical,related,select,scope,navigation,page,decorate,search};
+  return {overall,shortlist,record,place,count,canonical,related,select,scope,navigation,page,decorate,search};
 })();
 

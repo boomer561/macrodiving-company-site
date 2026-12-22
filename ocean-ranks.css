@@ -90,3 +90,19 @@
 }
 
 .dir-intro .oc-dive-links{margin-top:.7rem}.dir-intro .oc-dive-links .pick-path{margin:0}
+
+/* The overall order shows one destination score, separate from guide ranks. */
+.overall-note:not([hidden]){
+  margin:.7rem 0 1rem;padding:.65rem .85rem;
+  border-inline-start:3px solid #087468;border-radius:0 8px 8px 0;
+  background:#eaf5f1;color:#18453e;font:600 .91rem/1.5 Manrope,system-ui,sans-serif
+}
+[data-oc-order="overall"] #worldwide-note,
+[data-oc-order="overall"] :is(#directory [data-entry] > .oc-card,#tm-items .tm-result > div > .oc-card):not(.pilot-place) > :is(.oc-pair,.oc-explain){display:none}
+[data-oc-order="overall"] :is(#directory [data-entry] > .oc-card,#tm-items .tm-result > div > .oc-card):not(.pilot-place)::before{
+  content:'No overall score yet';display:block;color:#445d64;font:570 .86rem/1.45 Manrope,system-ui,sans-serif
+}
+@media(max-width:760px){
+  .oc-toolbar .oc-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .oc-toolbar .oc-switch button{padding:9px 5px;min-height:46px}
+}

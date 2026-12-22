@@ -113,6 +113,7 @@ function queryFor(data){
      visible.sort((a,b)=>Number(stats(a)[data.ocean])-Number(stats(b)[data.ocean])||
        stats(a).ocName.localeCompare(stats(b).ocName,'en'));
    }else if(guideSearch.normalize(data.q))visible.sort((a,b)=>score(a)-score(b));
+   if(dd)dd.overall(visible, row => row.id.slice(6), data.ocean === 'overall');
    for(const row of visible)row.parentElement.append(row);
    if(water)water.refresh(candidates);
    reset.disabled=!qs;

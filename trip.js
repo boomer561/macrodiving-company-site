@@ -33,7 +33,7 @@ const q=$('tm-q'),ani=$('tm-animal'),mo=$('tm-month'),hab=$('tm-habitat'),order=
 for(const s of species)ani.add(new Option(s.label,s.id));
 const requested=params.get('species')||(!animal.value && params.get('animal'));
 if(requested && species.some(s=>s.id===requested))ani.value=requested;
-if(['macro','scenery','az'].includes(params.get('ocean')))order.value=params.get('ocean');
+if(['macro','scenery','az','overall'].includes(params.get('ocean')))order.value=params.get('ocean');
 monthNames.forEach((name,i)=>mo.add(new Option(name,i+1)));
 q.value=(params.get('q')||'').slice(0,90);
 if(/^(?:[1-9]|1[0-2])$/.test(params.get('month')))mo.value=params.get('month');
@@ -587,6 +587,7 @@ function update(){
   const position=d=>Number($('oc-'+d.id).content.firstElementChild.dataset[order.value]);
   areaRows.sort((a,b)=>position(a)-position(b)||sortAZ(a,b));
  }
+ dd.overall(areaRows, d => d.id, order.value === 'overall');
  document.body.dataset.ocOrder=order.value;
  $('tm-context').hidden=!ani.value&&!mo.value;
  $('tm-place-label').parentElement.hidden=!place;
