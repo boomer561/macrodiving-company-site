@@ -168,7 +168,7 @@ function encodeArea(){
   return rows.map(d=>region.has(d.id)?'1':'0').join('').match(/.{4}/g).map(x=>parseInt(x,2).toString(16)).join('');
 }
 function readArea(value){
-  if(!/^[0-9a-f]{36}$/.test(value||''))return null;
+  if(!/^[0-9a-f]{36,37}$/.test(value||''))return null;
   const names=rows.filter((row,i)=>parseInt(value[Math.floor(i/4)],16)&(8>>(i%4))).map(d=>d.id);
   return names.length?new Set(names):null;
 }

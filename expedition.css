@@ -1,0 +1,40 @@
+
+body.cg{color:#103e40;background:#f8f8f2;line-height:1.6}
+.cg-main{max-width:1150px;margin:0 auto;padding:0 clamp(16px,4vw,56px) 60px;overflow-wrap:anywhere}
+.cg-main .cg-back{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:24px 0}
+.cg-main [hidden]{display:none!important}
+.cg-main :is(a,summary){text-underline-offset:.2em;font-weight:710;color:#055751}
+.cg-main :is(a,button,summary):focus-visible{outline:3px solid #bc6300;outline-offset:4px}
+.cg-main :is(h1,h2,h3){text-wrap:balance;line-height:1.13;font-family:Sora,system-ui,sans-serif}
+.cg-main h1{font-size:clamp(2.4rem,5.15vw,4.35rem);letter-spacing:-.055em;margin:.22em 0}
+.cg-main h2{font-size:clamp(1.55rem,3.2vw,2.35rem);letter-spacing:-.035em;margin:.75em 0 .6em}
+.cg-main h3{font-size:1.23rem;margin:.4em 0}
+.cg-main p{margin:.62em 0}
+.cg-hero,.cg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.3vw,40px);margin:20px 0 38px}
+.cg-hero{align-items:center}
+.cg-intro{font-size:1.16rem}
+.cg-loc,.cg-number{display:block;font-size:.8rem;font-weight:830;letter-spacing:.08em;color:#246861;text-transform:uppercase}
+.cg-photo{margin:0;align-self:center}
+.cg-photo img{position:static;display:block;width:100%;height:auto;object-fit:contain;border-radius:14px}
+.cg-photo figcaption{position:static;background:none;padding:.75em 0 0;color:#295751;font-size:.91rem;line-height:1.42}
+.cg-photo small{display:block;margin-top:.4em}
+.cg-jump{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;padding:1rem 0;border-block:1px solid #ceddd6}
+.cg-main .cg-pane{background:#edf3ef;border-radius:16px;padding:clamp(16px,2.5vw,28px);align-self:stretch}
+.cg-main .cg-pane h2{margin-top:0}
+.cg-main .cg-cite{display:inline-block;padding:2px 4px;font-size:.85rem}
+.cg-main .cg-detail{padding:.7em 0;border-bottom:1px solid #b8d1c8}
+.cg-main .cg-detail summary{cursor:pointer;min-height:42px}
+.cg-main .cg-detail strong{display:block;margin:.8rem 0 0}
+.cg-main .cg-list{margin:2.5rem 0}
+.cg-main .cg-list .md-wr-line{display:block;padding-bottom:1rem}
+.cg-main .cg-list details summary{cursor:pointer}
+.cg-main :is([id],details){scroll-margin-top:6rem}
+#scenery-evidence img[width="722"],dialog.sv-viewer img[width="722"]{max-width:722px;margin-inline:auto}
+@media(max-width:730px){.cg-hero,.cg-grid{grid-template-columns:minmax(0,1fr)}.cg-main .md-wr-line{overflow-wrap:anywhere}}
+
+/* Let the label flow with the sentence and keep photo rights on their own line. */
+body.cg .cg-photo > figcaption {display:block;max-width:100%;text-align:left;line-height:1.5;overflow-wrap:anywhere}
+body.cg .cg-photo > figcaption small {display:block;margin:.45em 0 .15em}
+body.cg .cg-photo > figcaption small a {display:inline;min-height:0;line-height:inherit;padding:0}
+body.cg .cg-photo > figcaption > a {display:inline-flex;min-height:44px;align-items:center;max-width:100%}
+@media(min-width:1161px){body.cg .mast nav.wide {column-gap:clamp(.65rem,1.18vw,1.15rem);font-size:.94rem}}

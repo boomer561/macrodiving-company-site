@@ -106,3 +106,51 @@
   .oc-toolbar .oc-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
   .oc-toolbar .oc-switch button{padding:9px 5px;min-height:46px}
 }
+
+.wr-jump{display:flex;align-items:center;gap:0 1rem;flex-wrap:wrap;font:680 .9rem/1.45 Manrope,sans-serif;padding:.2rem 0}
+.wr-jump a,.wr-guide,.wr-single a,.oc-reasons a{display:inline-flex;align-items:center;color:#075950;min-height:44px;text-underline-offset:.21rem;text-decoration:underline}
+.wr-jump a:first-child{font-weight:820}
+.wr-single,.wr-other{display:none}
+[data-oc-order=overall] .wr-single{display:grid;align-items:baseline;gap:.34rem;margin-top:.55rem;color:#06383d;font-size:.92rem}
+.wr-single strong{font:670 1.4rem/1.2 Sora,sans-serif}
+[data-oc-order=macro] .wr-other,[data-oc-order=scenery] .wr-other{display:block}
+[data-oc-order=macro] .wr-other .oc-score[data-dim=scenery],[data-oc-order=scenery] .wr-other .oc-score[data-dim=macro]{display:none}
+:is([data-oc-order=macro],[data-oc-order=scenery]) .wr-other .oc-pair{grid-template-columns:1fr}
+.oc-card .oc-mark{color:#0b5851;background:#e6f2ec;font-size:.82rem}
+.oc-card .oc-label{text-wrap:pretty}
+.oc-reasons small{display:block;line-height:1.48}
+.oc-card .oc-explain summary{font-weight:730}
+.oc-reasons a{font-size:.9rem}
+.wr-guide{font-size:.9rem;font-weight:740}
+
+body[data-oc-order]:not([data-oc-order=macro]):not([data-oc-order=scenery]) .oc-card:not(.pilot-place)>.wr-single{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .7rem;margin-top:.5rem;font-size:.91rem;color:#06383d}
+body[data-oc-order] .wr-single a{grid-column:1/-1;width:fit-content}
+body[data-oc-order]:not([data-oc-order=macro]):not([data-oc-order=scenery]) .oc-card:has(.wr-single)>:is(.oc-pair,.oc-explain){display:none}
+:is([data-oc-order=macro],[data-oc-order=scenery]) .oc-card .oc-pair{grid-template-columns:1fr}
+[data-oc-order=macro] .oc-card .oc-score[data-dim=scenery],[data-oc-order=scenery] .oc-card .oc-score[data-dim=macro]{display:none}
+:is([data-oc-order=macro],[data-oc-order=scenery]) .oc-card.pilot-place .pilot-ref .six-badge{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .8rem;margin:.3rem 0;background:none;padding:.3rem 0;border:0}
+:is([data-oc-order=macro],[data-oc-order=scenery]) .oc-card.pilot-place :is(.six-number,.six-strengths){display:none}
+:is([data-oc-order=macro],[data-oc-order=scenery]) .oc-card.pilot-place .six-key{font-size:.83rem}
+.oc-card .oc-value{flex-wrap:wrap}
+.oc-card .wr-ranklink{font:680 .88rem/1.42 Manrope,sans-serif;color:#08554d;text-decoration:underline;text-underline-offset:.2em;min-height:44px;display:flex;align-items:center}
+
+.wr-local{grid-column:1/-1;font-size:.92rem;color:#075850}
+
+:is([data-oc-order=macro],[data-oc-order=scenery]) .oc-card.pilot-place .wr-place-rank{display:none}
+
+.md-wr-line{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .9rem;color:#143638;background:#eff8f1;padding:.7rem .85rem;border:1px solid #b2cfc3;border-radius:12px;min-width:0;margin:0 0 .7rem;font:600 .94rem/1.45 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}
+.md-wr-line details{margin:0;flex:1 1 20rem;min-width:0;color:inherit;background:none;border:0;padding:0}
+.md-wr-line details>summary{display:list-item;background:none;color:inherit;cursor:pointer;padding:.3rem 0;font-size:1rem}
+.md-wr-line details>summary span{font-size:.86rem;font-weight:590}
+.md-wr-line details p{color:inherit;font:500 1rem/1.55 Manrope,system-ui,sans-serif;margin:.6rem 0}
+.md-wr-line a,.md-wr-line a:visited{color:#07514c;text-decoration:underline;text-underline-offset:3px;font-size:.95rem;font-weight:740}
+.md-wr-line .md-wr-origin[hidden]{display:none}
+.md-wr-line>:focus-visible,.md-wr-line :focus-visible{outline:3px solid #a44d16;outline-offset:3px}
+.md-wr-pilot{max-width:1140px;width:calc(100% - 34px);margin:12px auto}
+
+body[data-oc-order=macro] .oc-reasons [data-kind-score=scenery],body[data-oc-order=scenery] .oc-reasons [data-kind-score=macro]{display:none}
+.wr-jump#compare-places a:first-child{background:#07564e;color:#fff;padding:0 .9rem;border-radius:.5rem;text-decoration:none}
+.wr-jump#compare-places a:first-child:hover{background:#093935}
+#compare-places{scroll-margin-top:6rem}
+
+.oc-card p.area-scope{font:550 .91rem/1.5 system-ui,sans-serif;color:#163946;margin:.5rem 0}.area-scope a{color:#04584c;text-decoration:underline}.oc-method-body a{color:#075957;text-decoration:underline}
