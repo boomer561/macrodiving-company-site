@@ -99,7 +99,7 @@
 }
 [data-oc-order="overall"] #worldwide-note,
 [data-oc-order="overall"] :is(#directory [data-entry] > .oc-card,#tm-items .tm-result > div > .oc-card):not(.pilot-place) > :is(.oc-pair,.oc-explain){display:none}
-[data-oc-order="overall"] :is(#directory [data-entry] > .oc-card,#tm-items .tm-result > div > .oc-card):not(.pilot-place)::before{
+[data-oc-order="overall"] :is(#directory [data-entry] > .oc-card,#tm-items .tm-result > div > .oc-card):not(.pilot-place):not(:has(> .wr-single))::before{
   content:'No overall score yet';display:block;color:#445d64;font:570 .86rem/1.45 Manrope,system-ui,sans-serif
 }
 @media(max-width:760px){

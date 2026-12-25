@@ -24,12 +24,12 @@
     panel.open = false
     head.focus({preventScroll:true})
     head.scrollIntoView({block:'center'})
-    if (/^#(?:scenery-evidence|sv-S\d+)$/.test(location.hash))
+    if (/^#(?:scenery-evidence|sv-[SDKLWQ]\d+)$/.test(location.hash))
       history.replaceState(history.state,'',location.pathname+location.search)
   })
   let lastCitation
   function reveal() {
-    const ref = /^#sv-S\d+$/.test(location.hash)
+    const ref = /^#sv-[SDKLWQ]\d+$/.test(location.hash)
     if (!ref && location.hash !== '#scenery-evidence') return
     const target = document.getElementById(location.hash.slice(1))
     if (!target || !box.contains(target)) return
