@@ -20,6 +20,7 @@
     }
   }
   panel.addEventListener('toggle', pictures)
+  pictures()
   box.querySelector('.sv-fold').addEventListener('click', () => {
     panel.open = false
     head.focus({preventScroll:true})
