@@ -1,0 +1,46 @@
+
+.store {padding-block:1rem clamp(2rem,5vw,5rem)}
+.store a{color:var(--green);text-underline-offset:4px}
+.store button,.store input,.store select{font:inherit;color:inherit}
+.store button,.store summary{cursor:pointer}
+.store :focus-visible{outline:3px solid #146ea6;outline-offset:4px}
+.department,.collection-title,.shop-bottom,.crosslink,.price-line{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.department{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:clamp(20px,3vw,40px)}
+.department nav{gap:1.4rem}
+.department a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;color:var(--ink)}
+.department span,.price-line span{font-size:.81rem;color:var(--soft);font-weight:760}
+.eyebrow,.tee a span{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem}
+.collection-title{gap:24px;margin-bottom:1.4rem}
+.collection-title h1,.garment-copy h1{font:650 clamp(2.3rem,4.6vw,4.2rem)/1.06 Sora,sans-serif;color:var(--ink);letter-spacing:-.052em;margin:.65rem 0 .9rem;max-width:20ch}
+.collection-title p{max-width:56ch;margin:0}
+.crosslink{justify-content:flex-start;line-height:1.45;text-decoration:none;font-size:.92rem;flex-shrink:0;padding-left:1.25rem;border-left:1px solid var(--line)}
+.crosslink:hover b,.tee a:hover h2{text-decoration:underline}
+.layoutshop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.7rem clamp(18px,2.5vw,40px);margin-block:2rem 3rem}
+.layoutshop article{position:relative;min-width:0}
+.layoutshop h2{font:650 clamp(1.22rem,1.65vw,1.65rem)/1.2 Sora,sans-serif;letter-spacing:-.04em;color:var(--ink);margin:.25rem 0 .5rem}
+.layoutshop a{color:inherit;text-decoration:none}
+.layoutshop a::after{position:absolute;inset:0;content:""}
+.layoutshop p{font-size:1rem;line-height:1.48;color:var(--soft)}
+.layoutshop .see{display:inline-block;font-size:.9rem;color:var(--green);font-weight:800;margin-top:.6rem}
+.tee img,.garment-pics img{width:100%;height:auto;object-fit:contain;background:#f2f2ee}
+.tee img{margin-bottom:1rem}
+.tee-back{display:inline-block;margin-bottom:1rem;font-size:1rem;font-weight:700}
+.price-line{justify-content:flex-start;gap:.55rem;font-size:.94rem;color:var(--green);flex-wrap:wrap}
+.price-line b{font-size:1.27rem;color:var(--ink)}
+.price-line span{border-left:1px solid var(--line);padding-left:.65rem}
+.garment{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(25px,4vw,70px);align-items:start}
+.garment-copy h1{font-size:clamp(2.1rem,3.6vw,3.6rem)}
+.garment-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.garment-pics figure,.garment-pics p{margin:0}
+.garment-pics figcaption{margin-top:.5rem;font-weight:750;font-size:.9rem}
+.note{font-size:.92rem;color:var(--soft);grid-column:1/-1;line-height:1.5}
+.sizes{border-block:1px solid var(--line);padding:.45rem 0}
+.sizes summary{font-weight:750;padding-block:.65rem}
+.sizes table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.sizes caption{font-size:.9rem;text-align:left;margin-bottom:1rem;color:var(--soft)}
+.sizes :is(th,td){text-align:right;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.sizes th:first-child{text-align:left}
+.shop-bottom{padding-block:1rem;margin-top:2rem;border-top:1px solid var(--line);font-size:.97rem;font-weight:720}
+@media(max-width:960px){.layoutshop{grid-template-columns:repeat(2,minmax(0,1fr))}.garment{grid-template-columns:100%}.garment-pics{max-width:670px}}
+@media(max-width:700px){.collection-title{display:block}.crosslink{border-left:none;margin-top:1rem;padding-left:0}.crosslink img{width:62px;height:auto}.crosslink span{font-size:0}.crosslink span b{font-size:1rem}.department nav{gap:1rem}.department nav a{font-size:.94rem}.garment-pics{gap:10px}.store{padding-top:.4rem}.shop-bottom{flex-wrap:wrap}}
+@media(max-width:560px){.layoutshop{grid-template-columns:100%;gap:1.85rem}.department{gap:6px;flex-wrap:wrap}.layoutshop h2{font-size:1.52rem}.department span{font-size:.76rem}.note{font-size:.86rem}.store .plate-bar .neighbors{gap:1rem}}

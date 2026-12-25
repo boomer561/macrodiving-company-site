@@ -1,0 +1,36 @@
+
+.print-duo{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;max-width:100%;margin:15px 0 9px;padding:12px 15px;border-left:3px solid #14766b;background:#e1f4eb;color:#103f39;border-radius:3px 12px 12px 3px;font:500 .9rem/1.46 Manrope,system-ui,sans-serif;text-align:left}
+.print-duo strong{font:800 1.02rem/1.3 Manrope,system-ui,sans-serif;color:#07534a;letter-spacing:-.02em}
+.print-duo span{flex:1 1 265px}
+:is(.mounted-quote,.card-quote,.sizing-chart) .pair-line{display:block;grid-column:1/-1;flex:1 1 100%;max-width:100%;min-width:0;white-space:normal;margin:1px 0;color:#264a48;overflow-wrap:anywhere;font:600 .88rem/1.4 Manrope,system-ui,sans-serif;letter-spacing:0}
+:is(.mounted-quote,.card-quote,.sizing-chart) .pair-saving{font-weight:800;color:#05604e}
+@media(max-width:550px){.print-duo{padding:12px;gap:5px}.sizing-chart .pair-line{font-size:.81rem}}
+
+.offer-tabs button[data-format] .pair-preview{display:block;color:inherit;font:650 .8rem/1.35 Manrope,system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;margin-top:5px;letter-spacing:0}
+.offer-tabs button[data-format]{height:auto;min-width:0;white-space:normal}
+
+/* Shared two-work selection. Artwork choices are independent of the A/B size studies. */
+.art-pair{container-type:inline-size;margin:.8rem 0;color:#082b35;font:550 .93rem/1.4 Manrope,system-ui,sans-serif;border:1px solid #b5d3cc;border-radius:14px;padding:14px;background:#fff;text-align:left}
+.art-pair[hidden],.art-pair [hidden]{display:none!important}
+.art-pair .pair-head,.art-pair .pair-actions{display:flex;align-items:center;justify-content:space-between;gap:.45em;flex-wrap:wrap}
+.art-pair .pair-head strong{font:700 1.03rem/1.25 Sora,system-ui,sans-serif;color:#0d3634}
+.art-pair .pair-size{border-radius:6px;background:#e2f4ee;color:#09564c;padding:.25em .65em;font-size:.85rem;font-weight:700}
+.art-pair .pair-slots,.art-pair .pair-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 4px}
+.art-pair button{font:inherit;white-space:normal;color:#0d403d;background:white;display:flex;align-items:center;gap:12px;min-width:0;cursor:pointer;border-radius:10px;border:1px solid #a5c1bb;min-height:44px;padding:9px;text-align:left}
+.art-pair button:hover,.art-pair button[aria-pressed=true],.art-pair button[aria-expanded=true]{border-color:#076056;background:#ebf8f3}
+.art-pair button:focus-visible{outline:3px solid #ab4b11;outline-offset:2px}
+.art-pair button:disabled{cursor:default;opacity:.55}
+.art-pair .pair-slot .pair-thumb,.art-pair .pair-empty{width:clamp(72px,20cqw,140px);aspect-ratio:3/2;height:auto;border-radius:6px;object-fit:contain;flex-shrink:0;background:#eef5f4}
+.art-pair .pair-empty{display:grid;place-items:center;color:#20635d;font-size:22px;border:1px dashed #96bbb5}
+.art-pair .pair-stack{display:grid;gap:2px;overflow-wrap:anywhere}
+.art-pair small{font-size:.82rem;color:#345957}
+.art-pair .pair-stack strong{font-size:1rem;font-weight:750}
+.art-pair .pair-copy,.art-pair .pair-change{color:#025850;font-weight:700;font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+.art-pair button.pair-copy{border:0;background:none;padding:5px 3px}
+.art-pair .pair-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 12px}
+.art-pair .pair-option{display:grid;gap:5px;align-content:start;font-size:.85rem;font-weight:700;padding:6px;overflow-wrap:anywhere}
+.art-pair .pair-option .pair-thumb{width:100%;height:auto;display:block;border-radius:6px;object-fit:contain;aspect-ratio:3/2}
+.art-pair .pair-summary{display:grid;gap:3px;background:#eef6f4;padding:12px 14px;border-radius:8px;overflow-wrap:anywhere}
+.art-pair .pair-amount{color:#074f45;font-weight:800}
+@container (max-width:640px){.art-pair .pair-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art-pair .pair-slot{flex-direction:column;align-items:stretch;gap:5px}.art-pair .pair-slot .pair-thumb,.art-pair .pair-empty{width:100%}}
+@container (max-width:400px){.art-pair .pair-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art-pair .pair-slots{gap:7px}.art-pair button.pair-slot{padding:6px}.art-pair .pair-stack strong{font-size:.9rem}}

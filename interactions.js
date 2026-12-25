@@ -58,3 +58,14 @@
     choose(path.slice(1),true);
   });
 })();
+;(() => {
+  for (const nav of document.querySelectorAll('header .mast nav')) {
+    const items=[...nav.querySelectorAll('a')];
+    const gear=items.find(item=>item.getAttribute('href')?.endsWith('learn.html?topic=gear'));
+    if (!gear || items.some(item=>item.pathname==='/shop.html')) continue;
+    const link=document.createElement('a');
+    link.href='/shop.html';
+    link.textContent='Shop';
+    gear.after(link);
+  }
+})();
