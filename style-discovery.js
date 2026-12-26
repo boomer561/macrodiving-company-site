@@ -52,7 +52,7 @@ const diveDiscovery = (() => {
   const search = () => new URLSearchParams(location.search);
   function addOrigin(path, params, id) {
     const url = new URL(path, location.href);
-    for (const key of ['q','country','kind','species','animal','env','dive','ocean','month','area','place','members','atlas']) {
+    for (const key of ['q','country','kind','species','animal','env','dive','ocean','sort','month','area','place','members','atlas']) {
       const val = params.get(key);
       if (val) url.searchParams.set(key, val);
     }
@@ -68,7 +68,7 @@ const diveDiscovery = (() => {
   // Only pass controls the receiving page actually understands.
   function navigation(params) {
     const shared = new URLSearchParams();
-    for (const k of ['q','species','animal','env','dive','ocean']) {
+    for (const k of ['q','species','animal','env','dive','ocean','sort']) {
       const val = params.get(k);
       if (val && !(k === 'ocean' && val === 'az')) shared.set(k, val);
     }
@@ -140,9 +140,11 @@ const diveDiscovery = (() => {
     const list = new URL('/world-rankings.html', location.href);
     const active = params.get('ocean');
     const specialty = params.get('dive');
-    const category = ['macro','scenery','overall'].includes(active) ? active :
+    const category = ['macro','scenery','overall','blackwater','muck'].includes(active) ? active :
         ['blackwater','muck'].includes(specialty) ? specialty : 'overall';
     list.searchParams.set('category',category);
+    if(params.get('sort') && params.get('sort')!=='picks')list.searchParams.set('sort',params.get('sort'));
+    if(params.get('q'))list.searchParams.set('q',params.get('q'));
     if (params.get('country')) list.searchParams.set('country',params.get('country'));
     pilotEntry.href = list.pathname + list.search;
   }

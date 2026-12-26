@@ -25,6 +25,7 @@ const sortAZ=(a,b)=>a.label.localeCompare(b.label,'en');
 const unique=arr=>[...new Set(arr)];
 const water=waterFilters, dive=water.dive,animal=water.animal;
 const params=new URLSearchParams(location.search);
+const sort=destinationTools.map(params);
 const requestedPlace=params.get('place');
 let place=byId.has(requestedPlace)?requestedPlace:rows.find(d=>dd.place(d.id)===requestedPlace)?.id||'';
 water.restore(params);
@@ -33,7 +34,7 @@ const q=$('tm-q'),ani=$('tm-animal'),mo=$('tm-month'),hab=$('tm-habitat'),order=
 for(const s of species)ani.add(new Option(s.label,s.id));
 const requested=params.get('species')||(!animal.value && params.get('animal'));
 if(requested && species.some(s=>s.id===requested))ani.value=requested;
-if(['macro','scenery','az','overall'].includes(params.get('ocean')))order.value=params.get('ocean');
+
 monthNames.forEach((name,i)=>mo.add(new Option(name,i+1)));
 q.value=(params.get('q')||'').slice(0,90);
 if(/^(?:[1-9]|1[0-2])$/.test(params.get('month')))mo.value=params.get('month');
@@ -129,7 +130,7 @@ function nameArea(part){
 }
 // The primary dive-style control and the tucked-away options share one filter model.
 const refine=$('refine'), extra=$('tm-options'), pills=$('tm-chips');
-const optional=[animal,hab,ani,mo];
+const optional=[dive,animal,hab,ani,mo];
 function toggleExtras(open) {
   extra.hidden=!open;
   refine.setAttribute('aria-expanded',String(open));
@@ -141,6 +142,8 @@ extra.addEventListener('keydown',ev=>{
 function refreshExtras(){
   const chosen=optional.filter(input=>input.value);
   $('refine-count').textContent=chosen.length||'';
+  $('tm-reset').hidden=!chosen.length&&!q.value&&!region&&!place&&!canvasState();
+  refine.setAttribute('aria-label',chosen.length?'Filters, '+chosen.length+' active':'Filters');
   pills.replaceChildren();
   for(const input of chosen){
     const text=input.selectedOptions[0].textContent.replace(/\s*\(\d+\)$/,'');
@@ -177,7 +180,7 @@ function pilotLink(score,sourceId,filters){
  if(!a)return;
  const url=new URL(a.getAttribute('href'),location.href);
  url.search='';
- for(const k of ['q','animal','species','env','dive','ocean','month','area','place','members','atlas']){
+ for(const k of ['q','animal','species','env','dive','ocean','sort','month','area','place','members','atlas']){
    if(filters.get(k))url.searchParams.set(k,filters.get(k));
  }
  url.searchParams.set('from','map');url.searchParams.set('guide',sourceId);
@@ -557,6 +560,7 @@ function card(d,where='explore'){
   if(animal.value)content.append(make('p',water.animalContext(d.id),'uw-note'));
  }
  const guideScore=scoreCopy(d.id);pilotLink(guideScore,d.id,context);
+ if(where==='explore')destinationTools.specialty(guideScore,d.id,order.value);
  content.append(guideScore,controls(d,where));
  dd.decorate(d.id,guideScore,context,where==='explore'?matchIds:new Set(dd.related(d.id)),scoreCopy);
  if(d.photo){
@@ -582,19 +586,14 @@ function showResults(){
 function update(){
  matches=find();
  areaRows=matches.filter(d=>!region||region.has(d.id));
- if(order.value==='az')areaRows.sort(sortAZ);
- if(order.value==='macro'||order.value==='scenery'){
-  const position=d=>Number($('oc-'+d.id).content.firstElementChild.dataset[order.value]);
-  areaRows.sort((a,b)=>position(a)-position(b)||sortAZ(a,b));
- }
- dd.overall(areaRows, d => d.id, order.value === 'overall');
+ destinationTools.arrange(areaRows,d=>d.id,order.value,sort.value,$('overall-note'));
  document.body.dataset.ocOrder=order.value;
  $('tm-context').hidden=!ani.value&&!mo.value;
  $('tm-place-label').parentElement.hidden=!place;
  $('tm-place-label').textContent=place?'Viewing '+byId.get(place).label:'';
  const url=new URL(location.href);
  for(const k of ['panel','cmp','aim'])url.searchParams.delete(k);
- for(const [key,value] of [['q',q.value],['month',mo.value],['area',region?[...region][0]:''],['members',encodeArea()],['atlas',canvasState()],['place',place],['animal',animal.value],['species',ani.value],['env',hab.value],['dive',dive.value],['ocean',order.value==='picks'?'':order.value]]){
+ for(const [key,value] of [['q',q.value],['month',mo.value],['area',region?[...region][0]:''],['members',encodeArea()],['atlas',canvasState()],['place',place],['animal',animal.value],['species',ani.value],['env',hab.value],['dive',dive.value],['ocean',order.value],['sort',sort.value]]){
   if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
  }
  if(url.href!==location.href)history.replaceState(history.state,'',url);
@@ -629,7 +628,7 @@ function mode(key){
 }
 function reset(){
  resetCanvas();toggleExtras(false);
- place=q.value=ani.value=mo.value=hab.value=dive.value=animal.value='';order.value='picks';region=null;limit=12;update();say('');q.focus();
+ place=q.value=ani.value=mo.value=hab.value=dive.value=animal.value='';region=null;limit=12;update();say('');q.focus();
 }
 function apply(action,key){
  if(!byId.has(key))return;
@@ -681,10 +680,10 @@ $('tm-yes').onclick=()=>{
  stops=[];saveStops();renderPanel();$('tm-panel-title').focus();
  say(stored?'Trip cleared in this browser.':'Cleared for this page only. Browser storage is unavailable.');
 };
-for(const input of [q,ani,hab,dive,animal,mo,order]){
+for(const input of [q,ani,hab,dive,animal,mo,order,sort]){
  input.addEventListener(input===q?'input':'change',()=>{
   if(input===q)place='';
-  if(![order,animal,dive,hab].includes(input))region=null;
+  if(![order,sort,animal,dive,hab].includes(input))region=null;
   limit=12;say('');update();
  });
 }
@@ -701,14 +700,15 @@ window.addEventListener('storage',e=>{
 for(const container of [items,$('tm-panel-rows')])container.addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a)return;
  const row=a.closest('article');
- history.replaceState({...history.state,mapReturn:{q:q.value,animal:ani.value,group:animal.value,habitat:hab.value,dive:dive.value,place,month:mo.value,order:order.value,
+ history.replaceState({...history.state,mapReturn:{q:q.value,animal:ani.value,group:animal.value,habitat:hab.value,dive:dive.value,place,month:mo.value,order:order.value,sort:sort.value,
   compare:[...compare],panel:active,limit,atlas:canvasState(),options:!extra.hidden,region:region?[...region]:null,row:row.id,why:!!a.closest(".pilot-ref")}},'');
 });
 function returnToList(){
  const past=history.state?.mapReturn;if(!past)return;
  if(past.compare)compare=fromPicks(past.compare);
  const from=byId.get(past.row.slice(4));if(!from)return;
- q.value=past.q;ani.value=past.animal;animal.value=past.group||'';hab.value=past.habitat;dive.value=past.dive||'';place=byId.has(past.place)?past.place:'';mo.value=past.month;order.value=past.order;
+ q.value=past.q;ani.value=past.animal;animal.value=past.group||'';hab.value=past.habitat;dive.value=past.dive||'';place=byId.has(past.place)?past.place:'';mo.value=past.month;const restored=destinationTools.parse(new URLSearchParams({ocean:past.order||'',sort:past.sort||''}));
+ order.value=restored.axis;sort.value=restored.sort;
  restoreCanvas(past.atlas||'');toggleExtras(!!past.options);
  region=past.region?new Set(past.region):null;limit=past.limit;
  if(restorePanel(past.panel,from.id,past.why===true)){

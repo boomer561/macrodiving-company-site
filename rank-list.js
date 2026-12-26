@@ -7,7 +7,7 @@
  const home=false;
  const query=new URLSearchParams(location.search);
  const valid=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
- let axis=valid(categories,query.get('category'))?query.get('category'):'overall';
+ let axis=destinationTools.parse(query,true).axis;
  const fold=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('en').trim();
  const make=(tag,cl,text)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(text!=null)el.textContent=text;return el};
  const link=(to,title,cl)=>{const a=make('a',cl,title);a.href=to;return a};
@@ -28,10 +28,18 @@
  country.add(new Option('All countries and territories',''));
  for(const c of [...new Set(records.map(r=>r.country))].sort((a,b)=>a.localeCompare(b,'en')))country.add(new Option(c,c));
  if(!home&&Array.from(country.options).some(o=>o.value===query.get('country')))country.value=query.get('country');
- filters.append(label('Search places',search),label('Country or territory',country),reset);
+ filters.classList.add('dt-bar');
+ const finder=label('Search places',search);finder.className='dt-search';filters.append(finder);
+ const sort=destinationTools.ranking(filters,null,query,true);
+ const button=make('button','dt-button','Filters'),advanced=make('div','dt-panel');advanced.id='wr-options';
+ reset.className='dt-clear';reset.textContent='Clear';
+ filters.append(button,reset);
+ advanced.append(label('Country or territory',country));
+ const controls=destinationTools.reveal(button,advanced,[country]);
+ sort.onchange=()=>render(true);
  const count=make('p','wr-count'),rows=make('div','wr-rows'),footer=make('div','wr-go');
  count.setAttribute('role','status');count.setAttribute('aria-live','polite');
- root.append(group);if(!home)root.append(note,expl,filters);root.append(count,rows,footer);
+ root.append(group);if(!home)root.append(filters,advanced,note,expl);root.append(count,rows,footer);
  function addRow(r){
    const a=r[axis],scored=a.score!=null;
    const card=make('article','wr-item');card.id='rank-'+r.placeId;
@@ -73,6 +81,7 @@
      const href=new URL(el.href)
      if(href.origin===location.origin && !href.pathname.endsWith('/world-rankings.html')){
        href.searchParams.set('wrCategory',axis)
+       href.searchParams.set('wrSort',sort.value)
        href.searchParams.set('wrPlace',r.placeId)
        href.searchParams.set('wrFocus',kind)
        if(home)href.searchParams.set('wrHome','1')
@@ -91,10 +100,12 @@
    const matches=validRows.filter(r=>(!country.value||country.value===r.country)&&(!q||fold(r.label+' '+r.country+' '+(axis==='overall'?(r.searchAliases||[]).join(' '):'')).includes(q)));
    const rated=matches.filter(r=>Number.isFinite(r[axis].score)).sort((a,b)=>b[axis].score-a[axis].score||a.label.localeCompare(b.label,'en'));
    const held=matches.filter(r=>r[axis].score==null).sort((a,b)=>a.label.localeCompare(b.label,'en'));
+   destinationTools.order(rated,r=>r,axis,sort.value);
+   controls.sync();
    const active=Number(!!q)+Number(!!country.value);
    const shown=home?rated.filter(r=>r[axis].rank<=5):rated;
    count.textContent=home?categories[axis]+' · '+shown.length+' shown of '+rated.length+' ranked':matches.length+' of '+total+' places · '+rated.length+' ranked · '+held.length+' unscored · '+active+' active filter'+(active===1?'':'s');
-   reset.disabled=!active;
+   reset.hidden=reset.disabled=!active;
    const frag=document.createDocumentFragment();
    if(axis==='scenery'&&!home){
      const chapters=held.filter(r=>r.placeId==='lembeh-sites').length;
@@ -110,11 +121,17 @@
      for(const r of held)frag.append(addRow(r));
    }
    rows.replaceChildren(frag);
+   for(const anchor of document.querySelectorAll('.wr-back,.wr-foot a')){
+     const url=new URL(anchor.href);url.searchParams.set('ocean',axis);url.searchParams.set('sort',sort.value);
+     if(search.value)url.searchParams.set('q',search.value);else url.searchParams.delete('q');
+     if(url.pathname.endsWith('destinations.html') && country.value)url.searchParams.set('country',country.value);else url.searchParams.delete('country');
+     anchor.href=url.href;
+   }
    
    if(changed){
      const url=new URL(location.href);
-     for(const [key,value]of [['category',axis],['q',search.value],['country',country.value]])value?url.searchParams.set(key,value):url.searchParams.delete(key);
-     url.searchParams.delete('wrFocus');if(!home)url.hash='';
+     for(const [key,value]of [['category',axis],['sort',sort.value],['q',search.value],['country',country.value]])value?url.searchParams.set(key,value):url.searchParams.delete(key);
+     url.searchParams.delete('ocean');url.searchParams.delete('wrFocus');if(!home)url.hash='';
      history.replaceState({...history.state,wrFocus:null},'',url);
    }
  }
@@ -129,7 +146,7 @@
    const target=(prior?.[1].startsWith('why')&&details.querySelectorAll('a')[Number(prior[1].slice(3))])||card.querySelector('.wr-place');
    requestAnimationFrame(()=>{target.focus({preventScroll:true});card.scrollIntoView({block:'center'})});
  }
- reset.addEventListener('click',()=>{search.value=country.value='';render(true);search.focus()});
+ reset.addEventListener('click',()=>{search.value=country.value='';controls.show(false);render(true);search.focus()});
  search.addEventListener('input',()=>render(true));country.addEventListener('change',()=>render(true));
  render();resume();addEventListener('pageshow',e=>{if(e.persisted)resume()});addEventListener('hashchange',resume);
 })();

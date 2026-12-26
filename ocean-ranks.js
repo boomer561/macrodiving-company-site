@@ -23,7 +23,7 @@
   if (method) {
     const done = () => {
       method.open = false;
-      const focus = buttons.find(button => button.dataset.ocSort === sort.value) || mapOrder;
+      const focus = buttons.find(button => button.dataset.ocSort === sort.value) || switcher;
       if (focus) {
         focus.focus({preventScroll:true});
         focus.scrollIntoView({block:'center'});
@@ -47,7 +47,7 @@
   if (card) {
     const from = new URLSearchParams(location.search);
     const link = new URL(card.href);
-    for (const k of ['q','kind','country','animal','species','ocean','env','dive']) {
+    for (const k of ['q','kind','country','animal','species','ocean','sort','env','dive']) {
       const value = from.get(k);
       if (value && value.length <= 120) link.searchParams.set(k, value);
     }

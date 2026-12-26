@@ -11,18 +11,24 @@ function fits(data,criteria){
 }
 function queryFor(data){
  const sp=new URLSearchParams();
- for(const k of ['q','group','habitat','place','country','kind','animal','species','ocean','env','dive'])if(data[k])sp.set(k,data[k]);
+ for(const k of ['q','group','habitat','place','country','kind','animal','species','ocean','sort','env','dive'])if(data[k])sp.set(k,data[k]);
  return sp.size?'?'+sp.toString():'';
 }
 (()=>{
  const box=document.getElementById('directory');
  if(!box)return;
+ const ui=box.querySelector("#oc-order") ? destinationTools.directory(box) : null;
  const controls=Array.from(box.querySelectorAll('[data-control]'));
  const rows=Array.from(box.querySelectorAll('[data-entry]'));
  const search=controls[0],reset=box.querySelector('button[data-clear]');
- const state=new URLSearchParams(location.hash==='#directory'?'':location.search);
+ const state=new URLSearchParams(location.search);
  if(location.hash.startsWith('#filter:')){
    const previous=new URLSearchParams(location.hash.slice(8));for(const it of controls)state.set(it.name,previous.get(it.name)||'');
+ }
+ if(ui){
+   const initial=destinationTools.parse(state);
+   state.set('ocean',initial.axis);state.set('sort',initial.sort);
+   if(history.state?.card && history.state?.expanded)ui.advanced.show(true);
  }
  const dd=box.querySelector('#underwater') ? diveDiscovery : null;
  if(dd&&['Blackwater','Blackwater pilot'].includes(state.get('kind'))){
@@ -108,29 +114,29 @@ function queryFor(data){
      dd.navigation(params);
      dd.shortlist(visible.map(row=>row.id.slice(6)),params);
    }
-   if(data.ocean==='macro'||data.ocean==='scenery'){
-     const stats=row=>bodyScore(row).dataset;
-     visible.sort((a,b)=>Number(stats(a)[data.ocean])-Number(stats(b)[data.ocean])||
-       stats(a).ocName.localeCompare(stats(b).ocName,'en'));
-   }else if(guideSearch.normalize(data.q))visible.sort((a,b)=>score(a)-score(b));
-   if(dd)dd.overall(visible, row => row.id.slice(6), data.ocean === 'overall');
+   if(ui && data.sort==='picks' && guideSearch.normalize(data.q))visible.sort((a,b)=>score(a)-score(b));
+   if(ui)ui.show(data,visible);
+   else if(guideSearch.normalize(data.q))visible.sort((a,b)=>score(a)-score(b));
    for(const row of visible)row.parentElement.append(row);
    if(water)water.refresh(candidates);
-   reset.disabled=!qs;
+   if(!ui)reset.disabled=!qs;
    box.querySelector('[data-zero]').hidden=n!==0;
-   const guideCount=qs?n+' of '+rows.length+' guides':rows.length+' guides';
+   const guideCount=(ui?n!==rows.length:qs)?n+' of '+rows.length+' guides':rows.length+' guides';
    region.textContent=dd?visible.length+(visible.length===1?' place':' places')+' · '+guideCount:guideCount;
    if(changed){
-    const newHash=location.pathname+qs+'#library';
+    const newHash=location.pathname+qs+(ui?'':'#library');
     try{history.replaceState(null,'',newHash)}catch(ignore){}
    }
  }
- function clear(){for(const el of controls)el.value='';show(true);search.focus()}
+ function clearInputs(){
+  for(const el of controls)if(!ui||!['ocean','sort'].includes(el.name))el.value='';
+ }
+ function clear(){clearInputs();ui?.close();show(true);search.focus()}
  for(const b of box.querySelectorAll('[data-clear]'))b.addEventListener('click',clear);
  for(const el of controls)el.addEventListener(el===search?'input':'change',()=>show(true));
  search.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=list.querySelector('li:not([hidden]) a');if(a)a.focus()}});
  for(const b of box.querySelectorAll('button[data-suggestion]'))b.addEventListener('click',()=>{
-   for(const el of controls)el.value='';const dest=controls.find(c=>c.name===b.dataset.field);
+   clearInputs();const dest=controls.find(c=>c.name===b.dataset.field);
    dest.value=b.dataset.suggestion;show(true);dest.focus();
  });
  show();box.querySelector('[data-tools]').hidden=false;
@@ -145,7 +151,7 @@ function queryFor(data){
  }
  box.addEventListener('click',e=>{
   const row=e.target.closest('[data-entry]');
-  if(row&&e.target.closest('a'))history.replaceState({card:row.id,why:!!e.target.closest('.pilot-ref')},'');
+  if(row&&e.target.closest('a'))history.replaceState({card:row.id,expanded:ui?.advanced ? !document.querySelector('#dt-options').hidden : false,why:!!e.target.closest('.pilot-ref')},'');
  });
  const refocus=()=>{
   const row=origin(history.state?.card||'');

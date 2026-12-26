@@ -7,6 +7,7 @@
   const home = false
   const dest = new URL('/world-rankings.html',location.origin)
   dest.searchParams.set('category',category)
+  if(['high','low','az'].includes(q.get('wrSort')))dest.searchParams.set('sort',q.get('wrSort'))
   if (!home) for (const [from,to] of [['wrQuery','q'],['wrCountry','country']]) {
     if (q.get(from)) dest.searchParams.set(to,q.get(from).slice(0,90))
   }

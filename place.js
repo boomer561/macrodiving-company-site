@@ -10,7 +10,7 @@
   const filters = new URLSearchParams(location.search);
   const map = filters.get('from') === 'map';
   const returning = new URL(map ? '../../trip-map.html' : '../../destinations.html', location.href);
-  const fields = ['animal', 'species', 'env', 'dive', 'ocean', 'q',
+  const fields = ['animal', 'species', 'env', 'dive', 'ocean','sort', 'q',
                   ...(map ? ['month', 'place', 'area', 'members', 'atlas'] : ['kind', 'country'])];
   for (const key of fields) {
     const value = filters.get(key);

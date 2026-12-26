@@ -8,7 +8,7 @@
     ['directory', ['/destinations.html', 'destinations']]
   ]);
   const publicFilters = [
-    'q', 'dive', 'animal', 'species', 'env', 'ocean', 'kind', 'country', 'group',
+    'q', 'dive', 'animal', 'species', 'env', 'ocean','sort', 'kind', 'country', 'group',
     'habitat', 'month', 'area', 'place', 'members', 'atlas', 'guide'
   ];
   function context(params, origin) {

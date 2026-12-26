@@ -6,7 +6,7 @@
   const fromList = query.get('from') === 'directory';
   const params = (map) => {
     const q = new URLSearchParams();
-    for (const k of ['animal', 'env', 'dive', 'q', 'ocean', 'species', ...(map ? ['month','area','place','members','atlas'] : ['country','kind'])]) {
+    for (const k of ['animal', 'env', 'dive', 'q', 'ocean','sort', 'species', ...(map ? ['month','area','place','members','atlas'] : ['country','kind'])]) {
       const value = query.get(k);
       if (value) q.set(k, value.slice(0, 160));
     }

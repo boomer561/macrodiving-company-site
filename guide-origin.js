@@ -6,7 +6,7 @@
  const from=params.get('from'), source=params.get('guide');
  if(!['map','directory'].includes(from)||!link.dataset.pilotOrigin.split(' ').includes(source))return;
  const map=from==='map',url=new URL(map?'/trip-map.html':'/destinations.html',location.href);
- for(const key of ['q','dive','animal','species','env','ocean',...(map?['month','area','place','members','atlas']:['country','kind'])]){
+ for(const key of ['q','dive','animal','species','env','ocean','sort',...(map?['month','area','place','members','atlas']:['country','kind'])]){
    const v=params.get(key);if(v&&v.length<=120)url.searchParams.set(key,v);
  }
  url.searchParams.set('aim','score');
