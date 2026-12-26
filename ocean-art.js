@@ -44,8 +44,8 @@ function initialOrder(){
 let {region,quantity}=initialOrder()
 
 // The pair belongs to the visitor, independent of which detail page is open.
-const works = Object.freeze({"01": "Stillness", "02": "Breaking Point", "03": "Adrift", "04": "The Observer", "05": "After Dark", "06": "Filigree", "07": "Iridescence", "08": "Chromodoris", "09": "Sanctuary", "10": "Flight", "11": "The Descent", "12": "The Elder"})
-const workIds = Object.keys(works)
+const works = Object.freeze({"01": "Stillness", "03": "Adrift", "04": "The Observer", "05": "After Dark", "06": "Filigree", "07": "Iridescence", "08": "Chromodoris", "09": "Sanctuary", "10": "Flight", "11": "The Descent", "12": "The Elder"})
+const workIds = Object.keys(works).sort()
 const collection = document.querySelector('[data-collection-formats]')
 const validWork = value => typeof value==='string' && Object.hasOwn(works,value) ? value : ''
 const validFormat = value => typeof value==='string' && Object.hasOwn(artPrices,value) ? value : ''
@@ -66,8 +66,16 @@ function getPair(fromHistory=false){
  sharedSize=(!fromHistory&&validFormat(query.get('size')))||validFormat(last.size)||defaultSize
 }
 getPair()
+if(!inGuide) {
+ const url=new URL(location.href)
+ for(const key of ['first','second']){
+   if(url.searchParams.has(key)&&!validWork(url.searchParams.get(key)))url.searchParams.delete(key)
+ }
+ if(/^#(?:work|room|piece)-[0-9]{2}$/.test(url.hash)&&!validWork(url.hash.slice(-2)))url.hash=''
+ if(url.href!==location.href)try{history.replaceState(history.state,'',url.href)}catch{}
+}
 if(inGuide || (!new URL(location.href).searchParams.has('prints')&&!recentOrder()&&!new URL(location.href).searchParams.has('delivery')&&!firstWork&&!secondWork&&!new URL(location.href).searchParams.has('size'))){
-  region='FL';quantity=2;firstWork='01';secondWork='02'
+  region='FL';quantity=2;firstWork='01';secondWork='03'
 }
 function pairLink(url){
  url.searchParams.set('size',sharedSize)
@@ -136,7 +144,7 @@ function updateSharedSize(key,source){
 }
 
 const boxFormats = new Set(["8x8", "8x10", "8x12", "10x10", "10x20", "11x14", "12x12", "12x16", "12x18", "12x24", "16x16", "16x20", "16x24", "18x18", "18x24", "20x20", "20x24", "20x30"])
-const artAnchors = [[52,54],[50,48],[50,37],[58,48],[70,47],[51,43],[54,55],[82,36],[20,45],[50,52],[48,48],[67,49]]
+const artAnchors = [[52,54],null,[50,37],[58,48],[70,47],[51,43],[54,55],[82,36],[20,45],[50,52],[48,48],[67,49]]
 const mountNames={front:'Front',angle:'Angled',back:'Back'}
 function metalButtons(parent,start,action,views=mountNames){
  const choices=node('div','metal-switch')
