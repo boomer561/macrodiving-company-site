@@ -44,7 +44,7 @@ function initialOrder(){
 let {region,quantity}=initialOrder()
 
 // The pair belongs to the visitor, independent of which detail page is open.
-const works = Object.freeze({"01": "Stillness", "03": "Adrift", "04": "The Observer", "05": "After Dark", "06": "Filigree", "07": "Iridescence", "08": "Chromodoris", "09": "Sanctuary", "10": "Flight", "11": "The Descent", "12": "The Elder"})
+const works = Object.freeze({"01": "Stillness", "03": "Adrift", "04": "The Observer", "05": "After Dark", "06": "Filigree", "07": "Iridescence", "08": "Chromodoris", "09": "Sanctuary", "10": "Flight", "11": "The Descent", "12": "The Elder", "13": "Kindred", "14": "Constellation", "15": "The Grazer", "16": "Undertow", "17": "Painted Silk", "18": "Silver Current"})
 const workIds = Object.keys(works).sort()
 const collection = document.querySelector('[data-collection-formats]')
 const validWork = value => typeof value==='string' && Object.hasOwn(works,value) ? value : ''
@@ -144,7 +144,7 @@ function updateSharedSize(key,source){
 }
 
 const boxFormats = new Set(["8x8", "8x10", "8x12", "10x10", "10x20", "11x14", "12x12", "12x16", "12x18", "12x24", "16x16", "16x20", "16x24", "18x18", "18x24", "20x20", "20x24", "20x30"])
-const artAnchors = [[52,54],null,[50,37],[58,48],[70,47],[51,43],[54,55],[82,36],[20,45],[50,52],[48,48],[67,49]]
+const artAnchors = [[52,54],null,[50,37],[58,48],[70,47],[51,43],[54,55],[82,36],[20,45],[50,52],[48,48],[67,49],[53,43],[41,41],[32,58],[47,52],[35,37],[49,51]]
 const mountNames={front:'Front',angle:'Angled',back:'Back'}
 function metalButtons(parent,start,action,views=mountNames){
  const choices=node('div','metal-switch')
