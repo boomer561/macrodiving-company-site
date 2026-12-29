@@ -6,9 +6,10 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <title>Tawali Leisure &amp; Dive Resort · Macro Diving</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file:; font-src 'self' file:; script-src 'self' file:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file:; font-src 'self' file:; script-src 'self' file:; form-action 'none'; base-uri 'none'; connect-src https://members.macrodiving.com/trip/tawali">
   <script src="photos.js" defer></script>
   <script src="gallery.js" defer></script>
+  <script src="requests.js" defer></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
@@ -80,15 +81,40 @@
         </div>
         <div class="steps">
           <h3>Request an introduction</h3>
-          <p>Tell us your preferred dates, group size and diving plans. With your permission, we’ll introduce you by name to Tawali Reservations by email. You choose which trip details to share.</p>
+          <p>Tell Macro Diving the month you’d like to travel, how many people are coming and whether you want to dive. We’ll ask separately before sharing your name or plans with Tawali.</p>
           <h3>Review Tawali’s offer</h3>
           <p>Tawali confirms availability, price and what’s included. Before you book, review the resort’s deposit, balance and cancellation terms with its team. Tawali handles payments, changes and refunds.</p>
           <details>
             <summary>What do I need to dive?</summary>
             <p>You’ll need valid certification for the dives you book, a signed Tawali dive waiver and both dive and travel insurance.</p>
           </details>
-          <button type="button" disabled aria-describedby="paused">Request this trip</button>
+          <button id="request-start" class="trip-action" type="button" aria-expanded="false" aria-controls="trip-panel" disabled>Request this trip</button>
           <p class="review-note" id="paused">Trip requests are currently closed.</p>
+          <section id="trip-panel" aria-labelledby="request-heading" hidden>
+            <h3 id="request-heading" tabindex="-1">Your Tawali plans</h3>
+            <p>Macro Diving will review your request. This won’t reserve a room or a dive. <a href="../privacy.html#tawali" target="_blank" rel="noopener noreferrer">How we use your details (opens in a new tab)</a></p>
+            <form id="trip-details" autocomplete="off">
+              <fieldset id="trip-fields">
+                <label>Email for this request<input id="trip-email" type="email" inputmode="email" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+                <div class="date-count">
+                  <label>Travel month<select id="trip-month" required><option value="">Choose a month</option></select></label>
+                  <label>Guests<select id="trip-count" required><option value="">Choose</option></select></label>
+                </div>
+                <label>Plans<select id="trip-plan" required><option value="">Choose your plans</option><option value="dive">Stay and dive</option><option value="stay">Stay only</option><option value="decide">Still deciding</option></select></label>
+                <button class="trip-action" type="submit">Review request</button>
+              </fieldset>
+              <section hidden id="trip-review">
+                <h4 tabindex="-1">Check your request</h4>
+                <dl></dl>
+                <p>Your details are available to our team in a private inbox for up to 30 days. Macro Diving may earn a commission if you later book through an introduction.</p>
+                <label class="permission"><input id="trip-consent" type="checkbox"><span>I agree that Macro Diving may store these details and contact me about this Tawali trip. Ask me separately before sharing anything with Tawali.</span></label>
+                <button class="trip-action" type="button" id="trip-send" disabled>Send to Macro Diving</button>
+                <button type="button" id="trip-edit" class="trip-link">Edit</button>
+              </section>
+              <button type="button" id="trip-cancel" class="trip-link">Clear and close</button>
+            </form>
+            <p id="trip-status" tabindex="-1" role="status"></p>
+          </section>
         </div>
       </div>
     </section>
