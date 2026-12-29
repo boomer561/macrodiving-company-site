@@ -12,7 +12,7 @@ const R={
 };
 const saved=JSON.parse($('seed').textContent);
 const themes=[
- {name:'Abaco Blues',room:'living',dir:'row',ids:[10,3,17],w:20,gap:2},
+ {name:'Abaco Blues',room:'living',dir:'row',ids:[10,3,17],w:16,gap:2},
  {name:'Into the harbour',room:'hall',dir:'stack',ids:[15,4],w:16,gap:2},
  {name:'White Ribbon',room:'office',dir:'row',ids:[22],w:16,gap:2}];
 let st,active=0,filter='All',memory=[10,3,2],note='';
@@ -24,10 +24,11 @@ const dpi=(i,w=st.w)=>photos[i].w/w;
 const tier=v=>v>=180?'ex':v>=150?'good':'off';
 const tag=v=>v>=180?'Excellent':v>=150?'Good':'Unavailable';
 const badge=v=>'<span class="grade '+tier(v)+'">'+Math.floor(v*10)/10+' DPI · '+tag(v)+'</span>';
-const height=(i,w=st.w)=>Math.ceil(w*photos[i].h/photos[i].w);
+const height=(i,w=st.w)=>w*photos[i].h/photos[i].w;
 const sizeNote=(i,w=st.w)=>dims(w,height(i,w));
 const ord=(i,s=st)=>s.pos?'Print '+(i+1):s.ids.length===4?(s.dir==='grid'?['Upper left','Upper right','Lower left','Lower right'][i]:'Print '+(i+1)):s.ids.length===1?'Single':(s.dir==='row'?(s.ids.length===2?['Left','Right']:['Left','Center','Right']):(s.ids.length===2?['Top','Bottom']:['Top','Middle','Bottom']))[i];
-const ok=(s,w=s.w)=>s.ids.every(i=>Number.isFinite(dpi(i,w))&&dpi(i,w)>=150);
+const exact=(i,w=st.w)=>Number.isInteger(height(i,w))&&dpi(i,w)>=150;
+const ok=(s,w=s.w)=>s.ids.every(i=>exact(i,w));
 function layout(s){
  const ws=s.w,hs=s.ids.map(i=>height(i,ws)),gap=s.gap,n=hs.length;
  const w=s.dir==='row'?ws*n+(n-1)*gap:ws,h=s.dir==='row'?Math.max(...hs):hs.reduce((a,b)=>a+b,0)+(n-1)*gap;
@@ -101,11 +102,11 @@ function paint(){
  document.querySelector('[data-dir=grid]').hidden=n!==4;
  $('panel').textContent=inches(st.w)+' wide';
  const minAt=w=>Math.min(...st.ids.map(i=>dpi(i,w)));
- $('widths').innerHTML=widths.map(w=>'<button data-width="'+w+'" aria-pressed="'+(w===st.w)+'" '+(!ok(st,w)?'disabled':'')+'>'+inches(w)+'<span class="'+tier(minAt(w))+'">'+Math.floor(minAt(w))+' DPI</span></button>').join('');
- $('eligibility').textContent=Object.keys(photos).filter(i=>dpi(i)>=150).length+' of 19 photos fit this width. '+(ok(st,24)?'':'Wider options require at least 150 DPI for every photo.');
- const gaps=[...new Set(st.ids.map(i=>(height(i)-st.w*photos[i].h/photos[i].w)/2).filter(Boolean))];
- $('margin').textContent=gaps.length?'Full photo · White margin above and below where needed ('+gaps.map(inches).join(' or ')+').':'Full photo · No added margins.';
- drawCollection();
+ $('widths').innerHTML=widths.filter(w=>ok(st,w)).map(w=>'<button data-width="'+w+'" aria-pressed="'+(w===st.w)+'" '+(!ok(st,w)?'disabled':'')+'>'+inches(w)+'<span class="'+tier(minAt(w))+'">'+Math.floor(minAt(w))+' DPI</span></button>').join('');
+ $('eligibility').textContent=st.w===16?'All 19 photos fit at 16″. For larger sizes choose Palm Shadows or White Ribbon on its own, or pair the two.':st.w===24?'White Ribbon is the only photo available at 24″.':'Pair the panoramas or choose 16″ for all 19 photos.';
+ $('panoramas').hidden=st.w!==16;
+ $('margin').textContent='Full photograph · No added borders or cropping';
+ all('[data-count]').forEach(b=>b.hidden=+b.dataset.count>rates[st.w].length);
  $('placement').style.display=$('gaprow').style.display=n>1?'flex':'none';
  $('gap').value=st.gap;$('value').textContent=inches(st.gap);
  scene($('stage'),st,true);
@@ -117,17 +118,17 @@ function paint(){
  $('picks').innerHTML=st.ids.map((i,j)=>{
  const p=photos[i],a=ord(j),word=st.dir==='row'?['left','right']:['up','down'];
  const moves=n===1?'':'<div class="moves">'+[-1,1].map((d,b)=>'<button data-move="'+j+','+d+'" aria-label="Move '+p.title+' '+word[b]+'" '+(j+d<0||j+d>=n?'disabled':'')+'>'+arrow(d)+'</button>').join('')+'</div>';
- return '<div class="row"><button class="thumb" data-inspect="'+i+'" aria-label="Enlarge '+p.title+'"><img alt="" src="'+thumb(i)+'"></button><div><div class="place">'+a+'</div><button class="title" data-inspect="'+i+'">'+p.title+'</button><div class="rowmeta">'+sizeNote(i)+' '+badge(dpi(i))+'</div></div><div class="rowactions"><button class="link" data-change="'+j+'" aria-label="Change '+a.toLowerCase()+' print">Change</button>'+moves+'</div></div>';
+ return '<div class="row"><button class="thumb" data-inspect="'+i+'" aria-label="Enlarge '+p.title+'"><img alt="" src="'+thumb(i)+'"></button><div><div class="place">'+a+'</div><button class="title" data-inspect="'+i+'">'+p.title+'</button><div class="rowmeta">'+sizeNote(i)+' '+badge(dpi(i,exact(i)?st.w:[...widths].reverse().find(w=>exact(i,w))))+'</div></div><div class="rowactions"><button class="link" data-change="'+j+'" aria-label="Change '+a.toLowerCase()+' print">Change</button>'+moves+'</div></div>';
  }).join('');
  const min=Math.min(...st.ids.map(i=>dpi(i))),excellent=min>=180;
  $('advice').className='advice'+(excellent?'':' amber');
  $('advice').innerHTML='<b>'+tag(min)+' · '+(excellent?'Try 1½–2½ ft away':'Try 2–3 ft away')+'</b><p>'+(excellent?'Use the room preview to plan spacing. Measure your wall before hanging.':'Fine lines can look softer at arm’s length. For a sharper close view, try a narrower print.')+'</p>';
 }
 function use(s){st={...s,ids:[...s.ids]};note='';memory=[...st.ids,...[10,3,2,4,15,22].filter(i=>!st.ids.includes(i))].slice(0,3);paint()}
-function changeCount(n){
+function changeCount(n){if(n>rates[st.w].length)return;
  memory.splice(0,st.ids.length,...st.ids);
  const ids=st.ids.slice(0,n);
- for(const id of [...memory,10,3,2,4,15,22,6,8])if(ids.length<n&&!ids.includes(id)&&dpi(id)>=150)ids.push(id);
+ for(const id of [...memory,10,3,2,4,15,22,18,6,8])if(ids.length<n&&!ids.includes(id)&&exact(id))ids.push(id);
  st.ids=ids;if(n===4){st.dir='grid';st.rise=0}paint()
 }
 $('stage').addEventListener('keydown',e=>{
@@ -139,17 +140,16 @@ $('stage').addEventListener('keydown',e=>{
  if(!pt.ok){$('notice').textContent='Leave room between prints.';return}
  pos[j]=[pt.l,pt.t];st.pos=pos;note='';paint();all('#stage .art')[j].focus({preventScroll:true});
 });
-const rates={"16":[139,249,349,459],"18":[179,329,469,609],"20":[199,369,529,689],"22":[229,419,609,789],"24":[269,499,729,959]}
-,widths=Object.keys(rates).map(Number);
+const rates={"16": [139, 249, 349, 459], "18": [179, 329], "20": [199, 369], "22": [229, 419], "24": [269]},widths=Object.keys(rates).map(Number);
 function extras(){
  const prices=rates[st.w],n=st.ids.length,price=prices[n-1],discount=n*prices[0]-price;
  $('costs').innerHTML=prices.map((v,i)=>'<button data-price="'+(i+1)+'" aria-pressed="'+(n===i+1)+'">'+['Single','Pair','Trio ★','Four'][i]+'<strong>$'+v+'</strong><small>'+(i?'Save $'+(prices[0]*(i+1)-v):inches(st.w)+' wide')+'</small></button>').join('');
  $('quote').textContent='$'+price+' for '+n+(n===1?' print':' prints')+(discount?' · Save $'+discount:'');
- $('hint').textContent=n===4?'Drag any print to reposition it.':'Drag prints to arrange. Tap or drag a photo below to add it.';
+ $('hint').textContent=n>=rates[st.w].length?'Drag any print to reposition it.':'Drag prints to arrange. Tap or drag a photo below to add it.';
  $('hint').textContent+=' Arrow keys move a focused print.';
  
- $('shelf').hidden=n===4;
- $('shelf').innerHTML=[10,3,2,4,15,22,6,8,14,19,17,18].filter(i=>!st.ids.includes(i)&&dpi(i)>=150).slice(0,6).map(i=>'<button data-add="'+i+'" aria-label="Add '+photos[i].title+'"><img draggable="false" alt="" src="'+thumb(i)+'"><b>+</b></button>').join('');
+ $('shelf').hidden=n>=rates[st.w].length;
+ $('shelf').innerHTML=[10,3,2,4,15,22,6,8,14,19,17,18].filter(i=>!st.ids.includes(i)&&exact(i)).slice(0,6).map(i=>'<button data-add="'+i+'" aria-label="Add '+photos[i].title+'"><img draggable="false" alt="" src="'+thumb(i)+'"><b>+</b></button>').join('');
  if(n===4&&st.dir==='grid')$('ref').textContent='2 × 2 · '+inches(st.gap)+' gaps · '+R[st.room].ref;
  if(st.pos){
  const k=R[st.room].k,span=a=>Math.max(...st.pos.map((p,i)=>p[a]/k+(a?height(st.ids[i]):st.w)))-Math.min(...st.pos.map(p=>p[a]/k));
@@ -188,7 +188,7 @@ document.addEventListener('pointermove',e=>{
  d.b.classList.add('moving');d.b.classList.toggle('bad',!ok);d.b.style.left=l/15.36+'%';d.b.style.top=t/10.24+'%';d.next=ok?[l,t]:null;
 });
 function addFrame(i,d,e){
- if(st.ids.length>=4||st.ids.includes(i)||dpi(i)<150)return;
+ if(st.ids.length>=4||st.ids.includes(i)||!exact(i))return;
  const ids=[...st.ids,i];
  if(d&&(e.clientX<d.stage.left||e.clientX>d.stage.right||e.clientY<d.stage.top||e.clientY>d.stage.bottom))return;
  if(d&&fits({...st,ids,dir:ids.length===4?'grid':st.dir})){
@@ -221,9 +221,9 @@ function fillPicker(){
  const ids=Object.keys(photos).map(Number).filter(i=>{const p=photos[i];return groups[filter].includes(i)});
  ids.sort((a,b)=>Number(photos[b].top)-Number(photos[a].top)||a-b);
  $('gallery').innerHTML=ids.map(i=>{
-  const p=photos[i],current=i===sel,idx=st.ids.indexOf(i),tooLow=dpi(i)<150;
-  const action=current?'Selected':idx>=0?'Swap':tooLow?'Use set at '+inches([...widths].reverse().find(w=>dpi(i,w)>=150)):'Choose';
-  return '<article><button class="tile" data-inspect="'+i+'" aria-label="Enlarge '+p.title+'"><img decoding="async" alt="'+p.title+'" src="'+thumb(i)+'">'+(idx>=0?'<span>'+ord(idx)+'</span>':p.top?'<span>Featured</span>':'')+'</button><div class="split"><b class="title">'+p.title+'</b>'+badge(dpi(i))+'</div><div class="small">'+sizeNote(i)+(tooLow?' · Try '+sizeNote(i,[...widths].reverse().find(w=>dpi(i,w)>=150)):p.w===p.h*2?' · Panorama':' · Wide')+'</div><div class="actions"><button class="link" data-inspect="'+i+'">Enlarge</button><button class="outline" data-choose="'+i+'" '+(current?'disabled':'')+' aria-label="'+action+' '+p.title+'">'+action+'</button></div></article>'
+  const p=photos[i],current=i===sel,idx=st.ids.indexOf(i),tooLow=!exact(i);
+  const action=current?'Selected':idx>=0?'Swap':tooLow?'Use set at '+inches([...widths].reverse().find(w=>exact(i,w))):'Choose';
+  return '<article><button class="tile" data-inspect="'+i+'" aria-label="Enlarge '+p.title+'"><img decoding="async" alt="'+p.title+'" src="'+thumb(i)+'">'+(idx>=0?'<span>'+ord(idx)+'</span>':p.top?'<span>Featured</span>':'')+'</button><div class="split"><b class="title">'+p.title+'</b>'+badge(dpi(i,exact(i)?st.w:[...widths].reverse().find(w=>exact(i,w))))+'</div><div class="small">'+(tooLow?'Available at '+sizeNote(i,[...widths].reverse().find(w=>exact(i,w))):sizeNote(i)+(p.w===p.h*2?' · Panorama':' · Wide'))+'</div><div class="actions"><button class="link" data-inspect="'+i+'">Enlarge</button><button class="outline" data-choose="'+i+'" '+(current?'disabled':'')+' aria-label="'+action+' '+p.title+'">'+action+'</button></div></article>'
  }).join('');
 }
 function replacePhoto(i){
@@ -231,7 +231,7 @@ function replacePhoto(i){
  if(j===active)return; if(st.pos&&height(i)!==height(st.ids[active])){st.pos=null;note="Realigned to fit different panel heights."}
  if(j>=0)st.ids[j]=st.ids[active];
  st.ids[active]=i;
- if(!ok(st)){st.pos=null;st.w=[...widths].reverse().find(w=>ok(st,w));note='Switched to '+inches(st.w)+' to keep at least 150 DPI.'}
+ if(!ok(st)){st.pos=null;st.w=[...widths].reverse().find(w=>ok(st,w));note='Switched to '+inches(st.w)+' to fit the full photo at 150 DPI or higher.'}
  $('picker').close();paint();
  if(matchMedia('(max-width:980px)').matches)document.querySelector('.rooms').scrollIntoView({block:'start'});
 }
@@ -239,7 +239,8 @@ function showBig(i){
  if(i){
  $('viewtitle').textContent=photos[i].title;
  $('view').innerHTML='<img class="largephoto" src="'+url(i)+'" alt="'+photos[i].title+'">';
- $('viewnote').textContent=sizeNote(i)+'  ·  '+photos[i].w+' × '+photos[i].h+' source pixels  ·  '+Math.floor(dpi(i)*10)/10+' DPI  ·  '+tag(dpi(i));
+ const displayW=exact(i)?st.w:[...widths].reverse().find(w=>exact(i,w));
+ $('viewnote').textContent=sizeNote(i,displayW)+'  ·  '+photos[i].w+' × '+photos[i].h+' source pixels  ·  '+Math.floor(dpi(i,displayW)*10)/10+' DPI  ·  '+tag(dpi(i,displayW));
  }else{
  $('viewtitle').textContent=names[st.room]+' · '+$('span').textContent;
  $('view').innerHTML='<div class="stage" id="bigstage"></div>';scene($('bigstage'),st);
@@ -251,18 +252,22 @@ function saveLayout(){
  try{localStorage.setItem('md-abaco-v1',JSON.stringify(st.room==='mine'?{...st,room:'living',pos:null,rise:0}:st));$('notice').textContent=st.room==='mine'?'Saved your set and spacing. Your private room photo and custom positions are omitted.':'Saved in this browser. Return on this device to see your layout.'}
  catch{$('notice').textContent='This browser has disabled local storage. Take a screenshot to keep this layout.'}
 }
+let restoredSizeChanged=false;
 function restore(){
  try{
  const a=JSON.parse(localStorage.getItem('md-abaco-v1'));
  if(!a||a.room==='mine'||!Object.keys(R).includes(a.room)||!['grid','stack','row'].includes(a.dir)||!Array.isArray(a.ids)||a.ids.length<1||a.ids.length>4||new Set(a.ids).size!==a.ids.length||!a.ids.every(i=>Number.isInteger(i)&&Object.prototype.hasOwnProperty.call(photos,i))||a.dir==='grid'&&a.ids.length!==4||!Number.isFinite(a.gap)||a.gap<1||a.gap>4)return;
  const pos=Array.isArray(a.pos)&&a.pos.length===a.ids.length&&a.pos.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(x=>Number.isFinite(x)&&x>=0&&x<=1536))?a.pos:null;
- return {ids:a.ids,room:a.room,dir:a.dir,gap:a.gap,w:widths.includes(a.w)&&ok(a,a.w)?a.w:16,rise:Number.isFinite(a.rise)?a.rise:0,pos}
+ const fitsWidth=widths.includes(a.w)&&ok(a,a.w);
+ if(!fitsWidth)restoredSizeChanged=true;
+ return {ids:a.ids,room:a.room,dir:a.dir,gap:a.gap,w:fitsWidth?a.w:16,rise:fitsWidth&&Number.isFinite(a.rise)?a.rise:0,pos:fitsWidth?pos:null}
  }catch{}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;note='';
  if(d.skip)return;
+ if(b.id==='panoramas'){use({room:st.room,ids:[22,18],w:20,dir:'row',gap:2,rise:0,pos:null});return;}
  if(d.cat){category=d.cat;drawCollection();return}
  if(d.put){put(+d.put);return}
  if(d.drop){removePanel(+d.drop);return}
@@ -280,7 +285,7 @@ document.addEventListener('click',e=>{
   if(again&&!again.disabled)again.focus({preventScroll:true});
  }
  else if(d.room){st.room=d.room;st.rise=0;paint()}
- else if(d.width){st.w=+d.width;paint()}
+ else if(d.width){if(ok(st,+d.width)&&widths.includes(+d.width)){st.w=+d.width;paint()}}
  else if(d.count)changeCount(+d.count);
  else if(d.dir){st.dir=d.dir;st.rise=0;paint()}
  else if(d.theme!==undefined){const preset=themes[+d.theme];use({...preset,w:ok(preset,st.w)?st.w:preset.w});$('stage').scrollIntoView({block:'nearest',behavior:'instant'})}
@@ -308,13 +313,13 @@ function drawCollection(){
  $('guide').innerHTML='Select a photo to enlarge it. Replace <select id="slot" aria-label="Choose which print to replace">'+st.ids.map((i,j)=>'<option value="'+j+'" '+(j===choice?'selected':'')+'>'+photos[i].title+'</option>').join('')+'</select> or add another print to your set.';
  $('slot').onchange=e=>choice=Number(e.target.value);
  $('collectionGrid').innerHTML=ids.map(i=>{
-  const f=photos[i], inSet=st.ids.indexOf(i), low=dpi(i)<150, useW=[...widths].reverse().find(w=>dpi(i,w)>=150);
-  return '<article><button class="tile" data-inspect="'+i+'" aria-label="Enlarge '+f.title+'"><img loading="lazy" alt="'+f.title+'" src="'+thumb(i)+'">'+(inSet>=0?'<span>On wall · '+(inSet+1)+'</span>':'')+'</button><div class="split"><b class="title">'+f.title+'</b>'+badge(dpi(i))+'</div><div class="small">'+(low?'Available up to '+inches(useW)+' wide':sizeNote(i)+' · '+f.series)+'</div><div class="actions">'+(inSet>=0?'<button class="link" data-drop="'+i+'" '+(st.ids.length===1?'disabled':'')+'>Remove</button><button class="outline" data-change="'+inSet+'">Change</button>':low?'<button class="outline" data-put="'+i+'">Replace at '+inches(useW)+'</button>':'<button class="link" data-put="'+i+'">Replace</button>'+(st.ids.length<4?'<button class="outline" data-add="'+i+'">+ Add</button>':''))+'</div></article>'
+  const f=photos[i], inSet=st.ids.indexOf(i), low=!exact(i), useW=[...widths].reverse().find(w=>exact(i,w));
+  return '<article><button class="tile" data-inspect="'+i+'" aria-label="Enlarge '+f.title+'"><img loading="lazy" alt="'+f.title+'" src="'+thumb(i)+'">'+(inSet>=0?'<span>On wall · '+(inSet+1)+'</span>':'')+'</button><div class="split"><b class="title">'+f.title+'</b>'+badge(dpi(i,exact(i)?st.w:[...widths].reverse().find(w=>exact(i,w))))+'</div><div class="small">'+(low?'Available up to '+inches(useW)+' wide':sizeNote(i)+' · '+f.series)+'</div><div class="actions">'+(inSet>=0?'<button class="link" data-drop="'+i+'" '+(st.ids.length===1?'disabled':'')+'>Remove</button><button class="outline" data-change="'+inSet+'">Change</button>':low?'<button class="outline" data-put="'+i+'">Replace at '+inches(useW)+'</button>':'<button class="link" data-put="'+i+'">Replace</button>'+(st.ids.length<4?'<button class="outline" data-add="'+i+'">+ Add</button>':''))+'</div></article>'
  }).join('');
 }
 function put(i){
  active=choice;
- if(dpi(i)<150){st.w=[...widths].reverse().find(w=>dpi(i,w)>=150);st.pos=null;note='All panels now '+inches(st.w)+' wide to keep at least 150 DPI.'}
+ if(!exact(i)){st.w=[...widths].reverse().find(w=>exact(i,w));st.pos=null;note='All panels now '+inches(st.w)+' wide to fit the full photo at 150 DPI or higher.'}
  replacePhoto(i);wall()
 }
 function removePanel(i){if(st.ids.length>1){st.ids=st.ids.filter(j=>j!==i);st.pos=null;paint()}}
@@ -364,3 +369,4 @@ $('discard').onclick=()=>{
 };
 
 initPresets();use(restore()||themes[0]);
+if(restoredSizeChanged)$('notice').textContent='Your saved photographs are shown at 16″ to fit the full images. Review the spacing and price before saving.'+(note?' '+note:'');
