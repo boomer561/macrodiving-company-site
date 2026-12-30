@@ -33,7 +33,8 @@ const input=document.querySelector('#find');
 const reader=document.querySelector('[data-reader]');
 const state=new URLSearchParams(location.search);
 const term=(state.get('q')||'').slice(0,120);
-let topic=['gear','photography','editing','marine'].includes(state.get('topic'))?state.get('topic'):'';
+const routeTopic=state.get('topic')||state.get('category');
+let topic=['gear','photography','editing','marine'].includes(routeTopic)?routeTopic:'';
 const level=['Beginner','Intermediate','Advanced','Reference'].includes(state.get('level'))?state.get('level'):'';
 function showAnchor(){
   if(!location.hash)return;
@@ -80,13 +81,16 @@ if(input) {
   const topics=Array.from(document.querySelectorAll('[data-topic]'));
   const count=document.getElementById('count');
   input.value=term;levelSelect.value=level;
+  const quickLesson=document.getElementById('quickLesson');
+  quickLesson.addEventListener('change',()=>{topic=quickLesson.value;refresh()});
   function refresh(){
+    quickLesson.value=topic;
     const gearMode=topic==='gear';
     const heading=document.querySelector('.libraryhead h1');
     if(heading) {
       heading.textContent=gearMode?'Camera & dive gear':'Learn macro diving';
       const intro=heading.nextElementSibling;
-      intro.textContent=gearMode?'Find the gear for a photograph, compare a setup or check the fit of your dive kit.':'Find a guide for the photograph you want to make, the equipment you use or the animal in front of you.';
+      intro.textContent=gearMode?'Compare setups or check the fit of your dive kit.':'Pick a subject or tell us what went wrong with a shot.';
       document.getElementById('practicegear').hidden=!gearMode;
       for(const a of document.querySelectorAll('header nav a')) {
         if(a.getAttribute('href')===(gearMode?'learn.html?topic=gear':'learn.html'))a.setAttribute('aria-current','page');

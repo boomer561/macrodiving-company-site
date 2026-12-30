@@ -18,7 +18,7 @@
  expl.append(summary,methodText,limit);
  for(const [key,name] of Object.entries(categories)){
    const btn=make('button','',name);btn.type='button';buttons.set(key,btn);group.append(btn);
-   btn.addEventListener('click',()=>{axis=key;render(true)});
+   btn.addEventListener('click',()=>{axis=key;select.value=key;render(true)});
  }
  const note=make('div','wr-note');
  const filters=make('div','wr-filters'),country=make('select'),search=make('input'),reset=make('button','','Reset');
@@ -39,6 +39,13 @@
  sort.onchange=()=>render(true);
  const count=make('p','wr-count'),rows=make('div','wr-rows'),footer=make('div','wr-go');
  count.setAttribute('role','status');count.setAttribute('aria-live','polite');
+ const quick=make('div','rank-short'),
+  select=make('select'),labelAxis=label('Dive style',select);
+ for(const [k,v]of Object.entries(categories)){const op=make('option','',v);op.value=k;select.append(op)}
+ select.id='pick-axis';select.value=axis;
+ select.onchange=()=>{axis=select.value;render(true)};
+ const jump=link('#ranking-rows','Show results ↓','see-scores');rows.id='ranking-rows';
+ quick.append(labelAxis,jump);root.append(quick);
  root.append(group);if(!home)root.append(filters,advanced,note,expl);root.append(count,rows,footer);
  function addRow(r){
    const a=r[axis],scored=a.score!=null;

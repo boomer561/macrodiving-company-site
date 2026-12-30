@@ -97,7 +97,7 @@ function restorePanel(which,id,why=false){
 
 function sync(){
  bindScores();
- $('tm-storage').textContent=stored?'My trip saves destination names in this browser only. Comparisons last until you reload. Your guide notebooks stay separate.':'Browser storage is unavailable. Changes to this trip last only on this page. Previously stored trips may still be on the device.';
+ $('tm-storage').textContent=stored?'My trip saves destinations in this browser only. Use App transfer to move a list of places. Notes and comparisons stay separate.':'Browser storage is unavailable. Changes to this trip last only on this page. Previously stored trips may still be on the device.';
  $('savedTotal').textContent=stops.length;
  $('compTotal').textContent=compare.length;
  $('tm-float').hidden=active!=='explore'||!(compare.length||stops.length);
@@ -377,7 +377,7 @@ const tripCanvas = (() => {
   const grid=$('meridian');
   grid.setAttribute('width',step);grid.setAttribute('height',step);
   grid.firstElementChild.setAttribute('d','M0 '+step+'V0H'+step);
-  const current=new Set(matches.map(d=>d.id));
+  const inView=new Set(),current=new Set(matches.map(d=>d.id));
   const kept=document.activeElement?.closest('#tm-markers button')?.dataset.place;
   let next,count=0;
   const controls=document.createDocumentFragment();
@@ -385,7 +385,7 @@ const tripCanvas = (() => {
    if(x<15||y<15||x>w-15||y>h-15)continue;
    const part=data.filter(d=>current.has(d.id));
    if(!part.length)continue;
-   count+=part.length;
+   count+=part.length;part.forEach(x=>{if(x.country)inView.add(x.country)});
    const label=part.length<=3?part.map(title).join(' · '):nameArea(part);
    const total=part.length+(part.length===1?' place':' places');
    const shared=distinct(data)>1&&new Set(data.map(pointKey)).size===1;
@@ -403,6 +403,9 @@ const tripCanvas = (() => {
    controls.append(b);
   }
   pins.replaceChildren(controls);
+  const countries=Array.from(inView).sort();
+  $('compass').textContent=!count?(matches.length?'No markers in view. Use Fit places.':'No matches · clear a filter to explore.'):(countries.length>3?countries.length+' countries and areas in view':countries.join(' · ')||'Regional overview')+'  /  '+count+(count===1?' place':' places');
+
   if(kept)(next||canvas).focus({preventScroll:true});
   const scale=Math.round(zoom*10)/10;
   meter.textContent=scale+'×';
@@ -602,6 +605,7 @@ function update(){
  drawMap();showResults();
 }
 function renderPanel(){
+ const moving=$('handoff-stops');if(moving)moving.hidden=active!=='trip';
  const trip=active==='trip',ids=trip?stops:compare;
  $('tm-panel-title').textContent=trip?'My trip':'Compare destinations';
  $('tm-panel-intro').textContent=trip?'Arrange your saved stops in the order you want to visit them. Use each guide to plan the details.':'Choose up to three places on the map. Check the guide for local conditions and regional species records.';
@@ -757,5 +761,186 @@ window.addEventListener('pageshow',()=>{
  }
  returnToList();
 });
+function tripStopPort(optionsInput) {
+  "use strict";
+  const {catalog,read,write,current=()=>null,changed=()=>{}}=optionsInput;
+  // Compact, public *place* IDs only. A saved specialist guide stays unchanged in the store.
+  const guides=new Map(),places=new Map();
+  for(const [id,place,name] of catalog) {
+    if (!/^[a-z0-9][a-z0-9-]{0,90}$/.test(id)||!/^[a-z0-9][a-z0-9-]{0,90}$/.test(place)||guides.has(id)||!name)
+      throw new Error("Invalid public catalog.");
+    guides.set(id,place);
+    if(!places.has(place)||id===place) places.set(place,{id,place,name});
+  }
+  // Some comparison places are represented only by their specialist article.
+  // Exports and imports use place ids. Keep existing article ids readable too.
+  for (const place of places.keys()) if (!guides.has(place)) guides.set(place,place);
+  if (!places.size) throw new Error("Public catalog unavailable.");
+  let revision=0, staged=null, uncertain=false;
+  const nope=status=>({status});
+  const rows=ids=>ids.map(id=>places.get(guides.get(id)));
+  const valid=ids=>Array.isArray(ids)&&ids.length<=guides.size&&ids.every(id=>guides.has(id));
+  function snapshot() {
+    if (uncertain) return nope("uncertain");
+    try {
+      const raw=read();
+      if(raw!==null&&(typeof raw!=="string"||raw.length>20000)) return nope("blocked");
+      const ids=raw===null?[]:JSON.parse(raw);
+      if(!valid(ids)) return nope("blocked");
+      const inView=current();
+      if(inView!==null&&(!valid(inView)||JSON.stringify(ids)!==JSON.stringify(inView))) return nope("stale");
+      return {status:"ok",raw,ids};
+    } catch {return nope("blocked");}
+  }
+  function cancel() {staged=null;revision++;}
+  function list(){
+    const old=snapshot();return old.status==="ok"?{status:"ok",saved:rows(old.ids)}:old;
+  }
+  function exportCode() {
+    cancel();
+    const s=list();if(s.status!=="ok")return s;
+    const unique=[...new Set(s.saved.map(row=>row.place))];
+    return unique.length?{status:"export",text:"MD1 "+unique.join(","),count:unique.length,stops:unique.map(key=>places.get(key))}:nope("empty");
+  }
+  function review(text) {
+    cancel();
+    if(typeof text!=="string"||text.length>16000||!/^(?:MD1 )[a-z0-9-]+(?:,[a-z0-9-]+)*$/.test(text)||/[\r\n]/.test(text))
+      return nope("invalid");
+    const spec=text.slice(4).split(",");
+    if(spec.length>guides.size||spec.some(key=>!places.has(key)))return nope("invalid");
+    const old=snapshot();if(old.status!=="ok")return old;
+    const existing=rows(old.ids),present=new Set(existing.map(item=>item.place));
+    const additions=[],seen=new Set(),skipped=[];
+    for(const key of spec) {
+      if(seen.has(key)||present.has(key)) skipped.push(places.get(key));
+      else additions.push(places.get(key));
+      seen.add(key);
+    }
+    if(old.ids.length+additions.length>guides.size)return nope("blocked");
+    const next=[...old.ids,...additions.map(x=>x.id)];
+    if(additions.length) staged={revision,before:old.raw,next};
+    return {status:additions.length?"review":"same",existing,additions,skipped,revision};
+  }
+  function confirm(id) {
+    if(!staged || staged.revision!==id) return nope("invalidated");
+    const {before,next}=staged;cancel();
+    const check=snapshot();
+    if(check.status!=="ok")return check;
+    if(check.raw!==before)return nope("stale");
+    const raw=JSON.stringify(next);
+    try { write(raw); }
+    catch {
+      try {if(read()===before)return nope("failed");}catch{}
+      uncertain=true;return nope("uncertain");
+    }
+    try {
+      if(read()!==raw){uncertain=true;return nope("uncertain");}
+      changed(next.slice());
+    } catch {uncertain=true;return nope("uncertain");}
+    const last=snapshot();
+    if(last.status!=="ok"||last.raw!==raw){uncertain=true;return nope("uncertain");}
+    return {status:"saved",saved:rows(next)};
+  }
+  const options=[...places.values()].sort((a,b)=>a.name.localeCompare(b.name,"en"));
+  return {options,list,exportCode,review,confirm,cancel};
+}
+
+function mountTripPort(doc,box,api,where) {
+  "use strict";
+  const msg={
+    blocked:"Can’t read every saved stop. Nothing was written. Reopen your existing list before trying again.",
+    stale:"Your list changed. Reload it and review the stops again. Nothing was added.",
+    invalid:"Enter a complete MD1 list containing only known destination IDs. No links, names or notes.",
+    invalidated:"This review is no longer current. Review the list again to continue.",
+    same:"All these places are already in your list. Nothing changed.",
+    empty:"Save at least one stop here first.",
+    failed:"Storage refused the change. Your saved list is unchanged.",
+    uncertain:"Couldn’t confirm the saved list. Reopen it before taking any further action.",
+    saved:"Stops saved on this device. Existing stops kept their order."
+  };
+  const node=(tag,text,cls)=>{
+    const a=doc.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;return a;
+  };
+  const btn=(label,act,cls="")=>{
+    const a=node("button",label,cls);a.type="button";
+    a.addEventListener("click",()=>{if(a.isConnected&&box.contains(a)) act();});
+    return a;
+  };
+  box.classList.add("md-transfer");
+  const area=node("div");
+  const sub=node("p","Only public place IDs move. No dates, notes, accounts or automatic sync. Anyone using this browser or app on this device can see the local stops.");
+  const status=node("p","","transfer-status");status.setAttribute("role","status");status.tabIndex=-1;
+  const notice=node("h3",where);
+  const names=(label,list)=>{
+    const group=node("div",null,"transfer-list");
+    group.append(node("strong",label+" ("+list.length+")"));
+    const ul=node("ol");
+    for(const it of list) ul.append(node("li",it.name));
+    if(list.length)group.append(ul);
+    return group;
+  };
+  function announce(text) {status.textContent=text||"";status.focus?.({preventScroll:true});}
+  function reset() {api.cancel();area.replaceChildren();status.textContent="";}
+  function hide() {
+    reset();box.replaceChildren(btn("My stops · review or transfer",()=>home(),"transfer-trigger"));
+  }
+  function home(result=null) {
+    reset();
+    box.replaceChildren(notice,sub,status,area);
+    const state=result?.status==="saved"?result:api.list();
+    if(state.status==="ok" || state.status==="saved") {
+      area.append(names("On this device",state.saved));
+      const add=node("select"); add.setAttribute("aria-label","Destination to add");
+      for(const p of api.options){const o=node("option",p.name);o.value=p.place;add.append(o);}
+      area.append(add,btn("Review a stop",()=>review("MD1 "+add.value)),
+        btn("Show my code",()=>showExport()),btn("Enter a code",()=>start()),btn("Close",hide));
+    } else area.append(btn("Close",hide));
+    announce(msg[result?.status]||msg[state.status]||"");
+  }
+  function showExport() {
+    reset();const r=api.exportCode();
+    if(r.status!=="export")return home(r);
+    const output=node("textarea");output.readOnly=true;output.setAttribute("readonly","");
+    output.setAttribute("aria-label","Destination code");output.value=r.text;output.rows=3;
+    area.append(node("p","Look for “Enter a code” on the other Trip Map. If it’s missing, use the place names below. Anyone who sees the code can read your stops. Nothing has been sent."),output,names("Places in this code",r.stops),btn("Done",()=>home()));
+    announce(r.count+" distinct places");
+  }
+  function start() {
+    reset();
+    const input=node("textarea");input.rows=4;input.maxLength=16000;input.autocomplete="off";input.spellcheck=false;
+    input.setAttribute("autocorrect","off");input.setAttribute("autocapitalize","none");
+    input.placeholder="MD1 lembeh,anilao";input.setAttribute("aria-label","Enter destination code");
+    area.append(node("p","Enter the full code. You’ll see exactly what would be added."),input,btn("Review stops",()=>review(input.value)),btn("Cancel",()=>home()));
+    input.focus?.();
+  }
+  function review(text) {
+    reset();const change=api.review(text);
+    if(change.status!=="review") return home(change);
+    const n=change.additions.length;
+    area.append(names("Keep",change.existing),names("Add at the end",change.additions));
+    if(change.skipped.length)area.append(names("Skip duplicates",change.skipped));
+    area.append(btn("Add "+n+(n===1?" stop":" stops"),()=>home(api.confirm(change.revision)),"transfer-accept"),btn("Cancel",()=>home()));
+    announce("Review changes. Nothing saved yet.");
+  }
+  hide();
+  return {hide};
+}
+const hand=make('section');hand.id='handoff-stops';hand.hidden=active!=='trip';
+$('tm-panel-intro').after(hand);
+const adapter=tripStopPort({
+ catalog:rows.map(row=>[row.id,dd.place(row.id),dd.record(row.id).placeLabel||row.label]),
+ read:()=>localStorage.getItem(STORE),
+ write:value=>localStorage.setItem(STORE,value),
+ current:()=>{if(!stored)throw new Error("No storage");return stops;},
+ changed:ids=>{stops=ids;stored=true;confirmClear(false);sync();if(active==='trip')renderPanel()}
+});
+mountTripPort(document,hand,adapter,"Move stops between the app and the web");
+$('swap-stops').onclick=()=>{
+ $('savedTotal').closest('button').click();
+ hand.hidden=false;
+ hand.querySelector('.transfer-trigger')?.click();
+ hand.scrollIntoView({block:'center'});
+ hand.querySelector('select')?.focus({preventScroll:true});
+};
 new ResizeObserver(()=>{if(active==='explore')drawMap()}).observe($('tm-canvas'));
 })();

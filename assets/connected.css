@@ -1,0 +1,64 @@
+
+#mdnav a.mdprofile{gap:6px}
+#compass{font:650 14px/1.45 MDbody,sans-serif;background:#0d464b;color:#def7ef;padding:8px 13px;border-radius:8px;margin:2px 0 10px}
+.atlas-nav,.rank-short,.lessonSheet,.goBook{display:none}
+.atlas-nav{display:flex;align-items:center;gap:10px;font-weight:750;font-family:MDbody,sans-serif;justify-content:flex-start;margin:8px 0 12px}
+.atlas-nav a,.atlas-nav button,.see-scores,.goBook,.md-transfer button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;background:#dcefe9;color:#064e4a;border:0;border-radius:12px;font:750 14px/1.2 MDbody,sans-serif;text-decoration:none;padding:9px 14px;cursor:pointer}
+.atlas-nav button,.md-transfer button.transfer-accept{background:#095e58;color:white}
+.md-transfer{margin:16px 0;max-width:650px;font-family:MDbody,sans-serif}
+.md-transfer:has(h3){background:#e8f3ef;padding:22px;border:1px solid #c5dbd6;border-radius:16px}
+.md-transfer select,.md-transfer textarea{display:block;width:100%;margin:12px 0;padding:10px;min-height:44px;background:white;color:#103e42;border:1px solid #538980;border-radius:9px;font-size:16px}.md-transfer button{background:#fff;color:#04564e;border:1px solid #147971;margin:3px 8px 3px 0}.md-transfer h3{font:650 23px/1.25 MDtitle,sans-serif;margin:0 0 8px}.md-transfer p{margin:6px 0 12px}.md-transfer .transfer-status{font-weight:750;color:#01584b}.md-transfer .transfer-list{margin:9px 0}
+.tm-soon{display:none!important}#tm-list,#tm-atlas,#ranking-rows,#list{scroll-margin-top:16px}
+.libraryhead .gearlink a,.libraryhead .gearlink a:visited{color:#d2f5e9}.libraryhead .goBook{display:none}
+body[data-view=shop] .trial p{color:#284242;line-height:1.45}
+@media(max-width:760px){
+body[data-view] .mdquick{column-gap:15px;row-gap:0;padding:0 8px;display:flex;justify-content:center}
+body[data-view] .mdquick a{font-size:12px;min-height:36px}
+body[data-view="atlas"] .mdquick,body[data-view="compare"] .mdquick,body[data-view="wall"] .mdquick{display:none}
+body[data-view=atlas] .tm-top{padding:11px 0}.tm-title h1{font-size:25px}.tm-tabs{margin-top:4px}.tm-tabs button{padding-block:8px;min-height:42px}
+.atlas-nav{justify-content:space-between;gap:6px;margin:3px 0 12px}.atlas-nav a,.atlas-nav button{padding:9px 12px;flex:auto}
+.tm-controls select,.wr-filters select,.wr-filters input,.tm-controls label{min-width:0;max-width:100%}
+body[data-view=atlas] .tm-controls{gap:6px 12px}body[data-view=atlas] .tm-controls #refine{min-height:42px;margin-top:0}
+#tm-float{flex-wrap:wrap;gap:4px}#tm-float button{padding:6px 9px}.tm-maphead{gap:5px;margin-bottom:4px}
+#compass{font-size:13px;margin-bottom:5px;padding:6px 10px}
+.md-transfer:has(h3){padding:14px}.md-transfer button{margin-right:4px}
+body[data-view=compare] .wr-choices{display:none}.rank-short{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin:12px 0 8px}
+.rank-short label{font-size:13px;font-weight:760}.rank-short select{width:100%;display:block;min-width:0;max-width:100%;min-height:44px;padding:6px;font:650 14px MDbody,sans-serif;margin-top:4px;border-radius:10px;background:white;color:#123d41;border:1px solid #91ada8}.see-scores{height:44px;padding:6px 11px}
+body[data-view=compare] .wr-main{padding-top:12px}body[data-view=compare] .wr-main h1{font-size:28px}
+body[data-view=compare] .wr-main>p{font-size:14px;line-height:1.45;margin:7px 0}
+body[data-view=compare] .wr-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.wr-filters .dt-search{grid-column:1/-1}.wr-filters .dt-clear{grid-column:1/-1}.wr-count,.wr-note{margin:8px 0}
+body[data-view=learn] .libraryhead{padding:14px 0 12px;background:#082f37}
+body[data-view=learn] .libraryhead .breadcrumb{display:none}.libraryhead .goBook{display:inline-flex;background:#ffc190;color:#092e35;min-height:36px;font-size:13px;padding:6px 13px;margin:0 8px 0 0}
+body[data-view=learn] .libraryhead .gearlink.oc-subject{font-size:0;margin:0;display:inline-flex;gap:8px}
+.libraryhead .gearlink.oc-subject a{display:inline-flex;font-size:13px;align-items:center;min-height:36px}
+body[data-view=learn] .libraryhead h1{font-size:29px;margin:0 0 6px}body[data-view=learn] .libraryhead p{margin:4px 0 10px;font-size:15px}
+body[data-view=learn] .libraryhead .query{margin:10px 0 4px;min-height:48px;padding:4px 12px}body[data-view=learn] .libraryhead .examples{font-size:13px;margin:2px 0 0;gap:11px}.libraryhead .examples button{font-size:13px}
+body[data-view=learn] .catalogue{padding-block:12px}body[data-view=learn] .bytopic{display:none}
+body[data-view=learn] #tools{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:start;margin:0 0 8px}
+.lessonSheet,body[data-view=learn] .levelline{display:block;margin:0;padding:0;min-width:0}
+#tools label,body[data-view=learn] .levelline label{font-size:13px;font-weight:750;color:#174249}
+#tools select{display:block;background:white;color:#123b40;width:100%;min-width:0;max-width:100%;margin:4px 0 0;padding:5px;height:44px;font:650 14px MDbody,sans-serif}
+.levelline [data-reset]:disabled{display:none}.levelline [data-reset]{font-size:13px;margin-block:2px}
+body[data-view=learn] .resultheader,body[data-view=learn] #path{margin:8px 0}.resultheader h2{font-size:21px}
+body[data-view=learn] .books>li:not([hidden]){display:grid;grid-template-columns:82px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 13px;padding:16px 0;min-height:0}
+body[data-view=learn] .books>li .book{display:contents}body[data-view=learn] .book .thumb{grid-area:1/1}body[data-view=learn] .book .thumb img{width:100%;height:auto;max-height:100px;border-radius:8px}.book .rowtext{grid-area:1/2/3/3;overflow-wrap:anywhere}.book .rowtext .topic{font-size:12px}.book .rowtext strong{font-size:17px}.book .rowtext .dek{font-size:14px}.book>svg{display:none}body[data-view=learn] .books .smallcredit{position:static;grid-area:2/1;display:block;align-self:start;padding:5px 0;width:auto;font-size:12px;text-align:left;min-height:36px}
+body[data-view=learn] .books a:focus-visible .rowtext{outline:2px solid #08706b}
+body[data-view=wall] header .brand{display:none}body[data-view=wall] header{padding:5px 0;min-height:0}body[data-view=wall] header .actions{width:100%;justify-content:space-between}
+body[data-view=wall] .intro{padding:12px 0;gap:9px}body[data-view=wall] .intro h1{font-size:30px;margin:2px 0 4px}
+body[data-view=wall] .intro .cap{display:none}body[data-view=wall] .intro p{margin:3px 0;font-size:14px}body[data-view=wall] .intro .actions{gap:8px}
+body[data-view=wall] .rooms{display:flex;flex-wrap:nowrap;overflow:auto;margin:2px 0 10px;padding:3px;gap:5px;scrollbar-width:thin;scroll-snap-type:x proximity}
+body[data-view=wall] .rooms button{flex:none;min-height:40px;padding:4px 11px;font-size:13px;scroll-snap-align:start}
+body[data-view=wall] .tryWidths{margin:4px 0 10px}.tryWidths .available{font-size:13px;line-height:1.35;margin:5px 0}.display .summary{padding-block:8px}.display .wallCost{font-size:16px}.display .trialDecide{display:grid;grid-template-columns:1fr 1fr}
+body[data-view=shop] .trial{display:grid;grid-template-columns:1fr 1fr;gap:10px}body[data-view=shop] .trial>div{grid-column:1/-1}body[data-view=shop] .trial p{font-size:14px;margin:4px 0}
+body[data-view=shop] #mdnav + header{min-height:44px}
+}
+@media(max-width:365px){.atlas-nav a,.atlas-nav button{padding:7px;font-size:13px}.libraryhead .goBook{padding-inline:7px}body[data-view=learn] .libraryhead .gearlink.oc-subject{gap:4px}.libraryhead .gearlink.oc-subject a{font-size:12px}}
+
+#tools select{border:1px solid #92aca7;border-radius:9px}.libraryhead .gearlink.oc-subject,.libraryhead .goBook{vertical-align:middle}
+@media(max-width:640px){
+body[data-view=wall] .rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;overflow:visible;margin:0 0 5px;padding:1px}
+body[data-view=wall] .rooms button{min-width:0;white-space:normal;padding:3px 1px;font-size:clamp(11px,3vw,14px);text-align:center;line-height:1.18;letter-spacing:-.15px;min-height:44px}
+body[data-view=wall] .rooms [data-room=mine],body[data-view=wall] .rooms #discard{grid-column:span 2}
+body[data-view=wall] .intro{margin:8px 0 10px}body[data-view=wall] .intro p{margin:3px 0 0}
+body[data-view=wall] .tryWidths{margin-top:1px}body[data-view=wall] .summary{padding-block:4px}
+}
