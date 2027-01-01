@@ -1,139 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="assets/md-home.svg"><title>Macro Diving · Shop</title><link rel="stylesheet" href="assets/shop/walls-shop-23326ea4d828.css"><link rel="stylesheet" href="assets/dive-system-v1.css"><script defer src="assets/dive-menu-v1.js"></script><link rel="stylesheet" href="assets/connected.css"><style>body:not([data-page="gear"]) #shop{display:none!important}
-#shop{margin:28px auto 44px;padding:28px 0 0;border-top:1px solid #becfc9}
-#shop .wl-card{display:grid;align-items:center;gap:clamp(28px,5vw,86px)}
-#shop .wl-credit{font-size:13px;color:#40615d;line-height:1.5;padding-top:9px}
-#shop .wl-card h2{font-size:clamp(34px,3.3vw,52px);letter-spacing:-.04em;line-height:1.07;text-wrap:balance;color:#10333c}
-#shop .wl-card p{font-size:16px;line-height:1.55;color:#324d50;margin-top:15px}
-#shop .wl-link{display:inline-flex;box-sizing:border-box;gap:20px;min-height:46px;background:#075f5d;color:white;border-radius:5px;padding:12px 19px;justify-content:center;align-items:center;font-weight:650;text-decoration:none;margin-top:24px}
-#shop .wl-link:hover{background:#034845}
-#shop .wl-card .wl-affiliate {font-size:14px;line-height:1.45;color:#45605c;margin-top:18px;max-width:44ch}
-#shop figure{display:block;min-width:0;margin:0}
-#shop figure img{display:block;border-radius:0}
-#shop .wl-card>div{min-width:0}
-#shop .wl-link:focus-visible,#open-photo:focus-visible{outline:3px solid #b94c13;outline-offset:3px}
-@media(max-width:790px){#shop .wl-card h2{font-size:clamp(26px,7vw,34px);line-height:1.08}#shop .wl-card p{margin-top:10px;font-size:15px;line-height:1.48}#shop .wl-card .wl-affiliate{margin-top:8px}#shop .wl-link{margin-top:12px}#shop .eyebrow{margin-bottom:7px}}
-#shop,#waterlust{width:min(1120px,calc(100% - 36px))}
-#shop .heading{margin:24px 0 20px}
-.wl-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1040px;margin-inline:auto}
-.wl-card .wl-pair{display:flex;justify-content:center;background:white}
-.wl-pair img#wl-front{display:block;width:100%;height:auto;max-height:64svh;object-fit:contain}
-#waterlust-card .wl-credit{text-align:center}
-.wl-card>div{display:flex;flex-direction:column;align-items:start}
-#waterlust .wl-product{grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);max-width:1120px;margin-top:22px;column-gap:clamp(36px,4vw,64px)}
-#waterlust .wl-media{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 18px;align-items:start}
-#waterlust #photo-open{background:white;border:0;padding:0;grid-column:2;grid-row:1;border-radius:0}
-#waterlust #current-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;max-height:69svh;object-fit:contain}
-#waterlust .wl-photo-nav,#waterlust .wl-credit{grid-column:2}
-.wl-thumbs{grid-area:1/1;display:flex;flex-direction:column;gap:14px;align-items:center}
-.wl-thumbs button{width:74px;display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;color:#265359;padding:3px 0 4px;border:0;border-radius:6px;font-size:13px;line-height:1.22;font-weight:600;cursor:pointer}
-.wl-thumbs img{width:54px;height:72px;object-fit:contain;background:white;box-sizing:content-box;border:2px solid transparent;outline:1px solid #c5d4d2;display:block}
-.wl-thumbs button[aria-pressed=true] img{outline:2px solid #00675e}
-.wl-thumbs button[aria-pressed=true]{color:#004b45;text-decoration:underline;text-underline-offset:4px}
-#waterlust .wl-photo-nav{gap:8px;flex-wrap:wrap}
-#waterlust .wl-photo-nav button{padding:0 10px;min-width:44px;height:44px}
-#photo-label{min-width:0}
-#waterlust .wl-credit{padding-top:6px}
-#photo-viewer{padding-inline:6px}
-#photo-viewer .wl-dialog-bar{padding-inline:10px}
-@media(max-width:930px){
-#waterlust .wl-media{display:flex;flex-direction:column;align-items:center;gap:8px}
-.wl-thumbs{flex-direction:row;gap:16px;justify-content:center}
-.wl-thumbs img{width:42px;height:56px}
-#waterlust .wl-photo-nav{padding-top:0;gap:8px}
-#waterlust .wl-credit{padding-top:0}
-}
-@media(max-width:790px){
-#shop .heading{margin:14px auto}
-#shop .heading h1{font-size:30px}
-.wl-card,#waterlust .wl-product{grid-template-columns:minmax(0,1fr);max-width:510px;gap:16px}
-#waterlust .wl-product{margin-top:14px}
-#waterlust #current-photo,.wl-pair img#wl-front{width:100%;max-height:none;aspect-ratio:3/4}
-.wl-card h2,#waterlust h1{font-size:clamp(26px,7vw,34px);line-height:1.08}
-.wl-card .wl-link{order:2;width:100%;margin-top:12px}
-.wl-card p:not(.wl-affiliate){order:4}
-.wl-card .wl-affiliate{order:3;font-size:14px;margin-top:8px}
-.wl-card .eyebrow{font-size:12px}
-#waterlust .wl-media{gap:6px}
-.wl-thumbs button{font-size:12px}
-}
-@media(max-width:365px){
-.wl-thumbs{gap:6px}
-#waterlust .wl-photo-nav{gap:4px}
-#waterlust .wl-photo-nav button{padding-inline:6px}
-#photo-label{font-size:12px}
-}
-
-@media(min-width:791px){#shop #open-photo{max-width:48svh;margin-inline:auto}.wl-card .wl-pair{background:transparent}}
-@media(max-width:790px){
-#waterlust .wl-product>div{display:contents}
-#waterlust .wl-product{row-gap:0;align-items:start}
-#waterlust .wl-product>.wl-media{grid-row:3;margin:12px 0 6px}
-#waterlust .wl-product>div>.eyebrow{grid-row:1}
-#waterlust .wl-product>div>h1{grid-row:2}
-#waterlust .wl-product>div>p{margin-bottom:6px}
-#waterlust .wl-thumbs button{padding:2px 0 3px}
-#waterlust .wl-media{gap:4px}
-}
-
-#open-photo{display:block;width:100%;cursor:pointer}#open-photo:focus-visible{outline:3px solid #b94c13;outline-offset:3px}
-</style><style>
-.wide-entry{display:flex;width:100%;margin:10px 0 14px;align-items:center;justify-content:space-between;color:var(--sea2);text-align:left;border-radius:6px;border:1px solid #aecdc6;background:#edf6f3;padding:11px 14px;gap:8px}
-.wide-entry small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
-.wide-entry:hover{border-color:var(--sea)}
-dialog.wide-abaco{width:min(1160px,100%);border-radius:12px;height:fit-content;max-height:96dvh}.wide-abaco .wide-options button{-webkit-tap-highlight-color:transparent}
-.wide-grid{display:grid;gap:clamp(18px,2.2vw,32px);grid-template-columns:1.82fr minmax(326px,1fr);align-items:start}
-.wide-abaco .wide-grid>*{min-width:0}
-.wide-abaco .panel{pointer-events:none;touch-action:auto}
-.wide-scene .uncropped{display:block;aspect-ratio:16/9;width:100%;border-radius:5px}
-.wide-abaco .caption{font-size:14px;gap:4px;flex-wrap:wrap}
-.wide-abaco .caption b{font:22px/1.25 var(--serif);color:var(--ink)}
-.wide-price{margin-top:8px;font-size:14px}.wide-price strong{font:32px/1 var(--serif)}
-.wide-options p{font:14px/1.48 var(--ui)}
-.wide-options .wide-note{font-size:13px;color:var(--muted)}
-.wide-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wide-pick{border:1px solid var(--line);border-radius:6px;padding:3px;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
-.wide-pick img{display:block;width:100%;aspect-ratio:16/9;border-radius:3px}
-.wide-pick span{font:600 13px/1.25 var(--ui);text-align:left;padding:6px 3px}
-.wide-pick[aria-pressed=true]{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea);background:var(--mist)}
-.wide-pick:hover{border-color:var(--sea)}
-.wide-options .primary{width:100%}
-@media(max-width:820px){.wide-grid{grid-template-columns:1fr;gap:12px}.wide-options .overline{display:none}.wide-abaco .contents{padding:12px 16px 24px}.wide-abaco .top{padding:8px 16px}.wide-abaco .top h2{font-size:25px}.wide-options p{margin:8px 0}.wide-price{margin-top:0}.wide-abaco .caption b{font-size:19px}.wide-abaco .caption{font-size:12px}}
-</style>
-<style>.wide-abaco button.panel{pointer-events:auto;touch-action:manipulation;cursor:zoom-in;background:none;border:none}
-.wide-rooms .opt,.wide-sets .opt{padding:6px;font-size:13px;white-space:normal;line-height:1.3;min-height:40px}
-.wide-rooms .opt{font-size:14px}
-.wide-sets .opt:nth-child(2){flex:1.35}
-.wide-exit{display:flex;gap:8px}.wide-exit button{flex:1;padding:9px 5px;font-size:14px}
-.wide-choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.wide-choices .wide-pick{grid-column:span 2}
-.wide-choices .wide-pick:nth-child(4){grid-column:2/span 2}
-@media(max-width:820px){.wide-rooms .opt{font-size:12px}.wide-abaco .wide-grid{gap:3px}.wide-abaco .wide-rooms{margin-bottom:2px}.wide-abaco .wide-price strong{font-size:26px}.wide-options p{font-size:13px;line-height:1.35}.wide-options .wide-note{font-size:12px}.wide-pick span{font-size:12px;padding:4px 2px}.wide-choices{gap:6px}.wide-pick img{max-height:54px;object-fit:contain}.wide-pick{padding:2px}.wide-abaco .contents{padding-top:8px}.wide-options .wide-sets{margin:8px 0}.wide-abaco .wide-rooms .opt,.wide-abaco .wide-sets .opt{min-height:40px}}
-</style><style>@media(max-width:420px){.wide-abaco .wide-scene{width:91%;margin:auto}.wide-abaco .contents{padding-bottom:10px}.wide-abaco .wide-rooms,.wide-abaco .wide-options .wide-sets{margin:5px 0}.wide-abaco .wide-options p{margin:5px 0}.wide-abaco .top{padding-block:4px}.wide-abaco .caption{margin-block:5px}}</style><style>.wide-exit .wide-add{min-height:44px;white-space:nowrap;padding-inline:8px}.wide-exit:has(.wide-add) .outline{min-height:44px;line-height:1.14}@media(max-width:460px){.wide-exit:has(.wide-add){gap:5px}.wide-exit:has(.wide-add) button{font-size:13px;padding-block:6px}}</style><link rel="stylesheet" href="assets/shop/suit-and-mask-2a9e953117b5.css"></head>
-<body data-view="shop" class="md-nofont md-integrated"><div id="mdnav" role="navigation" aria-label="Main site"><div class="mdrow"><a class="mdhome" href="index.html" aria-label="Macro Diving home"><img alt="Macro Diving" src="assets/brand.svg" width="86" height="58"></a><div class="mdmain"><a href="destinations.html">Destinations</a><a href="marine-life.html">Marine Life</a><a href="community.html">Community</a><a href="leaderboards.html">Leaderboards</a><a href="travel.html">Dive Travel</a><a href="learn.html">Learn</a><a aria-current="page" href="shop.html">Shop</a></div><details class="mdmore"><summary>Menu</summary><div class="mdmenu"><a class="mddup" href="destinations.html">Destinations</a><a class="mddup" href="marine-life.html">Marine Life</a><a class="mddup" href="community.html">Community</a><a class="mddup" href="leaderboards.html">Leaderboards</a><a class="mddup" href="travel.html">Dive Travel</a><a class="mddup" href="learn.html">Learn</a><a class="mddup" aria-current="page" href="shop.html">Shop</a><a href="trip-map.html">Trip Map</a><a href="travel.html?type=boat">Liveaboards</a><a href="world-rankings.html">Where to dive</a><a href="travel.html#partners">All partners</a><a href="learn.html?topic=gear">Gear guides</a><a href="shop-fog-x.html">Mask care · Fog-X</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></details><a class="mdprofile" href="profile.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Profile</a></div></div><a href="#main" class="skip">Skip to shop</a>
-<header><div class="wrap bar">
-<a class="word" href="index.html" aria-label="Macro Diving home"><svg width="34" height="27" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M2 10Q10 0 18 10T34 10M2 16Q10 6 18 16T34 16M2 22Q10 12 18 22T34 22"/></svg>Macro Diving</a>
-<nav aria-label="Shop categories"></nav>
-<button data-act="cart" class="bag" aria-label="View cart"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4.5 7h15l1.3 14h-17zM8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>Cart <span id="count">0</span></button>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/md-home.svg"><title>Shop metal prints &amp; reef tees · Macro Diving</title><meta name="description" content="Arrange Abaco photographs or Ocean Art illustrations on a wall, compare print sizes and prices, and find a reef tee that fits. Preview only. Orders are closed."><link rel="stylesheet" href="assets/shop/wall-layout-aaf87eaaaa8e.css"><link rel="stylesheet" href="assets/dive-system-v1.css"><script defer src="assets/dive-menu-v1.js"></script><link rel="stylesheet" href="assets/connected.css"><link rel="stylesheet" href="assets/shop/suit-and-mask-2a9e953117b5.css"><link rel="stylesheet" href="wall-eb39c8305f93.css"><link rel="stylesheet" href="collection-ab9b1e1c8421.css"></head><body data-view="shop" class="md-nofont md-integrated"><div id="mdnav" role="navigation" aria-label="Main site"><div class="mdrow"><a class="mdhome" href="index.html" aria-label="Macro Diving home"><img alt="Macro Diving" src="assets/brand.svg" width="86" height="58"></a><div class="mdmain"><a href="destinations.html">Destinations</a><a href="marine-life.html">Marine Life</a><a href="community.html">Community</a><a href="leaderboards.html">Leaderboards</a><a href="travel.html">Dive Travel</a><a href="learn.html">Learn</a><a aria-current="page" href="shop.html">Shop</a></div><details class="mdmore"><summary>Menu</summary><div class="mdmenu"><a class="mddup" href="destinations.html">Destinations</a><a class="mddup" href="marine-life.html">Marine Life</a><a class="mddup" href="community.html">Community</a><a class="mddup" href="leaderboards.html">Leaderboards</a><a class="mddup" href="travel.html">Dive Travel</a><a class="mddup" href="learn.html">Learn</a><a class="mddup" aria-current="page" href="shop.html">Shop</a><a href="trip-map.html">Trip Map</a><a href="travel.html?type=boat">Liveaboards</a><a href="world-rankings.html">Where to dive</a><a href="travel.html#partners">All partners</a><a href="learn.html?topic=gear">Gear guides</a><a href="shop-fog-x.html">Mask care · Fog-X</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></details><a class="mdprofile" href="profile.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Profile</a></div></div><a href="#main" class="skip">Skip to shop</a>
+<div class="notice24"><strong>Orders closed</strong> · Preview sizes and prices</div><header><div class="wrap bar">
+<a class="brand word" aria-label="Macro Diving home" href="index.html"><img src="assets/brand.svg" alt="Macro Diving"></a>
+<nav aria-label="Shop categories"><a data-nav="home" href="#home">Shop</a><a data-nav="abaco" href="#abaco">Abaco at Home</a><a data-nav="ocean" href="#ocean">Ocean Art</a><a data-nav="shirts" href="#shirts">Reef tees</a><a data-nav="gear" href="#gear">Dive essentials</a></nav>
+<button data-act="cart" class="bag" aria-label="Preview cart"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4.5 7h15l1.3 14h-17zM8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>Preview cart <span id="count">0</span></button>
 <button id="menu" data-act="menu" aria-label="Shop menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7"><path d="M1 5H19M1 10H19M1 15H19"/></svg></button>
-</div></header><div class="mdquick"><a href="shop-fog-x.html">Dive Essentials · Fog-X</a><a href="shop-waterlust.html">Waterlust · Sun suit</a></div>
-<main class="wrap" tabindex="-1" id="main"></main>
-<section id="shop" aria-label="Sunwear"><article class="wl-card" id="waterlust-card" aria-labelledby="card-name">
+</div></header><main class="wrap" tabindex="-1" id="main"><div class="basic" id="home"><h1>The dive shop</h1><p><a href="#abaco">Abaco at Home</a> · <a href="#ocean">Ocean Art</a> · <a href="#shirts">Reef tees</a> · <a href="#gear">Dive essentials</a></p><p>Orders are closed. To arrange a wall and use the preview cart, enable JavaScript.</p><section id="abaco"><h2>Abaco at Home</h2><p>Aerial photographs · From $139. Prices depend on width and the selected photos.</p><div class="gallery"><figure><img loading="lazy" src="assets/shop/coast/abaco-02-2b9e5dbe9e.webp" alt=""><figcaption>First Break · 16″, 18″, 20″, 22″, 24″, 32″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-03-5299d314fc.webp" alt=""><figcaption>Sandbar in Blue · 16″, 18″, 20″, 22″, 24″, 32″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-04-4796901253.webp" alt=""><figcaption>Hope Town at Anchor · 16″, 18″, 20″, 22″, 32″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-06-32db1cd18c.webp" alt=""><figcaption>The Crossing · 16″, 18″, 20″, 22″, 24″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-08-d58f67d47a.webp" alt=""><figcaption>Where the Tide Turns · 16″, 18″, 20″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-10-713a1df979.webp" alt=""><figcaption>Blue Passage · 16″, 18″, 20″, 22″, 24″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-12-79af8ac759.webp" alt=""><figcaption>Fairway by the Sea · 16″, 18″, 20″, 22″, 24″, 32″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-13-9ad6a2b5a6.webp" alt=""><figcaption>Between Two Waters · 16″, 18″, 20″, 22″, 24″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-14-6d427f0f77.webp" alt=""><figcaption>Driftwood · 16″, 18″, 20″, 22″, 24″, 32″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-15-52d345b337.webp" alt=""><figcaption>At Rest · 16″, 18″, 20″, 22″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-16-149b90f48a.webp" alt=""><figcaption>Cloud Mirror · 16″, 18″, 20″, 22″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-17-49ad09f914.webp" alt=""><figcaption>Sea Glass · 16″, 18″, 20″, 22″, 24″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-18-b19be457c7.webp" alt=""><figcaption>Palm Shadows · 16″, 18″, 20″, 22″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-19-951ff414b3.webp" alt=""><figcaption>The Outer Reef · 16″, 18″, 20″, 22″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-21-9a41fcbec0.webp" alt=""><figcaption>Leaving the Harbour · 16″, 18″, 20″, 22″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-22-6fc675771e.webp" alt=""><figcaption>White Ribbon · 16″, 18″, 20″, 22″, 24″, 32″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-26-e191eac475.webp" alt=""><figcaption>The Sheltered Side · 16″, 18″, 20″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-27-30afce9fe9.webp" alt=""><figcaption>Backwater Bend · 16″, 18″, 20″, 22″</figcaption></figure><figure><img loading="lazy" src="assets/shop/coast/abaco-29-d609c4985e.webp" alt=""><figcaption>The Long Dock · 16″, 18″, 20″, 22″, 24″, 32″</figcaption></figure></div><a href="#home">Back to top</a></section><section id="ocean"><h2>Ocean Art</h2><p>AI-generated illustrations · From $89. Width × height in inches.</p><div class="gallery"><figure><img loading="lazy" src="assets/shop/ocean/13.jpg" alt=""><figcaption>Kindred · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/14.jpg" alt=""><figcaption>Constellation · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/15.jpg" alt=""><figcaption>The Grazer · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/16.jpg" alt=""><figcaption>Undertow · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/17.jpg" alt=""><figcaption>Painted Silk · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/18.jpg" alt=""><figcaption>Silver Current · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/01.jpg" alt=""><figcaption>Stillness · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/03.jpg" alt=""><figcaption>Adrift · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/04.jpg" alt=""><figcaption>The Observer · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/05.jpg" alt=""><figcaption>After Dark · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/06.jpg" alt=""><figcaption>Filigree · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/07.jpg" alt=""><figcaption>Iridescence · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/08.jpg" alt=""><figcaption>Chromodoris · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/09.jpg" alt=""><figcaption>Sanctuary · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/10.jpg" alt=""><figcaption>Flight · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/11.jpg" alt=""><figcaption>The Descent · Metal print</figcaption></figure><figure><img loading="lazy" src="assets/shop/ocean/12.jpg" alt=""><figcaption>The Elder · Metal print</figcaption></figure></div><a href="#home">Back to top</a></section><section id="shirts"><h2>Reef tees</h2><p>$35 each · Stock unconfirmed.</p><div class="gallery"><figure><img loading="lazy" src="assets/shop/tees/md-12-back.webp" alt=""><figcaption>Yellow Fish Behind Glass · Carolina Blue</figcaption></figure><figure><img loading="lazy" src="assets/shop/tees/md-09-back.webp" alt=""><figcaption>Prismatic Squid · Faded Black</figcaption></figure><figure><img loading="lazy" src="assets/shop/tees/md-01-back.webp" alt=""><figcaption>Coral Buttons · Natural</figcaption></figure><figure><img loading="lazy" src="assets/shop/tees/md-10-back.webp" alt=""><figcaption>Squid Trails · Midnight Blue</figcaption></figure><figure><img loading="lazy" src="assets/shop/tees/md-08-back.webp" alt=""><figcaption>Spotted Yellow Refuge · Natural</figcaption></figure><figure><img loading="lazy" src="assets/shop/tees/md-06-back.webp" alt=""><figcaption>Rhinophores · Natural</figcaption></figure></div><a href="#home">Back to top</a></section><section id="gear"><h2>Dive essentials</h2><p>Waterlust suits and Fog-X mask film are sold separately by our partners.</p><p>We may earn a commission on partner purchases.</p><p><a href="shop-waterlust.html">Waterlust suit and fit guide</a> · <a href="shop-fog-x.html">Compare Fog-X films</a></p><a href="#home">Back to top</a></section></div></main>
+<section id="shop" aria-label="Sunwear"><p class="wl-affiliate" id="suit-disclosure">Sold by Waterlust. Macro Diving may earn a commission on partner purchases.</p><article class="wl-card" id="waterlust-card" aria-labelledby="card-name">
 <figure>
-<div class="wl-pair"><a href="shop-waterlust.html" id="open-photo" aria-label="See the full suit and two more views"><img loading="lazy" id="wl-front" width="1500" height="2000" alt="Front view of the long-sleeved, ankle-length blue suit with white whale shark markings, a black zip and thumbholes." src="assets/shop/whale-shark-full-suit.jpg"></a></div>
+<div class="wl-pair"><a href="shop-waterlust.html" aria-describedby="suit-disclosure" id="open-photo" aria-label="See the full suit and two more views"><img loading="lazy" id="wl-front" width="1500" height="2000" alt="Front view of the long-sleeved, ankle-length blue suit with white whale shark markings, a black zip and thumbholes." src="assets/shop/whale-shark-full-suit.jpg"></a></div>
 <figcaption class="wl-credit">Photos by Waterlust</figcaption>
 </figure>
 <div>
 <div class="eyebrow">Waterlust &nbsp; / &nbsp; Sunwear</div>
 <h2 id="card-name">Whale Shark Warrior Full-Body Sun Suit</h2>
 <p>White spots and stripes trace the back and sleeves of Waterlust’s blue one-piece. See the suit from the front and back, then check how it fits at the wrists and neck.</p>
-<a class="wl-link" id="open-waterlust" href="shop-waterlust.html" aria-label="View suit and fit guide for the Waterlust Whale Shark Warrior Full-Body Sun Suit">View suit and fit guide <svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 11h17m-7-7 7 7-7 7"/></svg></a>
-<p class="wl-affiliate">Sold by Waterlust. Macro Diving may earn a commission on partner purchases.</p>
+<a class="wl-link" id="open-waterlust" href="shop-waterlust.html" aria-describedby="suit-disclosure" aria-label="View suit and fit guide for the Waterlust Whale Shark Warrior Full-Body Sun Suit">View suit and fit guide <svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 11h17m-7-7 7 7-7 7"/></svg></a>
+
 </div>
 </article></section>
-<footer><div class="wrap split"><strong>Macro Diving &nbsp; / &nbsp; Shop</strong><div class="links"><a href="abaco.html">Original Abaco builder</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div><span>USD · Orders closed</span></div></footer>
+<footer><div class="wrap split"><strong>Macro Diving &nbsp; / &nbsp; Shop</strong><div class="links"><a href="#abaco" data-nav="abaco">Build your set</a><a href="abaco.html">Original Abaco builder</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div><span>USD · Orders closed</span></div></footer>
 <dialog id="drawer" aria-labelledby="drawerTitle"></dialog><div id="notice" role="status" aria-live="polite"></div><input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
-<script src="assets/shop/walls-data-9b803becfd8e.js"></script><script src="assets/shop/walls-model-0313746fd5c5.js"></script><script src="assets/shop/walls-shop-554317647429.js"></script>
-<script src="assets/shop/waterlust-return-v1.js"></script></body></html>
+<script src="assets/shop/wall-gallery-9f3e4d3fea73.js"></script><script src="assets/shop/wall-prices-194def7830b3.js"></script><script src="assets/shop/builder-df9b16e16069.js"></script><script src="assets/shop/waterlust-return-v1.js"></script></body></html>
